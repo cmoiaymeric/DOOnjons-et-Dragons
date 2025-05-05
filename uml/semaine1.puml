@@ -4,8 +4,85 @@ skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty member
 
-class Personnage {
+package personnages {
+
+abstract class Personnage <<abstract>> {
+    - _nom : String
+
+    +<<create>>Personnage(nom : String, race : Race, classe : Classe)
+}
+
+Personnage "1\n- _stats" *--> Statistiques : "> a pour caractéristiques"
+
+package races {
+    abstract class Race <<abstract>> {
+        - _nom : String
+        + <<create>>Race(nom : String)
+        + getStats() : Statistiques
+    }
+    class Humain extends Race {
+        +<<create>>Humain()
+    }
+    class Nain extends Race {
+        +<<create>>Nain()
+    }
+    class Elfe extends Race {
+        +<<create>>Elfe()
+    }
+    class Halfelin extends Race {
+        +<<create>>Halfelin()
+    }
+}
+
+package classes {
+    abstract class Classe <<abstract>> {
+        - _nom : String
+        + <<create>>Classe(nom : String)
+        + getStats() : Statistiques
+    }
+    class Guerrier extends Classe {
+        + <<create>>Guerrier()
+    }
+    class Clerc extends Classe{
+        + <<create>>Clerc()
+    }
+    class Magicien extends Classe {
+        +<<create>>Magicien()
+    }
+    class Roublard extends Classe {
+        +<<create>>Roublard()
+    }
+}
+
+
+class Statistiques {
+    - _vie : Interger
+    - _force : Integer
+    - _dexterite : Integer
+    - _vitesse : Integer
+    - _initiative : Integer
+
+    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
+    + additionne(autre : Statistiques)
+}
+
+Race "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
+Classe "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
+
+
+package equipements {
+    interface Equipement <<interface>> {
+
+    }
+
+    class Arme implements Equipement {
+    }
+    class Armure implements Equipement {
+    }
 
 }
 
+Personnage "*\n- _inventaire" o--> Equipement : "> possède ses équipements"
+
+}
 @enduml
