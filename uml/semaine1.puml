@@ -1,0 +1,11 @@
+@startuml
+
+skinparam classFontStyle Bold
+skinparam style strictuml
+hide empty member
+
+class Personnage {
+
+}
+
+@enduml
