@@ -8,6 +8,7 @@ public abstract class Entite {
     public Entite(String nom, Statistiques statsMax) {
         _nom = nom;
         _statsMax = statsMax;
+        _stats = new Statistiques();
         _stats.copier(statsMax);
     }
 }

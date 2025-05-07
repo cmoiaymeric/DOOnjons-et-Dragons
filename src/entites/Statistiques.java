@@ -7,6 +7,10 @@ public class Statistiques {
     private int chance;
     private int intelligence;
 
+    public Statistiques() {
+        this(0,0,0,0,0);
+    }
+
     public Statistiques(int vie, int force, int defense, int chance, int intelligence) {
         this.vie = vie;
         this.force = force;

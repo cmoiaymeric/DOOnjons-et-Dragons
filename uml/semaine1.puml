@@ -27,7 +27,7 @@ Entite "1\n- _stats" o--> Statistiques : "> a pour caractéristiques"
 
 class Monstre extends Entite {
     - _nombre : Integer
-    +<<create>> Personnage(nom : String, nombre : Integer, statsMax : Statistiques)
+    +<<create>> Monstre(nom : String, nombre : Integer, statsMax : Statistiques)
 }
 
 
@@ -60,7 +60,7 @@ class Roublard extends Personnage {
 package races {
     abstract class Race <<abstract>> {
         - _nom : String
-        + <<create>>Race(nom : String)
+        + <<create>>Race(nom : String, bonus : Statistiques)
         + getStats() : Statistiques
     }
     class Humain extends Race {
@@ -88,6 +88,7 @@ class Statistiques {
     - _vitesse : Integer
     - _initiative : Integer
 
+    +<<create>>Statistiques()
     + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
     + additionne(autre : Statistiques)
     + copy(autre : Statistiques)
