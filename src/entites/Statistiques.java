@@ -23,6 +23,15 @@ public class Statistiques {
         this.intelligence += autre.intelligence;
     }
 
+    public void copier(Statistiques autre) {
+        this.vie = autre.vie;
+        this.force = autre.force;
+        this.defense = autre.defense;
+        this.chance = autre.chance;
+        this.intelligence = autre.intelligence;
+    }
+
+
     public int getVie() {
         return vie;
     }
