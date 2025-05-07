@@ -4,15 +4,48 @@ skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty member
 
-package personnages {
 
-abstract class Personnage <<abstract>> {
-    - _nom : String
+package entites {
 
-    +<<create>>Personnage(nom : String, race : Race, classe : Classe)
+abstract class Entite <<abstract>> {
+    # _nom : String
+    + <<create>>Entite(nom : String, statsMax : Statistiques)
 }
 
-Personnage "1\n- _stats" *--> Statistiques : "> a pour caractéristiques"
+Entite "1\n- _statsMax" o--> Statistiques : "> a pour caractéristiques maximum"
+Entite "1\n- _stats" o--> Statistiques : "> a pour caractéristiques"
+
+
+class Monstre extends Entite {
+    - _nombre : Integer
+    +<<create>> Personnage(nom : String, nombre : Integer, statsMax : Statistiques)
+}
+
+abstract class Personnage extends Entite {
+    + <<create>>Personnage(nom : String, race : Race, statsMax : Statistiques)
+}
+
+
+
+class Guerrier extends Personnage {
+    - _classe : String
+    + <<create>>Guerrier(nom : String, race : Race)
+}
+class Clerc extends Personnage{
+    - _classe : String
+    + <<create>>Clerc(nom : String, race : Race))
+}
+class Magicien extends Personnage {
+    - _classe : String
+    +<<create>>Magicien(nom : String, race : Race))
+}
+class Roublard extends Personnage {
+    - _classe : String
+    +<<create>>Roublard(nom : String, race : Race))
+}
+
+
+
 
 package races {
     abstract class Race <<abstract>> {
@@ -32,31 +65,14 @@ package races {
     class Halfelin extends Race {
         +<<create>>Halfelin()
     }
+
+    Personnage "1\n- _race" o--> Race : "> est de la race"
 }
 
-package classes {
-    abstract class Classe <<abstract>> {
-        - _nom : String
-        + <<create>>Classe(nom : String)
-        + getStats() : Statistiques
-    }
-    class Guerrier extends Classe {
-        + <<create>>Guerrier()
-    }
-    class Clerc extends Classe{
-        + <<create>>Clerc()
-    }
-    class Magicien extends Classe {
-        +<<create>>Magicien()
-    }
-    class Roublard extends Classe {
-        +<<create>>Roublard()
-    }
-}
 
 
 class Statistiques {
-    - _vie : Interger
+    - _vie : Integer
     - _force : Integer
     - _dexterite : Integer
     - _vitesse : Integer
@@ -67,8 +83,9 @@ class Statistiques {
 }
 
 Race "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
-Classe "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
 
+
+}
 
 package equipements {
     interface Equipement <<interface>> {
@@ -80,9 +97,10 @@ package equipements {
     class Armure implements Equipement {
     }
 
+    Personnage "*\n- _inventaire" o--> Equipement : "> possède ses équipements"
 }
 
-Personnage "*\n- _inventaire" o--> Equipement : "> possède ses équipements"
 
-}
+
+
 @enduml
