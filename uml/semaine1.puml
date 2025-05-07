@@ -94,7 +94,7 @@ class Statistiques {
 }
 
 Race "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
-
+}
 package equipements{
 
     interface Equipement <<interface>> {
