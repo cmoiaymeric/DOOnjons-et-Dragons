@@ -95,23 +95,37 @@ class Statistiques {
 
 Race "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
 
+package equipements{
 
-
-
-package equipements {
     interface Equipement <<interface>> {
-
+        - _nom : String
     }
 
-    class Arme implements Equipement {
+    interface Arme implements Equipement {
+        - _degats : Dé
+        - _portée : Integer
     }
-    class Armure implements Equipement {
+    class ArmeLegere extends Arme {
+        + <<create>>ArmeLegere(nom : String, degats : Dé, portée : Integer)
+    }
+    class ArmeLourde extends Arme {
+        - _malusVitesse : Integer
+        - _bonusForce : Integer
+
+        + <<create>>ArmeLourde(nom : String, degats : Dé, portée : Integer, malusVitesse : Integer, bonusForce : Integer)
     }
 
-    Personnage "*\n- _inventaire" o--> Equipement : "> possède ses équipements"
+    interface Armure implements Equipement {
+        - _armure : Integer
+    }
+    class ArmureLegere extends Armure {
+        + <<create>>ArmureLegere(nom : String, classedArmure : Integer)
+    }
+    class ArmureLourde extends Armure {
+        - _malusVitesse : Integer
+
+        + <<create>>ArmureLourde(nom : String, classedArmure : Integer, malusVitesse : Integer)
+    }
 }
-
-
-
 
 @enduml
