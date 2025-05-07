@@ -93,13 +93,16 @@ class Statistiques {
     + copy(autre : Statistiques)
 }
 
-Race "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
+Race "1\n- _bonus" *-right-> Statistiques : "> possède comme bonus"
 }
+
 package equipements{
 
     interface Equipement <<interface>> {
         - _nom : String
     }
+
+    Personnage "*\n- _inventaire" o--> Equipement : "> possède ses équupements"
 
     interface Arme implements Equipement {
         - _degats : Dé
