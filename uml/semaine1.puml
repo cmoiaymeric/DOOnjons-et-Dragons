@@ -5,6 +5,15 @@ skinparam style strictuml
 hide empty member
 
 
+class De {
+    - _faces : Integer
+    - _nombre : Integer
+    + <<create>>De(faces : Integer)
+    + <<create>>De(faces : Integer, nombre : Integer)
+    + lancer() : Integer
+}
+
+
 package entites {
 
 abstract class Entite <<abstract>> {
@@ -21,7 +30,8 @@ class Monstre extends Entite {
     +<<create>> Personnage(nom : String, nombre : Integer, statsMax : Statistiques)
 }
 
-abstract class Personnage extends Entite {
+
+abstract class Personnage <<abstract>> extends Entite {
     + <<create>>Personnage(nom : String, race : Race, statsMax : Statistiques)
 }
 
@@ -80,12 +90,13 @@ class Statistiques {
 
     + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
     + additionne(autre : Statistiques)
+    + copy(autre : Statistiques)
 }
 
 Race "1\n- _bonus" *--> Statistiques : "> possède comme bonus"
 
 
-}
+
 
 package equipements {
     interface Equipement <<interface>> {
