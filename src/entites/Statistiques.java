@@ -52,27 +52,27 @@ public class Statistiques {
         this.force = force;
     }
 
-    public int getDefense() {
+    public int getDexterite() {
         return dexterite;
     }
 
-    public void setDefense(int dexterite) {
+    public void setDexterite(int dexterite) {
         this.dexterite = dexterite;
     }
 
-    public int getChance() {
+    public int getVitesse() {
         return vitesse;
     }
 
-    public void setChance(int vitesse) {
+    public void setVitesse(int vitesse) {
         this.vitesse = vitesse;
     }
 
-    public int getIntelligence() {
+    public int getInitiative() {
         return initiative;
     }
 
-    public void setIntelligence(int initiative) {
+    public void setInitiative(int initiative) {
         this.initiative = initiative;
     }
 }
