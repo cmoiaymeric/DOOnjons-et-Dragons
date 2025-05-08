@@ -1,4 +1,9 @@
 package equipements;
 
-public interface Equipement {
+public abstract class Equipement {
+    private String _nom;
+
+    public Equipement(String nom) {
+        this._nom = nom;
+    }
 }

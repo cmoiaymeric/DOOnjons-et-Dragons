@@ -3,36 +3,36 @@ package entites;
 public class Statistiques {
     private int vie;
     private int force;
-    private int defense;
-    private int chance;
-    private int intelligence;
+    private int dexterite;
+    private int vitesse;
+    private int initiative;
 
     public Statistiques() {
         this(0,0,0,0,0);
     }
 
-    public Statistiques(int vie, int force, int defense, int chance, int intelligence) {
+    public Statistiques(int vie, int force, int dexterite, int vitesse, int initiative) {
         this.vie = vie;
         this.force = force;
-        this.defense = defense;
-        this.chance = chance;
-        this.intelligence = intelligence;
+        this.dexterite = dexterite;
+        this.vitesse = vitesse;
+        this.initiative = initiative;
     }
 
     public void additionne(Statistiques autre) {
         this.vie += autre.vie;
         this.force += autre.force;
-        this.defense += autre.defense;
-        this.chance += autre.chance;
-        this.intelligence += autre.intelligence;
+        this.dexterite += autre.dexterite;
+        this.vitesse += autre.vitesse;
+        this.initiative += autre.initiative;
     }
 
     public void copier(Statistiques autre) {
         this.vie = autre.vie;
         this.force = autre.force;
-        this.defense = autre.defense;
-        this.chance = autre.chance;
-        this.intelligence = autre.intelligence;
+        this.dexterite = autre.dexterite;
+        this.vitesse = autre.vitesse;
+        this.initiative = autre.initiative;
     }
 
 
@@ -53,26 +53,26 @@ public class Statistiques {
     }
 
     public int getDefense() {
-        return defense;
+        return dexterite;
     }
 
-    public void setDefense(int defense) {
-        this.defense = defense;
+    public void setDefense(int dexterite) {
+        this.dexterite = dexterite;
     }
 
     public int getChance() {
-        return chance;
+        return vitesse;
     }
 
-    public void setChance(int chance) {
-        this.chance = chance;
+    public void setChance(int vitesse) {
+        this.vitesse = vitesse;
     }
 
     public int getIntelligence() {
-        return intelligence;
+        return initiative;
     }
 
-    public void setIntelligence(int intelligence) {
-        this.intelligence = intelligence;
+    public void setIntelligence(int initiative) {
+        this.initiative = initiative;
     }
 }
