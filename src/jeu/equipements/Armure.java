@@ -2,7 +2,7 @@ package jeu.equipements;
 
 import jeu.Statistiques;
 
-public abstract class Armure extends Equipement {
+public class Armure extends Equipement {
     protected int _armure;
     protected Statistiques _bonus;
 
@@ -10,5 +10,9 @@ public abstract class Armure extends Equipement {
         super(nom);
         _armure = armure;
         _bonus = bonus;
+    }
+
+    public Statistiques getBonus() {
+        return _bonus;
     }
 }

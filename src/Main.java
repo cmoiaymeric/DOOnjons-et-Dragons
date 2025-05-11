@@ -1,16 +1,19 @@
 import jeu.De;
-import jeu.entites.Guerrier;
-import jeu.entites.Personnage;
+import jeu.entites.*;
 import jeu.Statistiques;
-import jeu.entites.races.Nain;
-import jeu.equipements.ArmeLourde;
-import jeu.equipements.Equipement;
+import jeu.entites.races.*;
+import jeu.equipements.*;
 
 public class Main {
     public static void main(String args[]){
 
-        Equipement epee1 = new ArmeLourde("epee", new De(6));
-        Personnage p1 = new Guerrier("Jean",new Nain(), new Statistiques(0,5,5,5,5));
+        Equipement epee1 = new Arme("Épée de vitesse", new De(6), 1, new Statistiques(0,0,0,10,0));
+        Personnage p1 = new Guerrier("Jean",new Nain(), new Statistiques(0,10,10,10,10));
+        p1.ajoutInventaire(epee1);
+        p1.equiperArme(2);
+        p1.equiperArme(4);
+        p1.equiperArmure(1);
+        System.out.println(p1);
         System.out.println(p1.affichePersonnage());
 
     }

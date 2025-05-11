@@ -2,7 +2,7 @@ package jeu.equipements;
 import jeu.De;
 import jeu.Statistiques;
 
-public abstract class Arme extends Equipement {
+public class Arme extends Equipement {
     protected De _degats;
     protected int _portee;
     protected Statistiques _bonus;
@@ -12,6 +12,9 @@ public abstract class Arme extends Equipement {
         _degats = degats;
         _portee = portee;
         _bonus = bonus;
+    }
 
+    public Statistiques getBonus() {
+        return _bonus;
     }
 }

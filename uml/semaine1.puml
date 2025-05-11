@@ -35,6 +35,10 @@ class Monstre extends Entite {
 abstract class Personnage <<abstract>> extends Entite {
     # _classe : String
     + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
+    + ajoutInventaire(equipement Equipement)
+    + equiperArme(indice : Integer) : boolean
+    + equiperArmure(indice : Integer) : boolean
+    + afficheInventaire() : String
 }
 
 
@@ -86,7 +90,7 @@ class Statistiques {
     - _vitesse : Integer
     - _initiative : Integer
 
-    +<<create>>Statistiques()
+    + <<create>>Statistiques()
     + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
     + additionne(autre : Statistiques)
     + soustrait(autre : Statistiques)
@@ -106,7 +110,7 @@ package equipements{
     }
 
 
-    abstract class Arme <<abstract>> extends Equipement {
+    class Arme extends Equipement {
         # _portée : Integer
 
         +<<create>>Arme(nom : String, degats : De, portee : Integer, bonus : Statistiques)
@@ -125,7 +129,7 @@ package equipements{
     Arme "1\n# _degats" o--> De : "> utilise pour faire des dégats"
     Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 
-    abstract class Armure <<abstract>> extends Equipement {
+    class Armure extends Equipement {
         # _armure : Integer
         +<<create>>Armure(nom : String, armure : Integer, bonus : Statistiques)
     }
