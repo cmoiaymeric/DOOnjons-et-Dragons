@@ -1,5 +1,7 @@
 package jeu.entites;
 
+import jeu.Statistiques;
+
 public class Monstre extends Entite {
     private int _nombre;
 

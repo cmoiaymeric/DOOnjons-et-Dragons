@@ -1,6 +1,6 @@
 package jeu.entites.races;
 
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public class Elfe extends Race {
     public Elfe() {

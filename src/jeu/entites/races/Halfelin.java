@@ -1,6 +1,6 @@
 package jeu.entites.races;
 
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public class Halfelin extends Race {
     public Halfelin() {

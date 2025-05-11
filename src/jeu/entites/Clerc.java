@@ -1,4 +1,5 @@
 package jeu.entites;
+import jeu.Statistiques;
 import jeu.entites.races.*;
 import jeu.equipements.*;
 import jeu.De;
@@ -11,9 +12,9 @@ public class Clerc extends Personnage {
         stats.setVie(PV);
         _pv=PV;
 
-        ajoutInventaire(new ArmureLegere("armure d'écailles",9));
-        ajoutInventaire(new ArmeLegere("masse d'arme",new De(6)));
-        ajoutInventaire(new ArmeDistance("arbalète légère",new De(8),16));
+        ajoutInventaire(new ArmureLegere("Armure d'écailles",9));
+        ajoutInventaire(new ArmeLegere("Masse d'arme",new De(6)));
+        ajoutInventaire(new ArmeDistance("Arbalète légère",new De(8),16));
 
     }
 }

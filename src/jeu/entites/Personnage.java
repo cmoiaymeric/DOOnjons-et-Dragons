@@ -1,4 +1,5 @@
 package jeu.entites;
+import jeu.Statistiques;
 import jeu.entites.races.Race;
 import jeu.equipements.*;
 

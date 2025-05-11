@@ -1,6 +1,6 @@
 package jeu.equipements;
 import jeu.De;
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public abstract class Arme extends Equipement {
     protected De _degats;

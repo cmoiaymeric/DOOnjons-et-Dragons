@@ -1,6 +1,6 @@
 package jeu.equipements;
 
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public class ArmureLegere extends Armure{
     public ArmureLegere(String nom, int armure) {

@@ -1,6 +1,6 @@
 package jeu.equipements;
 
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public abstract class Armure extends Equipement {
     protected int _armure;

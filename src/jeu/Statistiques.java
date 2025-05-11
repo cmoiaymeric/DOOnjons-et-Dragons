@@ -1,4 +1,4 @@
-package jeu.entites;
+package jeu;
 
 public class Statistiques {
     private int vie;

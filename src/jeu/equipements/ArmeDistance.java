@@ -1,7 +1,7 @@
 package jeu.equipements;
 
 import jeu.De;
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public class ArmeDistance extends Arme {
     public ArmeDistance(String nom, De degats, int portee) {

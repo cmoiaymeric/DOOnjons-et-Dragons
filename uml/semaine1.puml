@@ -23,7 +23,7 @@ abstract class Entite <<abstract>> {
     + <<create>>Entite(nom : String, stats : Statistiques)
 }
 
-Entite "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
+
 
 
 class Monstre extends Entite {
@@ -33,25 +33,22 @@ class Monstre extends Entite {
 
 
 abstract class Personnage <<abstract>> extends Entite {
-    + <<create>>Personnage(nom : String, race : Race, stats : Statistiques)
+    # _classe : String
+    + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
 }
 
 
 
 class Guerrier extends Personnage {
-    - _classe : String
     + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
 }
 class Clerc extends Personnage{
-    - _classe : String
     + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
 }
 class Magicien extends Personnage {
-    - _classe : String
     +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
 }
 class Roublard extends Personnage {
-    - _classe : String
     +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
 }
 
@@ -80,7 +77,7 @@ package races {
     Personnage "1\n# _race" o--> Race : "> est de la race"
 }
 
-
+}
 
 class Statistiques {
     - _vie : Integer
@@ -97,7 +94,8 @@ class Statistiques {
 }
 
 Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
-}
+Entite "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
+
 
 package equipements{
 
@@ -106,8 +104,6 @@ package equipements{
         +<<create>>Equipement(nom : String)
         + getNom() : String
     }
-
-    Personnage "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
 
 
     abstract class Arme <<abstract>> extends Equipement {
@@ -142,6 +138,10 @@ package equipements{
 
     Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 }
+
+Personnage "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
+Personnage "1\n# _armeEquipee" o--> Arme : "> a équipé cette arme"
+Personnage "1\n# _armureEquipee" o--> Armure : "> a équipé cette armure"
 
 }
 

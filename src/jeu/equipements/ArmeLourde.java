@@ -1,6 +1,6 @@
 package jeu.equipements;
 
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 import jeu.De;
 
 public class ArmeLourde extends Arme{

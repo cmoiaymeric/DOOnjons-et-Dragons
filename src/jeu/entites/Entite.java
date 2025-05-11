@@ -1,5 +1,7 @@
 package jeu.entites;
 
+import jeu.Statistiques;
+
 public abstract class Entite {
     protected String _nom;
     protected Statistiques _stats;

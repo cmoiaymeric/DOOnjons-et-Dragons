@@ -1,6 +1,6 @@
 package jeu.entites.races;
 
-import jeu.entites.Statistiques;
+import jeu.Statistiques;
 
 public abstract class Race {
     protected String _nom;
