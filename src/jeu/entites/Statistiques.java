@@ -1,4 +1,4 @@
-package entites;
+package jeu.entites;
 
 public class Statistiques {
     private int vie;
@@ -27,6 +27,14 @@ public class Statistiques {
         this.initiative += autre.initiative;
     }
 
+    public void soustrait(Statistiques autre) {
+        this.vie -= autre.vie;
+        this.force -= autre.force;
+        this.dexterite -= autre.dexterite;
+        this.vitesse -= autre.vitesse;
+        this.initiative -= autre.initiative;
+    }
+
     public void copier(Statistiques autre) {
         this.vie = autre.vie;
         this.force = autre.force;
@@ -34,6 +42,7 @@ public class Statistiques {
         this.vitesse = autre.vitesse;
         this.initiative = autre.initiative;
     }
+
 
 
     public int getVie() {

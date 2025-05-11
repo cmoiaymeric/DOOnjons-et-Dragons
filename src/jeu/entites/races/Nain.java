@@ -1,6 +1,6 @@
-package entites.races;
+package jeu.entites.races;
 
-import entites.Statistiques;
+import jeu.entites.Statistiques;
 
 public class Nain extends Race {
     public Nain() {

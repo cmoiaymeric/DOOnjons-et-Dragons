@@ -1,4 +1,4 @@
-package entites;
+package jeu.entites;
 
 public class Monstre extends Entite {
     private int _nombre;
