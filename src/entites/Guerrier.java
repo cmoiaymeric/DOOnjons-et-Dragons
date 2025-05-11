@@ -1,14 +1,15 @@
 package entites;
+import entites.races.*;
+import equipements.*;
 
 public class Guerrier extends Personnage {
   private String _classe;
 
   public Guerrier(String nom, Race race) {
-    Statistiques statsMax = new Statistiques(20,0,0,0,0);
-    super(nom, race, statsMax);
+    super(nom, race, new Statistiques(20,0,0,0,0));
 
-    _inventaire.add(new ArmureLourde());
-
+    _inventaire.add(new ArmureLourde("cote",2, new Statistiques()));
     //NON TERMINÉ
+
   }
 }

@@ -1,5 +1,8 @@
 package entites;
+import entites.races.Race;
 import equipements.*;
+
+import java.util.ArrayList;
 
 public abstract class Personnage extends Entite {
   protected Race _race;
