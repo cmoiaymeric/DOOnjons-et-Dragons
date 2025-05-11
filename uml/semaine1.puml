@@ -117,10 +117,13 @@ package equipements{
     }
 
     class ArmeLegere extends Arme {
-        + <<create>>ArmeLegere(nom : String, degats : Dé, portée : Integer)
+        + <<create>>ArmeLegere(nom : String, degats : De)
     }
     class ArmeLourde extends Arme {
-        + <<create>>ArmeLourde(nom : String, degats : Dé, portée : Integer)
+        + <<create>>ArmeLourde(nom : String, degats : De)
+    }
+    class ArmeDistance extends Arme {
+        + <<create>>ArmeDistance(nom : String, degats : De, portee : Integer)
     }
 
     Arme "1\n# _degats" o--> De : "> utilise pour faire des dégats"

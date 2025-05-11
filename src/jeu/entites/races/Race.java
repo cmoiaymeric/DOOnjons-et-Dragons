@@ -11,6 +11,7 @@ public abstract class Race {
         _bonus = bonus;
     }
 
+    public String getNom() {return _nom;}
     public Statistiques getStats() {
         return _bonus;
     }

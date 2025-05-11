@@ -10,9 +10,9 @@ import jeu.equipements.Equipement;
 public class Main {
     public static void main(String args[]){
 
-        Equipement epee1 = new ArmeLourde("epee", new De(6), 1);
+        Equipement epee1 = new ArmeLourde("epee", new De(6));
         Personnage p1 = new Guerrier("Jean",new Nain(), new Statistiques(0,5,5,5,5));
-        System.out.println(p1);
+        System.out.println(p1.affichePersonnage());
 
     }
 }
