@@ -1,6 +1,7 @@
-package jeu.entites;
+package jeu.entites.personnages;
 import jeu.Statistiques;
-import jeu.entites.races.Race;
+import jeu.entites.Entite;
+import jeu.entites.personnages.races.Race;
 import jeu.equipements.*;
 
 import java.util.ArrayList;

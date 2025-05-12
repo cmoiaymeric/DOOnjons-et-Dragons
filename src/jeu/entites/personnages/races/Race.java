@@ -1,4 +1,4 @@
-package jeu.entites.races;
+package jeu.entites.personnages.races;
 
 import jeu.Statistiques;
 

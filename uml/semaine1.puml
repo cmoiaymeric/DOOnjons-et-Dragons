@@ -15,7 +15,7 @@ class De {
 }
 
 
-package entites {
+package entites #aaffaa {
 
 abstract class Entite <<abstract>> {
     # _nom : String
@@ -24,61 +24,59 @@ abstract class Entite <<abstract>> {
 }
 
 
-
-
 class Monstre extends Entite {
     - _nombre : Integer
     +<<create>> Monstre(nom : String, nombre : Integer, stats : Statistiques)
 }
 
+package personnages #aabaff {
 
-abstract class Personnage <<abstract>> extends Entite {
-    # _classe : String
-    + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
-    + ajoutInventaire(equipement Equipement)
-    + equiperArme(indice : Integer) : boolean
-    + equiperArmure(indice : Integer) : boolean
-    + afficheInventaire() : String
-}
-
-
-
-class Guerrier extends Personnage {
-    + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
-}
-class Clerc extends Personnage{
-    + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
-}
-class Magicien extends Personnage {
-    +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
-}
-class Roublard extends Personnage {
-    +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
-}
-
-
-
-
-package races {
-    abstract class Race <<abstract>> {
-        - _nom : String
-        + <<create>>Race(nom : String, bonus : Statistiques)
-        + getStats() : Statistiques
-    }
-    class Humain extends Race {
-        +<<create>>Humain()
-    }
-    class Nain extends Race {
-        +<<create>>Nain()
-    }
-    class Elfe extends Race {
-        +<<create>>Elfe()
-    }
-    class Halfelin extends Race {
-        +<<create>>Halfelin()
+    abstract class Personnage <<abstract>> extends jeu.entites.Entite {
+        # _classe : String
+        + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
+        + ajoutInventaire(equipement Equipement)
+        + equiperArme(indice : Integer) : boolean
+        + equiperArmure(indice : Integer) : boolean
+        + afficheInventaire() : String
     }
 
-    Personnage "1\n# _race" o--> Race : "> est de la race"
+    class Guerrier extends Personnage {
+        + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
+    }
+    class Clerc extends Personnage{
+        + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
+    }
+    class Magicien extends Personnage {
+        +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
+    }
+    class Roublard extends Personnage {
+        +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
+    }
+
+
+
+
+    package races #ba8080 {
+        abstract class Race <<abstract>> {
+            - _nom : String
+            + <<create>>Race(nom : String, bonus : Statistiques)
+            + getStats() : Statistiques
+        }
+        class Humain extends Race {
+            +<<create>>Humain()
+        }
+        class Nain extends Race {
+            +<<create>>Nain()
+        }
+        class Elfe extends Race {
+            +<<create>>Elfe()
+        }
+        class Halfelin extends Race {
+            +<<create>>Halfelin()
+        }
+
+        Personnage "1\n# _race" o--> Race : "> est de la race"
+    }
 }
 
 }
@@ -101,7 +99,7 @@ Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
 Entite "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
 
-package equipements{
+package equipements #ffaaaa {
 
     abstract class Equipement <<abstract>> {
         # _nom : String

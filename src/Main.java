@@ -1,7 +1,8 @@
 import jeu.De;
-import jeu.entites.*;
 import jeu.Statistiques;
-import jeu.entites.races.*;
+import jeu.entites.personnages.Guerrier;
+import jeu.entites.personnages.Personnage;
+import jeu.entites.personnages.races.*;
 import jeu.equipements.*;
 
 public class Main {

@@ -1,6 +1,6 @@
-package jeu.entites;
+package jeu.entites.personnages;
 import jeu.Statistiques;
-import jeu.entites.races.*;
+import jeu.entites.personnages.races.*;
 import jeu.equipements.*;
 import jeu.De;
 
