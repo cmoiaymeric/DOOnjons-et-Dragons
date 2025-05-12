@@ -33,6 +33,8 @@ package personnages #aabaff {
 
     abstract class Personnage <<abstract>> extends jeu.entites.Entite {
         # _classe : String
+        # _armureEquipee : Integer
+        # _armeEquipee : Integer
         + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
         + ajoutInventaire(equipement Equipement)
         + equiperArme(indice : Integer) : boolean
@@ -142,8 +144,6 @@ package equipements #ffaaaa {
 }
 
 Personnage "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
-Personnage "1\n# _armeEquipee" o--> Arme : "> a équipé cette arme"
-Personnage "1\n# _armureEquipee" o--> Armure : "> a équipé cette armure"
 
 }
 
