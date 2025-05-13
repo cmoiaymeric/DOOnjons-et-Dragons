@@ -1,0 +1,152 @@
+@startuml
+
+skinparam classFontStyle Bold
+skinparam style strictuml
+hide empty member
+
+skinparam linetype ortho
+
+package jeu {
+
+class De {
+    - _faces : Integer
+    - _nombre : Integer
+    + <<create>>De(faces : Integer)
+    + <<create>>De(faces : Integer, nombre : Integer)
+    + lancer() : Integer
+}
+
+
+package entites #aaffaa {
+
+abstract class Entite <<abstract>> {
+    # _nom : String
+    # _pv : Integer
+    + <<create>>Entite(nom : String, stats : Statistiques)
+}
+
+
+class Monstre extends Entite {
+    - _nombre : Integer
+    +<<create>> Monstre(nom : String, nombre : Integer, stats : Statistiques)
+}
+
+package personnages #aabaff {
+
+    abstract class Personnage <<abstract>> extends jeu.entites.Entite {
+        # _classe : String
+        # _armureEquipee : Integer
+        # _armeEquipee : Integer
+        + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
+        + ajoutInventaire(equipement Equipement)
+        + equiperArme(indice : Integer) : boolean
+        + equiperArmure(indice : Integer) : boolean
+        + afficheInventaire() : String
+    }
+
+    class Guerrier extends Personnage {
+        + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
+    }
+    class Clerc extends Personnage{
+        + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
+    }
+    class Magicien extends Personnage {
+        +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
+    }
+    class Roublard extends Personnage {
+        +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
+    }
+
+
+
+
+    package races #ba8080 {
+        abstract class Race <<abstract>> {
+            - _nom : String
+            + <<create>>Race(nom : String, bonus : Statistiques)
+            + getStats() : Statistiques
+        }
+        class Humain extends Race {
+            +<<create>>Humain()
+        }
+        class Nain extends Race {
+            +<<create>>Nain()
+        }
+        class Elfe extends Race {
+            +<<create>>Elfe()
+        }
+        class Halfelin extends Race {
+            +<<create>>Halfelin()
+        }
+
+        Personnage "1\n# _race" o--> Race : "> est de la race"
+    }
+}
+
+}
+
+class Statistiques {
+    - _vie : Integer
+    - _force : Integer
+    - _dexterite : Integer
+    - _vitesse : Integer
+    - _initiative : Integer
+
+    + <<create>>Statistiques()
+    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
+    + additionne(autre : Statistiques)
+    + soustrait(autre : Statistiques)
+    + copy(autre : Statistiques)
+}
+
+Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
+Entite "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
+
+
+package equipements #ffaaaa {
+
+    abstract class Equipement <<abstract>> {
+        # _nom : String
+        +<<create>>Equipement(nom : String)
+        + getNom() : String
+    }
+
+
+    class Arme extends Equipement {
+        # _portée : Integer
+
+        +<<create>>Arme(nom : String, degats : De, portee : Integer, bonus : Statistiques)
+    }
+
+    class ArmeLegere extends Arme {
+        + <<create>>ArmeLegere(nom : String, degats : De)
+    }
+    class ArmeLourde extends Arme {
+        + <<create>>ArmeLourde(nom : String, degats : De)
+    }
+    class ArmeDistance extends Arme {
+        + <<create>>ArmeDistance(nom : String, degats : De, portee : Integer)
+    }
+
+    Arme "1\n# _degats" o--> De : "> utilise pour faire des dégats"
+    Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
+
+    class Armure extends Equipement {
+        # _armure : Integer
+        +<<create>>Armure(nom : String, armure : Integer, bonus : Statistiques)
+    }
+    class ArmureLegere extends Armure {
+        + <<create>>ArmureLegere(nom : String, armure : Integer)
+    }
+    class ArmureLourde extends Armure {
+        + <<create>>ArmureLourde(nom : String, armure : Integer)
+    }
+
+    Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
+}
+
+Personnage "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
+
+}
+
+@enduml
