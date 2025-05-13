@@ -1,0 +1,23 @@
+package jeu;
+
+public class Position {
+    public int x;
+    public int y;
+
+    public Position() {
+        this(0,0);
+    }
+
+    public Position(int X, int Y) {
+        x=X;
+        y=Y;
+    }
+
+    public int distanceEntre(Position autre) {
+        int distX = (autre.x-x);
+        int distY = (autre.y-y);
+        distX = distX >= 0 ? distX : -distX;
+        distY = distY >= 0 ? distY : -distY;
+        return distX+distY;
+    }
+}

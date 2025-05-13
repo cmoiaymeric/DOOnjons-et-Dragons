@@ -16,6 +16,14 @@ class De {
     + lancer() : Integer
 }
 
+class Position {
+    + x : Integer
+    + y : Integer
+    +<<create>>Position()
+    +<<create>>Position(X : Integer, Y: Integer)
+    + distanceEntre(autre : Position) : Integer
+}
+
 
 package entites #aaffaa {
 
@@ -25,13 +33,15 @@ abstract class Entite <<abstract>> {
     + <<create>>Entite(nom : String, stats : Statistiques)
 }
 
+Entite "1\n# _position" *--> Position : "> a pour position"
+
 
 class Monstre extends Entite {
     - _nombre : Integer
     +<<create>> Monstre(nom : String, nombre : Integer, stats : Statistiques)
 }
 
-package personnages #aabaff {
+package personnages #aabbff {
 
     abstract class Personnage <<abstract>> extends jeu.entites.Entite {
         # _classe : String
