@@ -17,4 +17,12 @@ public class Arme extends Equipement {
     public Statistiques getBonus() {
         return _bonus;
     }
+
+    public int getDegats() {
+        return _degats.lancer();
+    }
+
+    public int getPortee() {
+        return _portee;
+    }
 }

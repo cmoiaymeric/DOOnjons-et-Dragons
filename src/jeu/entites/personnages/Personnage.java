@@ -1,6 +1,7 @@
 package jeu.entites.personnages;
 import jeu.Statistiques;
 import jeu.entites.Entite;
+import jeu.entites.Monstre;
 import jeu.entites.personnages.races.Race;
 import jeu.equipements.*;
 
@@ -31,8 +32,8 @@ public abstract class Personnage extends Entite {
   public String affichePersonnage() {
     String txt = _nom+"\n";
     txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
-    txt+="\tArmure : "+ (_armureEquipee != -1 ? armureEquipee() : "aucune")+"\n";
-    txt+="\tArme : "+ (_armeEquipee != -1 ? armeEquipee() : "aucune")+"\n";
+    txt+="\tArmure : "+ (_armureEquipee != -1 ? armureEquipee().getNom() : "aucune")+"\n";
+    txt+="\tArme : "+ (_armeEquipee != -1 ? armeEquipee().getNom() : "aucune")+"\n";
     txt+="\tInventaire : "+afficheInventaire()+"\n";
     txt+="\tForce : "+_stats.getForce()+"\n";
     txt+="\tDextérité : "+_stats.getDexterite()+"\n";
@@ -72,11 +73,11 @@ public abstract class Personnage extends Entite {
     return false;
   }
 
-  public String armeEquipee() {
-    return _inventaire.get(_armeEquipee-1).getNom();
+  public Arme armeEquipee() {
+    return (Arme) _inventaire.get(_armeEquipee-1);
   }
-  public String armureEquipee() {
-    return _inventaire.get(_armureEquipee-1).getNom();
+  public Armure armureEquipee() {
+    return (Armure) _inventaire.get(_armureEquipee-1);
   }
 
   public String afficheInventaire() {
@@ -86,5 +87,6 @@ public abstract class Personnage extends Entite {
     }
     return txt;
   }
+
 
 }

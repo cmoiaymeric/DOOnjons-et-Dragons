@@ -15,4 +15,8 @@ public class Armure extends Equipement {
     public Statistiques getBonus() {
         return _bonus;
     }
+
+    public int getArmrure() {
+        return _armure;
+    }
 }
