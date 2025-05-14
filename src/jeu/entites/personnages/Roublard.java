@@ -1,10 +1,10 @@
 package jeu.entites.personnages;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
-import jeu.equipements.*;
+import jeu.entites.equipements.*;
 import jeu.De;
 
-public class Roublard extends Personnage {
+public class Roublard extends Joueur {
     private final static int PV = 16;
 
     public Roublard(String nom, Race race, Statistiques stats) {

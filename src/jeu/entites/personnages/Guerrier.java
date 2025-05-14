@@ -1,10 +1,10 @@
 package jeu.entites.personnages;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
-import jeu.equipements.*;
+import jeu.entites.equipements.*;
 import jeu.De;
 
-public class Guerrier extends Personnage {
+public class Guerrier extends Joueur {
   private final static int PV = 20;
 
   public Guerrier(String nom, Race race, Statistiques stats) {

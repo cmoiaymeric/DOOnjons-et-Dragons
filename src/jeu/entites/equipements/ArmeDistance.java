@@ -1,4 +1,4 @@
-package jeu.equipements;
+package jeu.entites.equipements;
 
 import jeu.De;
 import jeu.Statistiques;

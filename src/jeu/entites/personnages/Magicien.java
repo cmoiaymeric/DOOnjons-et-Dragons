@@ -1,10 +1,10 @@
 package jeu.entites.personnages;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
-import jeu.equipements.*;
+import jeu.entites.equipements.*;
 import jeu.De;
 
-public class Magicien extends Personnage {
+public class Magicien extends Joueur {
     private final static int PV = 12;
 
     public Magicien(String nom, Race race, Statistiques stats) {

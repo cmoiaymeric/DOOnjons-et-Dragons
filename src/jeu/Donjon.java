@@ -1,35 +1,40 @@
 package jeu;
 
-import java.util.Random;
+import jeu.entites.Entite;
+
+import java.util.HashMap;
 
 public class Donjon {
-    private final int _largeur;
-    private final int _hauteur;
+    private String _nom;
+    private int _largeur;
+    private int _longueur;
+    private HashMap<Position, Entite> _carte;
 
-    public Donjon() {
-        Random rand = new Random();
-        _largeur = rand.nextInt(15, 25);
-        _hauteur = rand.nextInt(15, 25);
+    public Donjon(String nom, int largeur, int longueur) {
+        _nom=nom;
+        _carte = new HashMap<Position, Entite>();
+        _largeur=largeur;
+        _longueur=longueur;
     }
 
-    public void creerCarte() {
-        // On affiche d'abord l'entête de la carte
-        System.out.print("\t" + " "); // Espace pour les numéros de ligne
-        for (int i = 0; i < _largeur; i++) {
-            System.out.print((char) ('A' + i) + " ");
-        }
-        System.out.println();
-
-        // On remplit la carte
-        for (int i = 0; i < _hauteur; i++) {
-            System.out.printf("%2d | ", i+1);
-            for (int j = 0; j < _largeur; j++) {
-                    System.out.print(". ");
+    public String affiche() {
+        String txt = "";
+        for (int y=0; y<_longueur; y++) {
+            for (int x=0; x<_largeur; x++) {
+                if (_carte.containsKey(new Position(x,y))) {
+                    txt+=_carte.get(new Position(x,y));
+                } else {
+                    txt+=" . ";
+                }
             }
-            System.out.println("|");
+            txt+="\n";
         }
+        return txt;
     }
-    public int getLargeur() {return _largeur;}
 
-    public int getHauteur() {return _hauteur;}
+    public void place(Entite entite, Position position) {
+        _carte.put(position,entite);
+    }
+
+
 }

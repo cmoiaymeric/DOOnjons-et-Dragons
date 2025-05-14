@@ -13,6 +13,11 @@ public class Position {
         y=Y;
     }
 
+    public Position(Position autre) {
+        x=autre.x;
+        y=autre.y;
+    }
+
     public int distanceEntre(Position autre) {
         int distX = (autre.x-x);
         int distY = (autre.y-y);

@@ -1,16 +1,33 @@
 package jeu.entites;
 
+import jeu.Position;
 import jeu.Statistiques;
 
 public abstract class Entite {
     protected String _nom;
-    protected Statistiques _stats;
-    protected int _pv;
+    protected String _pseudo;
 
-    public Entite(String nom, Statistiques stats) {
+    protected Position _position;
+
+    public Entite(String nom) {
         _nom = nom;
-        _stats = stats;
-        _pv = _stats.getVie();
+        _pseudo = nom;
+        if (nom.length()>3) {
+            _pseudo = nom.substring(0,3);
+        }
+        _position = new Position();
     }
 
+    public String getNom() {
+        return _nom;
+    }
+    public String getPseudo() {return _pseudo;}
+
+    public void setPosition(int x, int y) {
+        _position = new Position(x,y);
+    }
+
+    public Position getPosition() {
+        return new Position(_position);
+    }
 }

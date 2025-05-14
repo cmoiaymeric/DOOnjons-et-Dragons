@@ -21,49 +21,74 @@ class Position {
     + y : Integer
     +<<create>>Position()
     +<<create>>Position(X : Integer, Y: Integer)
+    +<<create>>Position(autre : Position)
     + distanceEntre(autre : Position) : Integer
+}
+
+class Donjon {
+    - _nom : String
+    - _largeur : Integer
+    - _longueur : Integer
+    + <<create>>Donjon(nom : String)
 }
 
 
 package entites #aaffaa {
 
-abstract class Entite <<abstract>> {
+abstract class Entite {
     # _nom : String
-    # _pv : Integer
-    + <<create>>Entite(nom : String, stats : Statistiques)
+    # _pseudo : String
+    +<<create>>Entite(nom : String)
+    + getNom() : String
+    + getPseudo() : String
+    + setPosition(x : Integer, y : Integer)
+    + getPosition() : Position
 }
 
-'Entite "1\n# _position" *--> Position : "> a pour position"
+Entite "1\n# _position" *--> Position : "> a pour position"
 
-
-class Monstre extends Entite {
-    - _nombre : Integer
-    +<<create>> Monstre(nom : String, nombre : Integer, stats : Statistiques)
+class Obstacle extends Entite {
+    +<<create>>Obstacle()
 }
+
+
 
 package personnages #aabbff {
 
     abstract class Personnage <<abstract>> extends jeu.entites.Entite {
+        # _pv : Integer
+        + <<create>>Personnage(nom : String, stats : Statistiques)
+    }
+
+
+
+    class Monstre extends Personnage {
+        - _nombre : Integer
+        +<<create>> Monstre(nom : String, nombre : Integer, stats : Statistiques)
+    }
+
+
+    abstract class Joueur <<abstract>> extends Personnage {
         # _classe : String
         # _armureEquipee : Integer
         # _armeEquipee : Integer
-        + <<create>>Personnage(nom : String, classe : String, race : Race, stats : Statistiques)
+        + <<create>>Joueur(nom : String, classe : String, race : Race, stats : Statistiques)
         + ajoutInventaire(equipement Equipement)
         + equiperArme(indice : Integer) : boolean
         + equiperArmure(indice : Integer) : boolean
         + afficheInventaire() : String
     }
 
-    class Guerrier extends Personnage {
+    class Guerrier extends Joueur {
         + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
     }
-    class Clerc extends Personnage{
+    class Clerc extends Joueur{
         + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
     }
-    class Magicien extends Personnage {
+    class Magicien extends Joueur {
         +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
     }
-    class Roublard extends Personnage {
+    class Roublard extends Joueur {
         +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
     }
 
@@ -89,36 +114,14 @@ package personnages #aabbff {
             +<<create>>Halfelin()
         }
 
-        Personnage "1\n# _race" o--> Race : "> est de la race"
+        Joueur "1\n# _race" o--> Race : "> est de la race"
     }
 }
 
-}
-
-class Statistiques {
-    - _vie : Integer
-    - _force : Integer
-    - _dexterite : Integer
-    - _vitesse : Integer
-    - _initiative : Integer
-
-    + <<create>>Statistiques()
-    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
-    + additionne(autre : Statistiques)
-    + soustrait(autre : Statistiques)
-    + copy(autre : Statistiques)
-}
-
-Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
-Entite "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
-
-
 package equipements #ffaaaa {
 
-    abstract class Equipement <<abstract>> {
-        # _nom : String
+    abstract class Equipement <<abstract>> extends jeu.entites.Entite {
         +<<create>>Equipement(nom : String)
-        + getNom() : String
     }
 
 
@@ -160,7 +163,28 @@ package equipements #ffaaaa {
     Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 }
 
-Personnage "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
+Joueur "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
+
+}
+
+class Statistiques {
+    - _vie : Integer
+    - _force : Integer
+    - _dexterite : Integer
+    - _vitesse : Integer
+    - _initiative : Integer
+
+    + <<create>>Statistiques()
+    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
+    + additionne(autre : Statistiques)
+    + soustrait(autre : Statistiques)
+    + copy(autre : Statistiques)
+}
+
+Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
+Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
+
+
 
 }
 
