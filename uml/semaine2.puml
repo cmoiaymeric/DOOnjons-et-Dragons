@@ -33,7 +33,7 @@ abstract class Entite <<abstract>> {
     + <<create>>Entite(nom : String, stats : Statistiques)
 }
 
-Entite "1\n# _position" *--> Position : "> a pour position"
+'Entite "1\n# _position" *--> Position : "> a pour position"
 
 
 class Monstre extends Entite {
@@ -126,6 +126,7 @@ package equipements #ffaaaa {
         # _portee : Integer
 
         +<<create>>Arme(nom : String, degats : De, portee : Integer, bonus : Statistiques)
+        + getBonus() : Statistiques
         + getDegats() : Integer
         + getPortee() : Integer
     }
@@ -146,6 +147,7 @@ package equipements #ffaaaa {
     class Armure extends Equipement {
         # _armure : Integer
         +<<create>>Armure(nom : String, armure : Integer, bonus : Statistiques)
+        + getBonus() : Statistiques
         + getArmure() : Integer
     }
     class ArmureLegere extends Armure {
