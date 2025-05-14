@@ -1,10 +1,10 @@
 package jeu.entites.personnages;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
-import jeu.equipements.*;
+import jeu.entites.equipements.*;
 import jeu.De;
 
-public class Clerc extends Personnage {
+public class Clerc extends Joueur {
     private final static int PV = 16;
 
     public Clerc(String nom, Race race, Statistiques stats) {

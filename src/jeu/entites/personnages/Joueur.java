@@ -1,0 +1,90 @@
+package jeu.entites.personnages;
+import jeu.Statistiques;
+import jeu.entites.personnages.races.Race;
+import jeu.entites.equipements.*;
+
+import java.util.ArrayList;
+
+public abstract class Joueur extends Personnage {
+    protected String _classe;
+    protected Race _race;
+    protected ArrayList<Equipement> _inventaire;
+    protected int _armureEquipee;
+    protected int _armeEquipee;
+
+    public Joueur(String nom, String classe,Race race, Statistiques stats) {
+        super(nom, stats);
+        _classe = classe;
+        _race = race;
+        _stats.additionne(_race.getStats());
+        _inventaire = new ArrayList<Equipement>();
+        _armureEquipee=-1;
+        _armeEquipee=-1;
+    }
+
+    @Override
+    public String toString() {
+        return _nom+" ("+_race.getNom()+" "+_classe+", "+_pv+"/"+_stats.getVie()+")";
+    }
+
+    public String affichePersonnage() {
+        String txt = _nom+"\n";
+        txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
+        txt+="\tArmure : "+ (_armureEquipee != -1 ? armureEquipee().getNom() : "aucune")+"\n";
+        txt+="\tArme : "+ (_armeEquipee != -1 ? armeEquipee().getNom() : "aucune")+"\n";
+        txt+="\tInventaire : "+afficheInventaire()+"\n";
+        txt+="\tForce : "+_stats.getForce()+"\n";
+        txt+="\tDextérité : "+_stats.getDexterite()+"\n";
+        txt+="\tVitesse : "+_stats.getVitesse()+"\n";
+
+        return txt;
+    }
+
+
+    public void ajoutInventaire(Equipement equipement) {
+        _inventaire.add(equipement);
+    }
+
+    public boolean equiperArme(int indice) {  //renvoie false si l'équipement n'est pas une arme, true sinon
+        if (indice <= _inventaire.size() && _inventaire.get(indice-1) instanceof Arme arme) {
+            if (_armeEquipee > -1) {
+                Arme equipee = (Arme) _inventaire.get(_armeEquipee - 1);
+                _stats.soustrait(equipee.getBonus());
+            }
+            _stats.additionne(arme.getBonus());
+            _armeEquipee = indice;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean equiperArmure(int indice) {  //renvoie false si l'équipement n'est pas une armure, true sinon
+        if (indice <= _inventaire.size() && _inventaire.get(indice-1) instanceof Armure armure) {
+            if (_armureEquipee > -1) {
+                Armure equipee = (Armure) _inventaire.get(_armureEquipee - 1);
+                _stats.soustrait(equipee.getBonus());
+            }
+            _stats.additionne(armure.getBonus());
+            _armureEquipee = indice;
+            return true;
+        }
+        return false;
+    }
+
+    public Arme armeEquipee() {
+        return (Arme) _inventaire.get(_armeEquipee-1);
+    }
+    public Armure armureEquipee() {
+        return (Armure) _inventaire.get(_armureEquipee-1);
+    }
+
+    public String afficheInventaire() {
+        String txt = "";
+        for (int i=0; i<_inventaire.size(); i++) {
+            txt+="["+(i+1)+"] "+_inventaire.get(i).getNom()+" ";
+        }
+        return txt;
+    }
+
+
+}
