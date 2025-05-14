@@ -86,5 +86,10 @@ public abstract class Joueur extends Personnage {
         return txt;
     }
 
+    public void attaquer(Monstre monstre) {
+        if (_position.distanceEntre(monstre.getPosition()) < armeEquipee().getPortee()) {
+            monstre.setPv(monstre.getPv()-armeEquipee().getDegats());
+        }
+    }
 
 }

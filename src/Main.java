@@ -1,4 +1,6 @@
 import jeu.De;
+import jeu.Donjon;
+import jeu.Position;
 import jeu.Statistiques;
 import jeu.entites.personnages.Guerrier;
 import jeu.entites.personnages.Joueur;
@@ -16,6 +18,10 @@ public class Main {
         p1.equiperArmure(1);
         System.out.println(p1);
         System.out.println(p1.affichePersonnage());
+
+        Donjon donjon = new Donjon("le donjon",15,15);
+        donjon.place(p1, new Position(2,1));
+        System.out.println(donjon.affiche());
 
     }
 }

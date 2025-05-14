@@ -21,11 +21,14 @@ class Position {
     + y : Integer
     +<<create>>Position()
     +<<create>>Position(X : Integer, Y: Integer)
+    +<<create>>Position(autre : Position)
     + distanceEntre(autre : Position) : Integer
 }
 
 class Donjon {
     - _nom : String
+    - _largeur : Integer
+    - _longueur : Integer
     + <<create>>Donjon(nom : String)
 }
 
@@ -34,8 +37,12 @@ package entites #aaffaa {
 
 abstract class Entite {
     # _nom : String
-    +<<create>>Entite()
+    # _pseudo : String
+    +<<create>>Entite(nom : String)
     + getNom() : String
+    + getPseudo() : String
+    + setPosition(x : Integer, y : Integer)
+    + getPosition() : Position
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
