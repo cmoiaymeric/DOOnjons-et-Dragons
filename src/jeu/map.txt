@@ -1,0 +1,33 @@
+public void creerCarte() {
+
+        System.out.println("Création de la carte du donjon :\n");
+        char caseVide = '.';
+        String obstacle = "[]";
+        String equipement = "*";
+
+        System.out.print("\t"); // Espace pour les numéros de ligne
+        for (int i = 0; i < _largeur; i++) {
+            System.out.print(" " + (char) ('A' + i) + " ");
+        }
+        System.out.println();
+
+        System.out.print("   *");
+        for (int i = 0; i < _largeur; i++) {
+            System.out.print("---");
+        }
+        System.out.println("*");
+
+        for (int i = 1; i <= _hauteur; i++) {
+            System.out.printf("%2d |", i); // Numéro de ligne aligné
+            for (int j = 0; j < _largeur; j++) {
+                System.out.print(" " + caseVide + " ");
+            }
+            System.out.println("|");
+        }
+
+        System.out.print("   *");
+        for (int i = 0; i < _largeur; i++) {
+            System.out.print("---");
+        }
+        System.out.println("*");
+    }

@@ -4,6 +4,7 @@ import jeu.entites.personnages.Guerrier;
 import jeu.entites.personnages.Personnage;
 import jeu.entites.personnages.races.*;
 import jeu.equipements.*;
+import jeu.Donjon;
 
 public class Main {
     public static void main(String args[]){
@@ -17,5 +18,9 @@ public class Main {
         System.out.println(p1);
         System.out.println(p1.affichePersonnage());
 
+        Donjon test = new Donjon();
+        System.out.println("Largeur : " + test.getLargeur());
+        System.out.println("Hauteur : " + test.getHauteur());
+        test.creerCarte();
     }
 }
