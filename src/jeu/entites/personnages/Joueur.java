@@ -24,11 +24,11 @@ public abstract class Joueur extends Personnage {
 
     @Override
     public String toString() {
-        return _nom+" ("+_race.getNom()+" "+_classe+", "+_pv+"/"+_stats.getVie()+")";
+        return getNom()+" ("+_race.getNom()+" "+_classe+", "+_pv+"/"+_stats.getVie()+")";
     }
 
     public String affichePersonnage() {
-        String txt = _nom+"\n";
+        String txt = getNom()+"\n";
         txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
         txt+="\tArmure : "+ (_armureEquipee != -1 ? armureEquipee().getNom() : "aucune")+"\n";
         txt+="\tArme : "+ (_armeEquipee != -1 ? armeEquipee().getNom() : "aucune")+"\n";
