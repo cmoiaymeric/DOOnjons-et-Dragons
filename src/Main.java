@@ -1,7 +1,5 @@
-import jeu.De;
-import jeu.Donjon;
-import jeu.Position;
-import jeu.Statistiques;
+import jeu.*;
+import jeu.entites.Obstacle;
 import jeu.entites.personnages.Guerrier;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.races.*;
@@ -9,6 +7,12 @@ import jeu.entites.equipements.*;
 
 public class Main {
     public static void main(String args[]){
+
+        Maitre maitre = new Maitre();
+        maitre.initialiseDonjon("Quoicoubeh", 15,25);
+        maitre.creerObstacle(12,20);
+        maitre.creerObstacle(14,20);
+        maitre.creerObstacle(4,12);
 
         Equipement epee1 = new Arme("Épée de vitesse", new De(6), 1, new Statistiques(0,0,0,10,0));
         Joueur p1 = new Guerrier("Jean",new Nain(), new Statistiques(0,10,10,10,10));
@@ -19,7 +23,11 @@ public class Main {
         System.out.println(p1);
         System.out.println(p1.affichePersonnage());
 
-        Donjon donjon = new Donjon("le donjon",17,24);
-        System.out.println(donjon.affiche());
+
+        Donjon donjonVide = new Donjon("le donjonVide" ,7,24);
+        System.out.println(donjonVide.affiche());
+
+        maitre.ajouteEntitesDonjon();
+        System.out.println(maitre.afficheDonjon());
     }
 }
