@@ -1,8 +1,12 @@
 package jeu;
 
 import jeu.entites.Entite;
+import jeu.entites.Obstacle;
+import jeu.entites.equipements.Equipement;
+import jeu.entites.personnages.Joueur;
+import jeu.entites.personnages.Monstre;
 
-import java.util.HashMap;
+import java.util.ArrayList;
 
 public class Donjon {
     private String _nom;
@@ -25,6 +29,14 @@ public class Donjon {
             }
         }
         return map;
+    }
+
+    private void ajouteEntites(ArrayList<Entite> entites){
+        for(int i = 0; i < entites.size(); i++){
+            y = entites.get(i).getY();
+            x = entites.get(i).getX();
+            _carte[x][y] = entites.get(i).getPseudo();
+        }
     }
 
     public String affiche() {
