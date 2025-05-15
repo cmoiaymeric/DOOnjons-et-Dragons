@@ -23,6 +23,13 @@ public abstract class Entite {
     }
     public String getPseudo() {return _pseudo;}
 
+    public int getX() {
+        return _position.x;
+    }
+    public int getY() {
+        return _position.y;
+    }
+
     public void setPosition(int x, int y) {
         _position = new Position(x,y);
     }

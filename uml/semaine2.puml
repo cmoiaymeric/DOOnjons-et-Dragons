@@ -35,7 +35,9 @@ abstract class Entite {
     + getNom() : String
     + getPseudo() : String
     + setPosition(x : Integer, y : Integer)
-    + getPosition() : Position
+    + getX() : Integer
+    + getY() : Integer
+    + getPosition : Position
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
