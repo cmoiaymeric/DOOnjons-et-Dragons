@@ -6,6 +6,7 @@ import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Donjon {
@@ -15,16 +16,16 @@ public class Donjon {
     private String[][] _carte;
 
     public Donjon(String nom, int largeur, int hauteur) {
-        _nom = nom;
-        _largeur = largeur;
-        _hauteur = hauteur;
+        _nom=nom;
+        _largeur=largeur;
+        _hauteur=hauteur;
         _carte = creerCarte();
     }
 
     private String[][] creerCarte() {
         String[][] map = new String[_hauteur][_largeur];
-        for (int y=0; y < _hauteur; y++) {
-            for (int x=0; x < _largeur; x++) {
+        for (int y=0; y<_hauteur; y++) {
+            for (int x=0; x<_largeur; x++) {
                map[y][x] = " . ";
             }
         }
@@ -35,7 +36,7 @@ public class Donjon {
         for(int i = 0; i < entites.size(); i++){
             int y = entites.get(i).getY();
             int x = entites.get(i).getX();
-            _carte[y][x] = entites.get(i).getPseudo();
+            _carte[y-1][x-1] = entites.get(i).getPseudo();
         }
     }
 
