@@ -41,7 +41,7 @@ public class Maitre {
         L.addAll(_monstres);
         L.addAll(_equipements);
         L.addAll(_obstacles);
-        Donjon.ajouteEntites(L);
+        _donjon.ajouteEntites(L);
     }
 
     public String afficheDonjon() {
