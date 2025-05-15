@@ -19,9 +19,7 @@ public class Main {
         System.out.println(p1);
         System.out.println(p1.affichePersonnage());
 
-        Donjon donjon = new Donjon("le donjon",15,15);
-        donjon.place(p1, new Position(2,1));
+        Donjon donjon = new Donjon("le donjon",17,24);
         System.out.println(donjon.affiche());
-
     }
 }
