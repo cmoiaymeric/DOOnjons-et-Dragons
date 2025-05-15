@@ -25,13 +25,6 @@ class Position {
     + distanceEntre(autre : Position) : Integer
 }
 
-class Donjon {
-    - _nom : String
-    - _largeur : Integer
-    - _longueur : Integer
-    + <<create>>Donjon(nom : String)
-}
-
 
 package entites #aaffaa {
 
@@ -145,7 +138,6 @@ package equipements #ffaaaa {
     }
 
     Arme "1\n# _degats" o--> De : "> utilise pour faire des dégats"
-    Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 
     class Armure extends Equipement {
         # _armure : Integer
@@ -160,7 +152,6 @@ package equipements #ffaaaa {
         + <<create>>ArmureLourde(nom : String, armure : Integer)
     }
 
-    Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 }
 
 Joueur "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
@@ -181,10 +172,27 @@ class Statistiques {
     + copy(autre : Statistiques)
 }
 
+Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
+Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
+
 Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
 Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
 
+class Donjon {
+    - _nom : String
+    - _largeur : Integer
+    - _longueur : Integer
+    + <<create>>Donjon(nom : String)
+}
+
+class Maitre {
+    +<<create>Maitre()
+}
+
+Maitre "*\n- _joueurs" *--> Joueur : "> a créé ces joueurs"
+Maitre "*\n- _monstres" *--> Monstre: "> a créé ces monstres"
+Maitre "*\n- _equipements" *--> Equipement: "> a créé ces équipements"
 
 }
 
