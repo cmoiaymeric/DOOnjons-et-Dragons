@@ -36,7 +36,7 @@ public class Donjon {
         for(int i = 0; i < entites.size(); i++){
             int y = entites.get(i).getY();
             int x = entites.get(i).getX();
-            _carte[x][y] = entites.get(i).getPseudo();
+            _carte[y-1][x-1] = entites.get(i).getPseudo();
         }
     }
 
