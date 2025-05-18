@@ -13,13 +13,23 @@ public class Donjon {
     private String _nom;
     private int _largeur;
     private int _hauteur;
-    private String[][] _carte;
+
+    private List<Entite> _joueurs;
+    private List<Entite> _monstres;
+    private List<Entite> _equipements;
+    private List<Entite> _obstacles;
+
+    private List<Entite> _entites;
 
     public Donjon(String nom, int largeur, int hauteur) {
         _nom=nom;
         _largeur=largeur;
         _hauteur=hauteur;
-        _carte = creerCarte();
+        _joueurs = new ArrayList<>();
+        _monstres = new ArrayList<>();
+        _equipements = new ArrayList<>();
+        _obstacles = new ArrayList<>();
+        _entites = new ArrayList<>();
     }
 
     private String[][] creerCarte() {
@@ -29,20 +39,32 @@ public class Donjon {
                map[y][x] = " . ";
             }
         }
+        _entites.addAll(_joueurs);
+        _entites.addAll(_monstres);
+        _entites.addAll(_equipements);
+        _entites.addAll(_obstacles);
+        for (Entite e : _entites) {
+            map[e.getY()-1][e.getX()-1] = e.getPseudo();
+        }
         return map;
     }
 
-    public void ajouteEntites(List<Entite> entites){
-        for(int i = 0; i < entites.size(); i++){
-            int y = entites.get(i).getY();
-            int x = entites.get(i).getX();
-            _carte[y-1][x-1] = entites.get(i).getPseudo();
-        }
+    public void ajouteJoueur(Joueur joueur) {
+        _joueurs.add(joueur);
+    }
+    public void ajouteMonstre(Monstre monstre) {
+        _monstres.add(monstre);
+    }
+    public void ajouteEquipement(Equipement equipement) {
+        _equipements.add(equipement);
+    }
+    public void ajouteObstacle(Obstacle obstacle) {
+        _obstacles.add(obstacle);
     }
 
     public String affiche() {
-
         StringBuilder sb = new StringBuilder();
+        String[][] carte = creerCarte();
 
         // On affiche d'abord l'entête de la carte
         sb.append("\t" + " "); // Espace pour les numéros de ligne
@@ -58,7 +80,7 @@ public class Donjon {
         for (int y = 0; y < _hauteur; y++) {
             sb.append(String.format("%2d | ", y + 1)); // Affiche le numéro de ligne
             for (int x = 0; x < _largeur; x++) {
-                sb.append(_carte[y][x]);
+                sb.append(carte[y][x]);
             }
             sb.append(" | \n");
         }

@@ -5,44 +5,44 @@ import jeu.entites.Obstacle;
 import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
+import jeu.entites.personnages.Personnage;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Maitre {
-    private List<Entite> _joueurs;
-    private List<Entite> _monstres;
-    private List<Entite> _equipements;
-    private List<Entite> _obstacles;
     private Donjon _donjon;
 
+    private List<Personnage> _personnages;
+
     public Maitre() {
-        _joueurs = new ArrayList<>();
-        _monstres = new ArrayList<>();
-        _equipements = new ArrayList<>();
-        _obstacles = new ArrayList<>();
-    }
-
-    public void creerMonstre(String nom, int numero, Statistiques stats) {
-        Monstre monstre = new Monstre(nom,numero,stats);
-        _monstres.add(monstre);
-    }
-
-    public void creerObstacle(int posX, int posY) {
-        _obstacles.add(new Obstacle(posX,posY));
+        _donjon = new Donjon("Le donjon",25,25);
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
         _donjon = new Donjon(nom, largeur, hauteur);
     }
 
-    public void ajouteEntitesDonjon() {
-        List<Entite> L = new ArrayList<>(_joueurs);
-        L.addAll(_monstres);
-        L.addAll(_equipements);
-        L.addAll(_obstacles);
-        _donjon.ajouteEntites(L);
+
+    public void placeJoueur(Joueur joueur, int posX, int posY) {
+        joueur.setPosition(posX,posY);
+        _donjon.ajouteJoueur(joueur);
     }
+
+    public void placeMonstre(Monstre monstre, int posX, int posY) {
+        monstre.setPosition(posX,posY);
+        _donjon.ajouteMonstre(monstre);
+    }
+
+    public void placeEquipement(Equipement equipement, int posX, int posY) {
+        equipement.setPosition(posX,posY);
+        _donjon.ajouteEquipement(equipement);
+    }
+
+    public void placeObstacle(int posX, int posY) {
+        _donjon.ajouteObstacle(new Obstacle(posX,posY));
+    }
+
 
     public String afficheDonjon() {
         return _donjon.affiche();

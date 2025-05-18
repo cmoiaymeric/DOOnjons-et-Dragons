@@ -37,4 +37,8 @@ public abstract class Entite {
     public Position getPosition() {
         return new Position(_position);
     }
+
+    public int distanceEntre(Entite autre) {
+        return _position.distanceEntre(autre._position);
+    }
 }

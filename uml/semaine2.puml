@@ -38,6 +38,7 @@ abstract class Entite {
     + getX() : Integer
     + getY() : Integer
     + getPosition : Position
+    + positionEntre(autre : Entite) : Integer
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
@@ -72,6 +73,7 @@ package personnages #aabbff {
         + equiperArme(indice : Integer) : boolean
         + equiperArmure(indice : Integer) : boolean
         + afficheInventaire() : String
+        + attaquer(monstre : Monstre) : Boolean
     }
 
     class Guerrier extends Joueur {
@@ -156,7 +158,7 @@ package equipements #ffaaaa {
 
 }
 
-Joueur "*\n# _inventaire" o--> Equipement : "> possède ses équupements"
+Joueur "*\n# _inventaire" *--> Equipement : "> possède ses équupements"
 
 }
 
@@ -177,24 +179,45 @@ class Statistiques {
 Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 
-Race "1\n# _bonus" *-right-> Statistiques : "> possède comme bonus"
+Race "1\n# _bonus" o-right-> Statistiques : "> possède comme bonus"
 Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
+
 
 
 class Donjon {
     - _nom : String
     - _largeur : Integer
     - _longueur : Integer
-    + <<create>>Donjon(nom : String)
+    + <<create>>Donjon(nom : String, largeur : Integer, hauteur : Integer)
+    - creerCarte() : String[][]
+    + ajouteJoueur(joueur : Joueur)
+    + ajouteMonstre(monstre : Monstre)
+    + ajouteEquipement(equipement : Equipement)
+    + ajouteObstacle(obstacle : Obstacle)
+    + affiche() : String
 }
+
+Donjon "*\n- _joueurs" *--> Joueur : "> possède ces joueurs"
+Donjon "*\n- _monstres" *--> Monstre: "> possède ces monstres"
+Donjon "*\n- _equipements" *--> Equipement: "> possède ces équipements"
+Donjon "*\n- _obstacles" *--> Obstacle: "> possède ces obstacles"
+
+Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
+
+
 
 class Maitre {
     +<<create>Maitre()
+    + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
+    + placeJoueur(joueur : Joueur)
+    + placeMonstre(monstre : Monstre)
+    + placeEquipement(equipement Equipement)
+    + placeObstacle(obstacle : Obstacle)
+    + afficheDonjon() : String
 }
 
-Maitre "*\n- _joueurs" *--> Joueur : "> a créé ces joueurs"
-Maitre "*\n- _monstres" *--> Monstre: "> a créé ces monstres"
-Maitre "*\n- _equipements" *--> Equipement: "> a créé ces équipements"
+Maitre "*\n- _donjon" *--> Donjon : "> créé ce donjon"
+
 
 }
 
