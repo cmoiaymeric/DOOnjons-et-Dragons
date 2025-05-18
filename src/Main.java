@@ -1,5 +1,6 @@
 import jeu.*;
 import jeu.entites.Obstacle;
+import jeu.entites.personnages.EnumClasses;
 import jeu.entites.personnages.Guerrier;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
@@ -19,15 +20,18 @@ public class Main {
 
 
         Maitre maitre = new Maitre();
+        maitre.creerJoueur("Michel", EnumClasses.MAGICIEN,EnumRaces.NAIN,10,10,10,10);
+        maitre.creerMonstre("mechant",20,10,10,10,10);
+
         maitre.initialiseDonjon("Quoicoubeh", 15,25);
         maitre.placeObstacle(12,20);
         maitre.placeObstacle(14,20);
         maitre.placeObstacle(4,12);
 
         maitre.placeEquipement(epee1,4,4);
-        maitre.placeMonstre(new Monstre("mechant",1,new Statistiques()),10,10);
 
-        maitre.placeJoueur(p1,2,2);
+        maitre.placeJoueur(0,2,2);
+        maitre.placeMonstre(0,10,13);
 
         System.out.println(maitre.afficheDonjon());
     }

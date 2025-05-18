@@ -2,7 +2,7 @@ package jeu.entites.personnages.races;
 
 import jeu.Statistiques;
 
-public abstract class Race {
+public class Race {
     protected String _nom;
     protected Statistiques _bonus;
 
