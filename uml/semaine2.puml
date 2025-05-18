@@ -228,7 +228,17 @@ class Maitre {
     + placeMonstre(indiceMonstre : Integer), posX : Integer, posY : Integer)
     + placeEquipement(equipement Equipement, posX : Integer, posY : Integer)
     + placeObstacle(posX : Integer, posY : Integer)
+    + joueurEquipeArme(indiceJoueur : Integer, indiceArme : Integer)
+    + joueurEquipeArmure(indiceJoueur : Integer, indiceArmure : Integer)
+    + joueurDeplacer(indiceJoueur : Integer, posX : Integer, posY : Integer)
+    + monstreDeplacer(indiceMonstre : Integer, posX : Integer, posY : Integer)
+    + joueurAttaque(indiceJoueur : Integer, posX : Integer, posY : Integer
+    + monstreAttaque(indiceMonstre : Integer, posX : Integer, posY : Integer)
+    + joueurRamasse(indiceJoueur : Integer)
     + afficheDonjon() : String
+    + tour()
+    + tourJoueur()
+    + tourMonstre()
 }
 
 Maitre "*\n- _joueurs" *--> Joueur : "> a créé ces joueurs"
