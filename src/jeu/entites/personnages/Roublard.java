@@ -1,4 +1,5 @@
 package jeu.entites.personnages;
+import jeu.ListeEntites;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
@@ -12,8 +13,8 @@ public class Roublard extends Joueur {
         stats.setVie(PV);
         _pv=PV;
 
-        ajoutInventaire(new ArmeLourde("Rapière", new De(8)));
-        ajoutInventaire(new ArmeDistance("Arc court",new De(6),16));
+        ajoutInventaire(ListeEntites.getEquipement("rapière"));
+        ajoutInventaire(ListeEntites.getEquipement("arc court"));
 
     }
 }

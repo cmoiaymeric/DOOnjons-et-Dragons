@@ -3,17 +3,16 @@
 skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty member
+left to right direction
 
 skinparam linetype ortho
 
 package jeu {
 
-class De {
-    - _faces : Integer
-    - _nombre : Integer
-    + <<create>>De(faces : Integer)
-    + <<create>>De(faces : Integer, nombre : Integer)
-    + lancer() : Integer
+class De <<static>> {
+    - {static} random : Random
+    + {static} lancer(faces) : Integer
+    + {static} lancer(faces, nombre) : Integer
 }
 
 class Position {
@@ -136,9 +135,11 @@ package equipements #ffaaaa {
 
 
     class Arme extends Equipement {
+        # _facesDe : Integer
+        # _nombreDe : Integer
         # _portee : Integer
 
-        +<<create>>Arme(nom : String, degats : De, portee : Integer, bonus : Statistiques)
+        +<<create>>Arme(nom : String, facesDe : Integer, nombreDe : Integer, portee : Integer, bonus : Statistiques)
         + getBonus() : Statistiques
         + getDegats() : Integer
         + getPortee() : Integer
@@ -195,6 +196,11 @@ Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 Race "1\n# _bonus" o-right-> Statistiques : "> possède comme bonus"
 Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
+
+
+class Entites {
+    + {static} getEquipement(nom : String) : Equipement
+}
 
 
 class Donjon {

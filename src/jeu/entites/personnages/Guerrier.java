@@ -1,4 +1,5 @@
 package jeu.entites.personnages;
+import jeu.ListeEntites;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
@@ -12,9 +13,9 @@ public class Guerrier extends Joueur {
     stats.setVie(PV);
     _pv=PV;
 
-    ajoutInventaire(new ArmureLourde("Cotte de maille", 11));
-    ajoutInventaire(new ArmeLourde("Épée longue", new De(8)));
-    ajoutInventaire(new ArmeDistance("Arbalète légère",new De(8),16));
+    ajoutInventaire(ListeEntites.getEquipement("cotte de maille"));
+    ajoutInventaire(ListeEntites.getEquipement("épée longue"));
+    ajoutInventaire(ListeEntites.getEquipement("arbalète légère"));
 
   }
 }

@@ -1,4 +1,5 @@
 package jeu.entites.personnages;
+import jeu.ListeEntites;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
@@ -12,8 +13,8 @@ public class Magicien extends Joueur {
         stats.setVie(PV);
         _pv=PV;
 
-        ajoutInventaire(new ArmeLegere("Bâton", new De(6)));
-        ajoutInventaire(new ArmeDistance("Fronde",new De(4),6));
+        ajoutInventaire(ListeEntites.getEquipement("bâton"));
+        ajoutInventaire(ListeEntites.getEquipement("fronde"));
 
     }
 }

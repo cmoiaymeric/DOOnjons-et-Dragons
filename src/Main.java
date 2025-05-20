@@ -10,7 +10,7 @@ import jeu.entites.equipements.*;
 public class Main {
     public static void main(String args[]){
 
-        Equipement epee1 = new Arme("Épée de vitesse", new De(6), 1, new Statistiques(0,0,0,10,0));
+        Equipement epee1 = new Arme("Épée de vitesse", 6,1, 1, new Statistiques(0,0,0,10,0));
         Joueur p1 = new Guerrier("Jean",new Nain(), new Statistiques(0,10,10,10,10));
         p1.ajoutInventaire(epee1);
         p1.equiperArme(2);
