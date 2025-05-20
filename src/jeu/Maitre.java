@@ -16,7 +16,6 @@ public class Maitre {
     private List<Monstre> _monstres = new ArrayList<Monstre>();
 
     public Maitre() {
-        _donjon = new Donjon("Le donjon",25,25);
     }
 
     public void creerJoueur(String nom, EnumClasses classe, EnumRaces race, int force, int dexterite, int vitesse, int initiative) {
@@ -41,7 +40,9 @@ public class Maitre {
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
-        _donjon = new Donjon(nom, largeur, hauteur);
+        if ((largeur >= 15 && hauteur >= 15) && (largeur <= 25 && hauteur <= 25)) {
+            _donjon = new Donjon(nom, largeur, hauteur);
+        }
     }
 
 
@@ -66,7 +67,10 @@ public class Maitre {
 
 
     public String afficheDonjon() {
-        return _donjon.affiche();
+        if (_donjon != null) {
+            return _donjon.affiche();
+        }
+        return "Le donjon ne peut pas avoir ces dimensions.\nDimensions min : 15x15\nDimensions max : 25x25\n";
     }
 
 }

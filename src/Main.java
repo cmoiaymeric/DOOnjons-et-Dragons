@@ -20,10 +20,13 @@ public class Main {
 
 
         Maitre maitre = new Maitre();
+        Maitre maitre2 = new Maitre();
         maitre.creerJoueur("Michel", EnumClasses.MAGICIEN,EnumRaces.NAIN,10,10,10,10);
-        maitre.creerMonstre("mechant",20,10,10,10,10);
+        maitre.creerMonstre("Mechant",20,10,10,10,10);
 
-        maitre.initialiseDonjon("Quoicoubeh", 15,25);
+        maitre2.initialiseDonjon("Quoicoufeur", 15,15);
+
+        maitre.initialiseDonjon("Quoicoubeh", 18,25);
         maitre.placeObstacle(12,20);
         maitre.placeObstacle(14,20);
         maitre.placeObstacle(4,12);
@@ -34,5 +37,6 @@ public class Main {
         maitre.placeMonstre(0,10,13);
 
         System.out.println(maitre.afficheDonjon());
+        System.out.println(maitre2.afficheDonjon());
     }
 }
