@@ -66,6 +66,10 @@ public class Donjon {
         StringBuilder sb = new StringBuilder();
         String[][] carte = creerCarte();
 
+        sb.append("\t\t Vous êtes dans le donjon : ");
+        sb.append(this._nom);
+        sb.append("\n\n");
+
         // On affiche d'abord l'entête de la carte
         sb.append("\t" + " "); // Espace pour les numéros de ligne
         for (int i = 0; i < _largeur; i++) {
