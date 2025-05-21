@@ -1,15 +1,12 @@
 package jeu;
 
-import jeu.entites.Entite;
 import jeu.entites.Obstacle;
 import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.*;
 import jeu.entites.personnages.races.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Maitre {
+
     private Donjon _donjon;
 
     private List<Personnage> _persoInitiative;
@@ -63,10 +60,14 @@ public class Maitre {
         _donjon.ajouteObstacle(new Obstacle(posX,posY));
     }
 
+    public String afficherJoueur(int indice) {
+        return ListeEntites.getJoueur(indice).afficherPersonnage();
+    }
+
 
     public String afficheDonjon() {
         if (_donjon != null) {
-            return _donjon.affiche();
+            return _donjon.afficher();
         }
         return "Le donjon ne peut pas avoir ces dimensions.\nDimensions min : 15x15\nDimensions max : 25x25\n";
     }
