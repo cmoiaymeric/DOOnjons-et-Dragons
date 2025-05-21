@@ -27,15 +27,15 @@ public class Maitre {
             case 4 -> ra = new Halfelin();
         }
         switch (classe) {
-            case 1 -> _joueurs.add(new Guerrier(nom,ra,stats));
-            case 2 -> _joueurs.add(new Clerc(nom,ra,stats));
-            case 3 -> _joueurs.add(new Magicien(nom,ra,stats));
-            case 4 -> _joueurs.add(new Roublard(nom,ra,stats));
+            case 1 -> ListeEntites.ajouteJoueur(new Guerrier(nom,ra,stats));
+            case 2 -> ListeEntites.ajouteJoueur(new Clerc(nom,ra,stats));
+            case 3 -> ListeEntites.ajouteJoueur(new Magicien(nom,ra,stats));
+            case 4 -> ListeEntites.ajouteJoueur(new Roublard(nom,ra,stats));
         }
 
     }
     public void creerMonstre(String nom, int pv, int force, int dexterite, int vitesse, int initiative) {
-        _monstres.add(new Monstre(nom,1,new Statistiques(pv, force, dexterite, vitesse, initiative)));
+        ListeEntites.ajouteMonstre(new Monstre(nom,1,new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
@@ -45,14 +45,14 @@ public class Maitre {
     }
 
 
-    public void placeJoueur(int indicePersonnage, int posX, int posY) {
-        _joueurs.get(indicePersonnage).setPosition(posX,posY);
-        _donjon.ajouteJoueur(_joueurs.get(indicePersonnage));
+    public void placeJoueur(int indiceJoueur, int posX, int posY) {
+        ListeEntites.getJoueur(indiceJoueur).setPosition(posX,posY);
+        _donjon.ajouteJoueur(ListeEntites.getJoueur(indiceJoueur));
     }
 
     public void placeMonstre(int indiceMonstre, int posX, int posY) {
-        _monstres.get(indiceMonstre).setPosition(posX,posY);
-        _donjon.ajouteMonstre(_monstres.get(indiceMonstre));
+        ListeEntites.getMonstre(indiceMonstre).setPosition(posX,posY);
+        _donjon.ajouteMonstre(ListeEntites.getMonstre(indiceMonstre));
     }
 
     public void placeEquipement(Equipement equipement, int posX, int posY) {

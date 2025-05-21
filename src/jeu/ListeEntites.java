@@ -35,4 +35,11 @@ public class ListeEntites {
     public static void ajouteMonstre(Monstre monstre) {
         _monstres.add(monstre);
     }
+
+    public static Joueur getJoueur(int indice) {
+        return _joueurs.get(indice);
+    }
+    public static Monstre getMonstre(int indice) {
+        return _monstres.get(indice);
+    }
 }
