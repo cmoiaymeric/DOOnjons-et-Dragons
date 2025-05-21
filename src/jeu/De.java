@@ -3,24 +3,17 @@ package jeu;
 import java.util.Random;
 
 public class De {
-    private int _faces;
-    private int _nombre;
-    private Random random = new Random();
+    private static Random random = new Random();
 
-    public De(int faces, int nombre) {
-        _faces = faces;
-        _nombre = nombre;
-    }
-
-    public De(int faces) {
-        this(faces,1);
-    }
-
-    public int lancer() {
+    public static int lancer(int faces, int nombre) {
         int somme = 0;
-        for (int i=0; i<_nombre; i++) {
-            somme+= random.nextInt(1,_faces);
+        for (int i=0; i<nombre; i++) {
+            somme+= random.nextInt(1,faces);
         }
         return somme;
+    }
+
+    public static int lancer(int faces) {
+        return lancer(faces, 1);
     }
 }

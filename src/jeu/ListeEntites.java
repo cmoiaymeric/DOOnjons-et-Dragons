@@ -1,0 +1,38 @@
+package jeu;
+
+import jeu.entites.equipements.*;
+import jeu.entites.personnages.Joueur;
+import jeu.entites.personnages.Monstre;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ListeEntites {
+    private static List<Joueur> _joueurs = new ArrayList<>();
+    private static List<Monstre> _monstres = new ArrayList<>();
+
+    private static Map<String,Equipement> _equipements = new HashMap<>() {{
+        put("cotte de maille",new ArmureLourde("Cotte de maille", 11));
+        put("épée longue",new ArmeLourde("Épée longue", 8,1));
+        put("arbalète légère",new ArmeDistance("Arbalète légère",8,1,16));
+        put("armure d'écailles",new ArmureLegere("Armure d'écailles",9));
+        put("masse d'arme",new ArmeLegere("Masse d'arme",6,1));
+        put("bâton",new ArmeLegere("Bâton", 6,1));
+        put("fronde",new ArmeDistance("Fronde",4,1,6));
+        put("rapière",new ArmeLourde("Rapière", 8,1));
+        put("arc court",new ArmeDistance("Arc court",6,1,16));
+    }};
+
+    public static Equipement getEquipement(String nom) {
+        return _equipements.get(nom);
+    }
+
+    public static void ajouteJoueur(Joueur joueur) {
+        _joueurs.add(joueur);
+    }
+    public static void ajouteMonstre(Monstre monstre) {
+        _monstres.add(monstre);
+    }
+}

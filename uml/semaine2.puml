@@ -3,17 +3,16 @@
 skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty member
+left to right direction
 
 skinparam linetype ortho
 
 package jeu {
 
-class De {
-    - _faces : Integer
-    - _nombre : Integer
-    + <<create>>De(faces : Integer)
-    + <<create>>De(faces : Integer, nombre : Integer)
-    + lancer() : Integer
+class De <<static>> {
+    - {static} random : Random
+    + {static} lancer(faces) : Integer
+    + {static} lancer(faces, nombre) : Integer
 }
 
 class Position {
@@ -136,25 +135,26 @@ package equipements #ffaaaa {
 
 
     class Arme extends Equipement {
+        # _facesDe : Integer
+        # _nombreDe : Integer
         # _portee : Integer
 
-        +<<create>>Arme(nom : String, degats : De, portee : Integer, bonus : Statistiques)
+        +<<create>>Arme(nom : String, facesDe : Integer, nombreDe : Integer, portee : Integer, bonus : Statistiques)
         + getBonus() : Statistiques
         + getDegats() : Integer
         + getPortee() : Integer
     }
 
     class ArmeLegere extends Arme {
-        + <<create>>ArmeLegere(nom : String, degats : De)
+        + <<create>>ArmeLegere(nom : String, facesDe : Integer, nombreDe : Integer)
     }
     class ArmeLourde extends Arme {
-        + <<create>>ArmeLourde(nom : String, degats : De)
+        + <<create>>ArmeLourde(nom : String, facesDe : Integer, nombreDe : Integer)
     }
     class ArmeDistance extends Arme {
-        + <<create>>ArmeDistance(nom : String, degats : De, portee : Integer)
+        + <<create>>ArmeDistance(nom : String, facesDe : Integer, nombreDe : Integer, portee : Integer)
     }
 
-    Arme "1\n# _degats" o--> De : "> utilise pour faire des dégats"
 
     class Armure extends Equipement {
         # _armure : Integer
@@ -195,6 +195,18 @@ Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 Race "1\n# _bonus" o-right-> Statistiques : "> possède comme bonus"
 Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
+
+
+class ListeEntites {
+    + {static} getEquipement(nom : String) : Equipement
+    + {static} ajouteJoueur(joueur : Joueur)
+    + {static} ajouteMonstre(monstre : Monstre)
+}
+
+ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
+ListeEntites "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
+
+ListeEntites "*\n- _equipements" *--> Equipement : "> répertorie des équipements"
 
 
 class Donjon {

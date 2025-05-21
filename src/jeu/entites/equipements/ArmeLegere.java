@@ -4,7 +4,7 @@ import jeu.De;
 import jeu.Statistiques;
 
 public class ArmeLegere extends Arme {
-    public ArmeLegere(String nom, De degats) {
-        super(nom, degats, 1, new Statistiques());
+    public ArmeLegere(String nom, int facesDe, int nombreDe) {
+        super(nom, facesDe, nombreDe,1, new Statistiques());
     }
 }
