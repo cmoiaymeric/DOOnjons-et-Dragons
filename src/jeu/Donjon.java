@@ -62,7 +62,7 @@ public class Donjon {
         _obstacles.add(obstacle);
     }
 
-    public String affiche() {
+    public String afficher() {
         StringBuilder sb = new StringBuilder();
         String[][] carte = creerCarte();
 
