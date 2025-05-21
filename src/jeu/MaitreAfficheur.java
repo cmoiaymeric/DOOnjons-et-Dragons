@@ -13,7 +13,7 @@ public class MaitreAfficheur {
         System.out.println("Nombre de joueur : ");
         int nbJoueur = scanner.nextInt();
         for (int i=0; i<nbJoueur; i++) {
-            System.out.println("Joueur "+i+", choisissez un nom : ");
+            System.out.println("Joueur "+(i+1)+", choisissez un nom : ");
             String nom = scanner.nextLine();
             System.out.println("Choisissez une race : ");
             int race = 0;
@@ -43,7 +43,8 @@ public class MaitreAfficheur {
             System.out.println("Vous avez fait "+initiative);
 
             MAITRE.creerJoueur(nom,classe,race,force,dexterite,vitesse,initiative);
-            ListeEntites.getJoueur(i);
+            MAITRE.afficherJoueur(i);
+            System.out.println();
         }
     }
 }

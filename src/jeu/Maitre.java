@@ -5,6 +5,8 @@ import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.*;
 import jeu.entites.personnages.races.*;
 
+import java.util.List;
+
 public class Maitre {
 
     private Donjon _donjon;
