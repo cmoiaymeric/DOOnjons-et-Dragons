@@ -16,7 +16,7 @@ public class Main {
         p1.equiperArme(2);
         p1.equiperArme(4);
         p1.equiperArmure(1);
-        System.out.println(p1.affichePersonnage("Jean"));
+        System.out.println(p1.affichePersonnage());
 
 
         Maitre maitre = new Maitre();
@@ -41,5 +41,8 @@ public class Main {
 
         System.out.println(maitre.afficheDonjon());
         System.out.println(maitre2.afficheDonjon());
+
+        MaitreAfficheur m = new MaitreAfficheur();
+        m.creerJoueurs();
     }
 }

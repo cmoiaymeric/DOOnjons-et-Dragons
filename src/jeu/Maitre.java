@@ -12,6 +12,8 @@ import java.util.List;
 public class Maitre {
     private Donjon _donjon;
 
+    private List<Personnage> _persoInitiative;
+
 
     public void creerJoueur(String nom, int classe, int race, int force, int dexterite, int vitesse, int initiative) {
         Statistiques stats = new Statistiques(0, force, dexterite, vitesse, initiative);
