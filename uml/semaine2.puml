@@ -197,9 +197,12 @@ Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
 
 
-class Entites {
+class ListeEntites {
     + {static} getEquipement(nom : String) : Equipement
 }
+
+ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
+ListeEntites "*\n- _equipements" *--> Equipement : "> répertorie des équipements"
 
 
 class Donjon {

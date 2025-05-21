@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 public class ListeEntites {
+    private static List<Joueur> _joueurs = new ArrayList<>();
+
     private static Map<String,Equipement> _equipements = new HashMap<>() {{
         put("cotte de maille",new ArmureLourde("Cotte de maille", 11));
         put("épée longue",new ArmeLourde("Épée longue", 8,1));
@@ -23,5 +25,9 @@ public class ListeEntites {
 
     public static Equipement getEquipement(String nom) {
         return _equipements.get(nom);
+    }
+
+    public static void ajouteJoueur(Joueur joueur) {
+        _joueurs.add(joueur);
     }
 }
