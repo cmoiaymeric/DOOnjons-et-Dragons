@@ -15,23 +15,22 @@ public class Maitre {
     private List<Joueur> _joueurs = new ArrayList<Joueur>();
     private List<Monstre> _monstres = new ArrayList<Monstre>();
 
-    public Maitre() {
-    }
 
-    public void creerJoueur(String nom, EnumClasses classe, EnumRaces race, int force, int dexterite, int vitesse, int initiative) {
+    public void creerJoueur(String nom, int classe, int race, int force, int dexterite, int vitesse, int initiative) {
         Statistiques stats = new Statistiques(0, force, dexterite, vitesse, initiative);
-        Race ra = new Race("race inconnue",new Statistiques());
+        Race ra = new Race("Race inconnue",new Statistiques());
+
         switch (race) {
-            case HUMAIN -> ra = new Humain();
-            case NAIN -> ra = new Nain();
-            case ELFE -> ra = new Elfe();
-            case HALFELIN -> ra = new Halfelin();
+            case 1 -> ra = new Humain();
+            case 2 -> ra = new Nain();
+            case 3 -> ra = new Elfe();
+            case 4 -> ra = new Halfelin();
         }
         switch (classe) {
-            case GUERRIER -> _joueurs.add(new Guerrier(nom,ra,stats));
-            case CLERC -> _joueurs.add(new Clerc(nom,ra,stats));
-            case MAGICIEN -> _joueurs.add(new Magicien(nom,ra,stats));
-            case ROUBLARD -> _joueurs.add(new Roublard(nom,ra,stats));
+            case 1 -> _joueurs.add(new Guerrier(nom,ra,stats));
+            case 2 -> _joueurs.add(new Clerc(nom,ra,stats));
+            case 3 -> _joueurs.add(new Magicien(nom,ra,stats));
+            case 4 -> _joueurs.add(new Roublard(nom,ra,stats));
         }
 
     }
@@ -50,11 +49,11 @@ public class Maitre {
         _joueurs.get(indicePersonnage).setPosition(posX,posY);
         _donjon.ajouteJoueur(_joueurs.get(indicePersonnage));
     }
+
     public void placeMonstre(int indiceMonstre, int posX, int posY) {
         _monstres.get(indiceMonstre).setPosition(posX,posY);
         _donjon.ajouteMonstre(_monstres.get(indiceMonstre));
     }
-
 
     public void placeEquipement(Equipement equipement, int posX, int posY) {
         equipement.setPosition(posX,posY);

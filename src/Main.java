@@ -16,12 +16,15 @@ public class Main {
         p1.equiperArme(2);
         p1.equiperArme(4);
         p1.equiperArmure(1);
-        System.out.println(p1.affichePersonnage());
+        System.out.println(p1.affichePersonnage("Jean"));
 
 
         Maitre maitre = new Maitre();
         Maitre maitre2 = new Maitre();
-        maitre.creerJoueur("Michel", EnumClasses.MAGICIEN,EnumRaces.NAIN,10,10,10,10);
+        maitre.creerJoueur("Michel", 1,2,10,10,10,10);
+
+        System.out.println();
+
         maitre.creerMonstre("Mechant",20,10,10,10,10);
 
         maitre2.initialiseDonjon("Quoicoufeur", 15,15);
