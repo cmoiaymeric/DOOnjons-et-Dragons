@@ -199,9 +199,13 @@ Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
 class ListeEntites {
     + {static} getEquipement(nom : String) : Equipement
+    + {static} ajouteJoueur(joueur : Joueur)
+    + {static} ajouteMonstre(monstre : Monstre)
 }
 
 ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
+ListeEntites "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
+
 ListeEntites "*\n- _equipements" *--> Equipement : "> répertorie des équipements"
 
 

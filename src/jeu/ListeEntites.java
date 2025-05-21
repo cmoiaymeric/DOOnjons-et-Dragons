@@ -2,6 +2,7 @@ package jeu;
 
 import jeu.entites.equipements.*;
 import jeu.entites.personnages.Joueur;
+import jeu.entites.personnages.Monstre;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,6 +11,7 @@ import java.util.Map;
 
 public class ListeEntites {
     private static List<Joueur> _joueurs = new ArrayList<>();
+    private static List<Monstre> _monstres = new ArrayList<>();
 
     private static Map<String,Equipement> _equipements = new HashMap<>() {{
         put("cotte de maille",new ArmureLourde("Cotte de maille", 11));
@@ -29,5 +31,8 @@ public class ListeEntites {
 
     public static void ajouteJoueur(Joueur joueur) {
         _joueurs.add(joueur);
+    }
+    public static void ajouteMonstre(Monstre monstre) {
+        _monstres.add(monstre);
     }
 }
