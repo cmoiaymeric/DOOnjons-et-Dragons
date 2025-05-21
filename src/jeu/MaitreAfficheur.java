@@ -16,13 +16,15 @@ public class MaitreAfficheur {
             System.out.println("Joueur "+(i+1)+", choisissez un nom : ");
             String nom = scanner.nextLine();
             System.out.println("Choisissez une race : ");
-            int race = 0;
-            while (0 < race && race < 5) {
+            int race = scanner.nextInt();
+            while (race < 1 && 4 < race) {
+                System.out.println("Entrée invalide");
                 race = scanner.nextInt();
             }
             System.out.println("Choisissez une classe : ");
-            int classe = 0;
-            while (0<classe && classe<5) {
+            int classe = scanner.nextInt();
+            while (race < 1 && 4 < race) {
+                System.out.println("Entrée invalide");
                 classe = scanner.nextInt();
             }
 
