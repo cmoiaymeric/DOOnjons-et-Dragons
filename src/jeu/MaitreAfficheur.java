@@ -29,25 +29,24 @@ public class MaitreAfficheur {
                 classe = scanner.nextInt();
             }
 
-            System.out.println("Lancez un dé pour la force : ");
+            System.out.println("Lancez un 4d4 pour la force : ");
             int force = De.lancer(4,4);
             System.out.println("Vous avez fait "+force);
 
-            System.out.println("Lancez un dé pour la dextérité : ");
+            System.out.println("Lancez un 4d4 pour la dextérité : ");
             int dexterite = De.lancer(4,4);
             System.out.println("Vous avez fait "+dexterite);
 
-            System.out.println("Lancez un dé poour la vitesse : ");
+            System.out.println("Lancez un 4d4 poour la vitesse : ");
             int vitesse = De.lancer(4,4);
             System.out.println("Vous avez fait "+vitesse);
 
-            System.out.println("Lancez un dé pour l'initiative : ");
+            System.out.println("Lancez un 4d4 pour l'initiative : ");
             int initiative = De.lancer(4,4);
             System.out.println("Vous avez fait "+initiative);
 
-            MAITRE.creerJoueur(nom,classe,race,force,dexterite,vitesse,initiative);
-            MAITRE.afficherJoueur(i);
-            System.out.println();
+            MAITRE.creerJoueur(nom,classe,race,force+3,dexterite+3,vitesse+3,initiative+3);
+            System.out.println("\n"+MAITRE.afficherJoueur(i)+"\n");
         }
     }
 }
