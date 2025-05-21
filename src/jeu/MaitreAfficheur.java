@@ -10,6 +10,7 @@ public class MaitreAfficheur {
     }
 
     public void creerJoueurs() {
+        System.out.println("--- CRÉATION DES JOUEURS ---");
         System.out.println("Nombre de joueur : ");
         int nbJoueur = scanner.nextInt();
         for (int i=0; i<nbJoueur; i++) {
@@ -48,5 +49,31 @@ public class MaitreAfficheur {
             MAITRE.creerJoueur(nom,classe,race,force+3,dexterite+3,vitesse+3,initiative+3);
             System.out.println("\n"+MAITRE.afficherJoueur(i)+"\n");
         }
+    }
+
+    public void creerDonjon() {
+        System.out.println("--- CRÉATION D'UN DONJON ---");
+        System.out.println("Entrez le nom du donjon : ");
+        String nomDonjon = scanner.next();
+
+        System.out.println("Entrez la largeur du donjon (entre 15 et 25) : ");
+        int largeur = scanner.nextInt();
+        while (largeur < 15 || 25 < largeur) {
+            System.out.println("Entrée invalide");
+            largeur = scanner.nextInt();
+        }
+        System.out.println("Entrez la hauteur du donjon (entre 15 et 25) : ");
+        int hauteur = scanner.nextInt();
+        while (hauteur < 15 || 25 < hauteur) {
+            System.out.println("Entrée invalide");
+            hauteur = scanner.nextInt();
+        }
+        MAITRE.initialiseDonjon(nomDonjon,largeur,hauteur);
+    }
+
+    public void creerMonstres() {
+        System.out.println("--- CRÉATION DES MONSTRES ---");
+        System.out.println("Entrez le nombre de monstres à créer");
+        int nbMonstre = scanner.nextInt();
     }
 }
