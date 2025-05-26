@@ -42,4 +42,7 @@ public class ListeEntites {
     public static Monstre getMonstre(int indice) {
         return _monstres.get(indice);
     }
+
+    public static int getNombreJoueurs() {return _joueurs.size();}
+    public static int getNombreMonstres() {return _monstres.size();}
 }

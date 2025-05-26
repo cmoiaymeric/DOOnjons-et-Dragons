@@ -1,5 +1,7 @@
 package jeu;
 
+import jeu.entites.personnages.Joueur;
+
 import java.util.Scanner;
 
 public class MaitreAfficheur {
@@ -7,6 +9,24 @@ public class MaitreAfficheur {
     private Scanner scanner;
     public MaitreAfficheur() {
         scanner = new Scanner(System.in);
+    }
+
+    public int[] demandeCoordonées(int largeurMax, int hauteurMax) {
+        boolean valide = false;
+        int posX = 0;
+        int posY = 0;
+        while (!valide) {
+            String input = scanner.next();
+            posX = input.charAt(0) - 64;
+            posY = Integer.parseInt(input.substring(1));
+            if ((posX > 0 && posX <= largeurMax) && (posY > 0 && posY <= hauteurMax)) {
+                valide = true;
+            }
+            else{
+                System.out.println("Coordonnés invalides\n");
+            }
+        }
+        return new int[] {posX, posY};
     }
 
     public void creerJoueurs() {
@@ -88,7 +108,7 @@ public class MaitreAfficheur {
         int nbMonstre = scanner.nextInt();
 
         for (int i=1; i<=nbMonstre; i++) {
-            System.out.println("Entrez une espèce pour votre monstre "+i);
+            System.out.println("Entrez un nom d'espèce pour votre monstre "+i);
             String nom = scanner.next();
 
             System.out.println("Entrez la portée de ses attaques (1 pour du corps à corps)");
@@ -147,5 +167,17 @@ public class MaitreAfficheur {
             }
         }
         System.out.println(MAITRE.afficheDonjon());
+    }
+
+    public void placerJoueurs() {
+        System.out.println("--- PLACEMENT DES JOUEURS ---");
+
+        for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
+            Joueur joueur = ListeEntites.getJoueur(i);
+            System.out.println("Entrez les coordonnées (du type <A1>) pour ce joueur : ");
+            System.out.println(joueur);
+
+        }
+
     }
 }
