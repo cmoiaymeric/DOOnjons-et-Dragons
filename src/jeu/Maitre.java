@@ -32,8 +32,8 @@ public class Maitre {
         }
 
     }
-    public void creerMonstre(String nom, int pv, int force, int dexterite, int vitesse, int initiative) {
-        ListeEntites.ajouteMonstre(new Monstre(nom,1,new Statistiques(pv, force, dexterite, vitesse, initiative)));
+    public void creerMonstre(String nom, int degats, int portee, int pv, int force, int dexterite, int vitesse, int initiative) {
+        ListeEntites.ajouteMonstre(new Monstre(nom,1, degats, portee, new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
@@ -63,7 +63,7 @@ public class Maitre {
     }
 
     public String afficherJoueur(int indice) {
-        return ListeEntites.getJoueur(indice).afficherPersonnage();
+        return ListeEntites.getJoueur(indice).afficherJoueur();
     }
 
 
