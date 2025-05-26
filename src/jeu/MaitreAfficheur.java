@@ -79,12 +79,38 @@ public class MaitreAfficheur {
         }
         MAITRE.initialiseDonjon(nomDonjon,largeur,hauteur);
         placerObstables(hauteur,largeur);
+        creerMonstres();
     }
 
     public void creerMonstres() {
         System.out.println("--- CRÉATION DES MONSTRES ---");
         System.out.println("Entrez le nombre de monstres à créer");
         int nbMonstre = scanner.nextInt();
+
+        for (int i=1; i<=nbMonstre; i++) {
+            System.out.println("Entrez une espèce pour votre monstre "+i);
+            String nom = scanner.next();
+
+            System.out.println("Entrez la portée de ses attaques (1 pour du corps à corps)");
+            int portee = scanner.nextInt();
+
+            System.out.println("Entrez les dégats du monstres");
+            int degats = scanner.nextInt();
+
+            System.out.println("Entrez les pv du monstre");
+            int pv = scanner.nextInt();
+            System.out.println("Entrez la force du monstre");
+            int force = scanner.nextInt();
+            System.out.println("Entrez la dexterité du monstre");
+            int dexterite = scanner.nextInt();
+            System.out.println("Entrez la vitesse du monstre");
+            int vitesse = scanner.nextInt();
+            System.out.println("Entrez la initiative du monstre");
+            int initiative = scanner.nextInt();
+
+            MAITRE.creerMonstre(nom, degats, portee, pv, force, dexterite, vitesse, initiative);
+            System.out.println(ListeEntites.getMonstre(i-1).afficherMonstre());
+        }
     }
 
     public void placerObstables(int hauteurMax, int largeurMax){

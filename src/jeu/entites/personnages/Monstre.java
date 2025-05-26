@@ -5,9 +5,25 @@ import jeu.entites.personnages.Personnage;
 
 public class Monstre extends Personnage {
     private int _numero;
+    private int _degats;
+    private int _portee;
 
-    public Monstre(String nom, int numero, Statistiques statsMax) {
+    public Monstre(String nom, int numero, int degats, int portee, Statistiques statsMax) {
         super(nom, statsMax);
         _numero = numero;
+        _degats = degats;
+        _portee = portee;
+    }
+
+    public String afficherMonstre() {
+        String txt = getNom()+" : \n";
+        txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
+        txt+="\tDegats : "+_degats+"\n";
+        txt+="\tPortée : "+_portee+"\n";
+        txt+="\tForce : "+_stats.getForce()+"\n";
+        txt+="\tDextérité : "+_stats.getDexterite()+"\n";
+        txt+="\tVitesse : "+_stats.getVitesse()+"\n";
+
+        return txt;
     }
 }
