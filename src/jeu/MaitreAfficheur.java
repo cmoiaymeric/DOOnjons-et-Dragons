@@ -78,11 +78,48 @@ public class MaitreAfficheur {
             hauteur = scanner.nextInt();
         }
         MAITRE.initialiseDonjon(nomDonjon,largeur,hauteur);
+        placerObstables(hauteur,largeur);
     }
 
     public void creerMonstres() {
         System.out.println("--- CRÉATION DES MONSTRES ---");
         System.out.println("Entrez le nombre de monstres à créer");
         int nbMonstre = scanner.nextInt();
+    }
+
+    public void placerObstables(int hauteurMax, int largeurMax){
+
+        System.out.println("--- PLACEMENT DES OBSTACLES ---");
+
+        boolean stopPlacer = false;
+        while (!stopPlacer) {
+
+            System.out.println(MAITRE.afficheDonjon());
+            System.out.println("Taper \"end\" pour arrêter de placer des obstacles");
+            System.out.println("Pour placer un obstacle entrez le couple lettre, chiffre (ex: A1) : ");
+            String Obstacle = scanner.next();
+
+            if (Obstacle.equals("end")) {
+                stopPlacer = true;
+            }
+
+            else {
+                System.out.println("Pour placer un obstacle entrez le couple lettre, chiffre (ex: A1) : \n");
+
+                if (Obstacle.length() >= 2) {
+                    int posX = Obstacle.charAt(0) - 64;
+                    int posY = Integer.parseInt(Obstacle.substring(1));
+                    if ((posX > 0 && posX <= largeurMax) && (posY > 0 && posY <= hauteurMax)) {
+                        MAITRE.placerObstacle(posX, posY);
+                    }
+                    else{
+                        System.out.println("Coordonnés invalides\n");
+                    }
+                } else {
+                    System.out.println("Coordonnées invalides, réessayez.");
+                }
+            }
+        }
+        System.out.println(MAITRE.afficheDonjon());
     }
 }
