@@ -8,12 +8,18 @@ public class Monstre extends Personnage {
     private int _degats;
     private int _portee;
 
-    public Monstre(String nom, int numero, int degats, int portee, Statistiques statsMax) {
+    public Monstre(String nom, int degats, int portee, Statistiques statsMax) {
         super(nom, statsMax);
-        _numero = numero;
+        _numero = 1;
         _degats = degats;
         _portee = portee;
     }
+
+    public Monstre (Monstre autre, int numero) {
+        this(autre.getNom(), autre._degats, autre._portee, autre._stats);
+        _numero = numero;
+    }
+
 
     public String afficherMonstre() {
         String txt = getNom()+" : \n";
