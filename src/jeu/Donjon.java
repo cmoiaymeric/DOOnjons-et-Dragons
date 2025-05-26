@@ -32,6 +32,9 @@ public class Donjon {
         _entites = new ArrayList<>();
     }
 
+    public int getLargeur() {return _largeur;}
+    public int getHauteur() {return _hauteur;}
+
     private String[][] creerCarte() {
         String[][] map = new String[_hauteur][_largeur];
         for (int y=0; y<_hauteur; y++) {

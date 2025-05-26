@@ -109,6 +109,7 @@ public class MaitreAfficheur {
             int initiative = scanner.nextInt();
 
             MAITRE.creerMonstre(nom, degats, portee, pv, force, dexterite, vitesse, initiative);
+            System.out.println(ListeEntites.getMonstre(i-1).afficherMonstre());
         }
     }
 }

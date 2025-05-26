@@ -17,9 +17,9 @@ public class Monstre extends Personnage {
 
     public String afficherMonstre() {
         String txt = getNom()+" : \n";
+        txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
         txt+="\tDegats : "+_degats+"\n";
         txt+="\tPortée : "+_portee+"\n";
-        txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
         txt+="\tForce : "+_stats.getForce()+"\n";
         txt+="\tDextérité : "+_stats.getDexterite()+"\n";
         txt+="\tVitesse : "+_stats.getVitesse()+"\n";

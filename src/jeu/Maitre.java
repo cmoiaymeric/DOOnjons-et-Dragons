@@ -65,6 +65,9 @@ public class Maitre {
     public String afficherJoueur(int indice) {
         return ListeEntites.getJoueur(indice).afficherJoueur();
     }
+    public String afficherMonstre(int indice) {
+        return ListeEntites.getJoueur(indice).afficherJoueur();
+    }
 
 
     public String afficheDonjon() {
