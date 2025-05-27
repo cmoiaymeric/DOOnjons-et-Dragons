@@ -158,13 +158,9 @@ public class MaitreAfficheur {
                 System.out.println("Pour placer un obstacle entrez le couple lettre, chiffre (ex: A1) : \n");
 
                 if (Obstacle.length() >= 2) {
-                    System.out.println("Obstacle : " + Obstacle);
                     Obstacle = Obstacle.replaceAll("\\s+","");
-                    System.out.println("Obstacle : " + Obstacle);
                     int posX = Obstacle.charAt(0) - 64;
-                    System.out.println("posX : " + posX);
                     int posY = Integer.parseInt(Obstacle.substring(1));
-                    System.out.println("posY : " + posY);
                     if ((posX > 0 && posX <= largeurMax) && (posY > 0 && posY <= hauteurMax)) {
                         MAITRE.placerObstacle(posX, posY);
                     }
