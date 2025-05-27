@@ -1,6 +1,7 @@
 package jeu;
 
 import jeu.entites.personnages.Joueur;
+import jeu.entites.personnages.Monstre;
 
 import java.util.Scanner;
 
@@ -98,8 +99,11 @@ public class MaitreAfficheur {
             hauteur = scanner.nextInt();
         }
         MAITRE.initialiseDonjon(nomDonjon,largeur,hauteur);
-        placerObstables(hauteur,largeur);
+        placerObstables(largeur,hauteur);
         creerMonstres();
+        placerJoueurs(largeur,hauteur);
+        placerMonstres(largeur,hauteur);
+        System.out.println(MAITRE.afficheDonjon());
     }
 
     public void creerMonstres() {
@@ -133,7 +137,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void placerObstables(int hauteurMax, int largeurMax){
+    public void placerObstables(int largeurMax, int hauteurMax){
 
         System.out.println("--- PLACEMENT DES OBSTACLES ---");
 
@@ -169,15 +173,31 @@ public class MaitreAfficheur {
         System.out.println(MAITRE.afficheDonjon());
     }
 
-    public void placerJoueurs() {
+    public void placerJoueurs(int largeurMax, int hauteurMax) {
         System.out.println("--- PLACEMENT DES JOUEURS ---");
 
         for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
-            Joueur joueur = ListeEntites.getJoueur(i);
+            System.out.println(MAITRE.afficheDonjon());
             System.out.println("Entrez les coordonnées (du type <A1>) pour ce joueur : ");
-            System.out.println(joueur);
-
+            System.out.println(ListeEntites.getJoueur(i));
+            int[] pos = demandeCoordonées(largeurMax, hauteurMax);
+            MAITRE.placerJoueur(i,pos[0],pos[1]);
         }
+    }
 
+    public void placerMonstres(int largeurMax, int hauteurMax) {
+        System.out.println("--- PLACEMENT DES MONSTRES ---");
+        for (int m=0; m<ListeEntites.getNombreMonstres(); m++) {
+            Monstre monstre = ListeEntites.getMonstre(m);
+            System.out.println("Entrez le nombre à placer de "+monstre.getNom());
+            int nombre = scanner.nextInt();
+
+            for (int n=1; n<=nombre; n++) {
+                System.out.println(MAITRE.afficheDonjon());
+                System.out.println("Entrez les coordonées du "+monstre.getNom()+" numéro "+n);
+                int[] pos = demandeCoordonées(largeurMax,hauteurMax);
+                MAITRE.placerMonstre(m,n,pos[0],pos[1]);
+            }
+        }
     }
 }
