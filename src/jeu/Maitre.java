@@ -32,6 +32,11 @@ public class Maitre {
         }
 
     }
+
+    public boolean caseOccupee(int x, int y) {
+        return _donjon.caseOccupee(x,y);
+    }
+
     public void creerMonstre(String nom, int degats, int portee, int pv, int force, int dexterite, int vitesse, int initiative) {
         ListeEntites.ajouteMonstre(new Monstre(nom, degats, portee, new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }

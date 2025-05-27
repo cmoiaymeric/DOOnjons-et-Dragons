@@ -17,11 +17,11 @@ public class MaitreAfficheur {
         int posX = 0;
         int posY = 0;
         while (!valide) {
-            String input = scanner.nextLine();
-            input = input.replaceAll("\\s+","");
+            String input = scanner.next();
+            //input = input.replaceAll("\\s+","");
             posX = input.charAt(0) - 64;
             posY = Integer.parseInt(input.substring(1));
-            if ((posX > 0 && posX <= largeurMax) && (posY > 0 && posY <= hauteurMax)) {
+            if ((posX > 0 && posX <= largeurMax) && (posY > 0 && posY <= hauteurMax) && !MAITRE.caseOccupee(posX,posY)) {
                 valide = true;
             }
             else{
@@ -202,4 +202,6 @@ public class MaitreAfficheur {
             }
         }
     }
+
+
 }

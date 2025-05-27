@@ -35,6 +35,15 @@ public class Donjon {
     public int getLargeur() {return _largeur;}
     public int getHauteur() {return _hauteur;}
 
+    public boolean caseOccupee(int x, int y) {
+        for (Entite obstacle : _obstacles) {
+            if (obstacle.getX()==x && obstacle.getY()==y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private String[][] creerCarte() {
         String[][] map = new String[_hauteur][_largeur];
         for (int y=0; y<_hauteur; y++) {
