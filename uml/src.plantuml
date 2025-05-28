@@ -1,0 +1,256 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Arme {
+  + Arme(String, int, int, int, Statistiques): 
+   degats: int
+   portee: int
+   bonus: Statistiques
+}
+class ArmeDistance {
+  + ArmeDistance(String, int, int, int): 
+}
+class ArmeLegere {
+  + ArmeLegere(String, int, int): 
+}
+class ArmeLourde {
+  + ArmeLourde(String, int, int): 
+}
+class Armure {
+  + Armure(String, int, Statistiques): 
+   armrure: int
+   bonus: Statistiques
+}
+class ArmureLegere {
+  + ArmureLegere(String, int): 
+}
+class ArmureLourde {
+  + ArmureLourde(String, int): 
+}
+class Clerc {
+  + Clerc(String, Race, Statistiques): 
+}
+class De {
+  + De(): 
+  + lancer(int, int): int
+  + lancer(int): int
+}
+class Donjon {
+  + Donjon(String, int, int): 
+  + ajouteMonstre(Monstre): void
+  + ajouteEquipement(Equipement): void
+  + ajouteObstacle(Obstacle): void
+  + ajouteEntite(Entite): void
+  + ajouteJoueur(Joueur): void
+  + caseOccupee(int, int): boolean
+  - creerCarte(): String[][]
+  + afficher(): String
+   largeur: int
+   hauteur: int
+}
+class Elfe {
+  + Elfe(): 
+}
+class Entite {
+  + Entite(String): 
+  + setPosition(int, int): void
+  + distanceEntre(Entite): int
+   nom: String
+   y: int
+   pseudo: String
+   x: int
+   position: Position
+}
+enum EnumClasses << enumeration >> {
+  + EnumClasses(): 
+  + values(): EnumClasses[]
+  + valueOf(String): EnumClasses
+}
+enum EnumRaces << enumeration >> {
+  + EnumRaces(): 
+  + values(): EnumRaces[]
+  + valueOf(String): EnumRaces
+}
+class Equipement {
+  + Equipement(String): 
+}
+class Guerrier {
+  + Guerrier(String, Race, Statistiques): 
+}
+class Halfelin {
+  + Halfelin(): 
+}
+class Humain {
+  + Humain(): 
+}
+class Joueur {
+  + Joueur(String, String, Race, Statistiques): 
+  + afficheInventaire(): String
+  + afficherJoueur(): String
+  + armureEquipee(): Armure
+  + ajoutInventaire(Equipement): void
+  + equiperArme(int): boolean
+  + armeEquipee(): Arme
+  + attaquer(Monstre): boolean
+  + equiperArmure(int): boolean
+  + toString(): String
+}
+class ListeEntites {
+  + ListeEntites(): 
+  + getMonstre(int): Monstre
+  + ajouteMonstre(Monstre): void
+  + getEquipement(int): Equipement
+  + ajouteJoueur(Joueur): void
+  + getEquipement(String): Equipement
+  + getJoueur(int): Joueur
+   nombreJoueurs: int
+   nombreMonstres: int
+}
+class Magicien {
+  + Magicien(String, Race, Statistiques): 
+}
+class Main {
+  + Main(): 
+  + main(String[]): void
+}
+class Maitre {
+  + Maitre(): 
+  + afficherJoueur(int): String
+  + placerObstacle(int, int): void
+  + afficherMonstre(int): String
+  + initialiseDonjon(String, int, int): void
+  + placerMonstre(int, int, int, int): void
+  + placerJoueur(int, int, int): void
+  + placerEquipement(Equipement, int, int): void
+  + afficheDonjon(): String
+  + caseOccupee(int, int): boolean
+  + creerJoueur(String, int, int, int, int, int, int): void
+  + creerMonstre(String, int, int, int, int, int, int, int): void
+}
+class MaitreAfficheur {
+  + MaitreAfficheur(): 
+  + creerDonjon(): void
+  + placerJoueurs(int, int): void
+  + creerMonstres(): void
+  + placerObstables(int, int): void
+  + demandeCoordonées(int, int): Position
+  + placerEquipements(int, int): void
+  + creerJoueurs(): void
+  + placerMonstres(int, int): void
+}
+class Monstre {
+  + Monstre(String, int, int, Statistiques): 
+  + Monstre(Monstre, int): 
+  + afficherMonstre(): String
+}
+class Nain {
+  + Nain(): 
+}
+class Obstacle {
+  + Obstacle(int, int): 
+}
+class Personnage {
+  + Personnage(String, Statistiques): 
+   pv: int
+}
+class Position {
+  + Position(int, int): 
+  + Position(): 
+  + Position(Position): 
+  + distanceEntre(Position): int
+}
+class Race {
+  + Race(String, Statistiques): 
+   nom: String
+   stats: Statistiques
+}
+class Roublard {
+  + Roublard(String, Race, Statistiques): 
+}
+class Statistiques {
+  + Statistiques(int, int, int, int, int): 
+  + Statistiques(): 
+  - vie: int
+  - force: int
+  - vitesse: int
+  - initiative: int
+  - dexterite: int
+  + soustrait(Statistiques): void
+  + additionne(Statistiques): void
+  + copier(Statistiques): void
+   force: int
+   vie: int
+   vitesse: int
+   dexterite: int
+   initiative: int
+}
+
+Arme             -[#000082,plain]-^  Equipement      
+Arme            "1" *-[#595959,plain]-> "_bonus\n1" Statistiques    
+ArmeDistance     -[#000082,plain]-^  Arme            
+ArmeDistance     -[#595959,dashed]->  Statistiques    : "«create»"
+ArmeLegere       -[#000082,plain]-^  Arme            
+ArmeLegere       -[#595959,dashed]->  Statistiques    : "«create»"
+ArmeLourde       -[#000082,plain]-^  Arme            
+ArmeLourde       -[#595959,dashed]->  Statistiques    : "«create»"
+Armure           -[#000082,plain]-^  Equipement      
+Armure          "1" *-[#595959,plain]-> "_bonus\n1" Statistiques    
+ArmureLegere     -[#000082,plain]-^  Armure          
+ArmureLegere     -[#595959,dashed]->  Statistiques    : "«create»"
+ArmureLourde     -[#000082,plain]-^  Armure          
+ArmureLourde     -[#595959,dashed]->  Statistiques    : "«create»"
+Clerc            -[#000082,plain]-^  Joueur          
+Donjon          "1" *-[#595959,plain]-> "_joueurs\n*" Entite          
+Elfe             -[#000082,plain]-^  Race            
+Elfe             -[#595959,dashed]->  Statistiques    : "«create»"
+Entite          "1" *-[#595959,plain]-> "_position\n1" Position        
+Entite           -[#595959,dashed]->  Position        : "«create»"
+Equipement       -[#000082,plain]-^  Entite          
+Guerrier         -[#000082,plain]-^  Joueur          
+Halfelin         -[#000082,plain]-^  Race            
+Halfelin         -[#595959,dashed]->  Statistiques    : "«create»"
+Humain           -[#000082,plain]-^  Race            
+Humain           -[#595959,dashed]->  Statistiques    : "«create»"
+Joueur          "1" *-[#595959,plain]-> "_inventaire\n*" Equipement      
+Joueur           -[#000082,plain]-^  Personnage      
+Joueur          "1" *-[#595959,plain]-> "_race\n1" Race            
+ListeEntites     -[#595959,dashed]->  ArmeDistance    : "«create»"
+ListeEntites     -[#595959,dashed]->  ArmeLegere      : "«create»"
+ListeEntites     -[#595959,dashed]->  ArmeLourde      : "«create»"
+ListeEntites     -[#595959,dashed]->  ArmureLegere    : "«create»"
+ListeEntites     -[#595959,dashed]->  ArmureLourde    : "«create»"
+ListeEntites    "1" *-[#595959,plain]-> "_equipements\n*" Equipement      
+ListeEntites    "1" *-[#595959,plain]-> "_joueurs\n*" Joueur          
+ListeEntites    "1" *-[#595959,plain]-> "_monstres\n*" Monstre         
+Magicien         -[#000082,plain]-^  Joueur          
+Main             -[#595959,dashed]->  MaitreAfficheur : "«create»"
+Maitre           -[#595959,dashed]->  Clerc           : "«create»"
+Maitre          "1" *-[#595959,plain]-> "_donjon\n1" Donjon          
+Maitre           -[#595959,dashed]->  Donjon          : "«create»"
+Maitre           -[#595959,dashed]->  Elfe            : "«create»"
+Maitre           -[#595959,dashed]->  Guerrier        : "«create»"
+Maitre           -[#595959,dashed]->  Halfelin        : "«create»"
+Maitre           -[#595959,dashed]->  Humain          : "«create»"
+Maitre           -[#595959,dashed]->  Magicien        : "«create»"
+Maitre           -[#595959,dashed]->  Monstre         : "«create»"
+Maitre           -[#595959,dashed]->  Nain            : "«create»"
+Maitre           -[#595959,dashed]->  Obstacle        : "«create»"
+Maitre          "1" *-[#595959,plain]-> "_persoInitiative\n*" Personnage      
+Maitre           -[#595959,dashed]->  Race            : "«create»"
+Maitre           -[#595959,dashed]->  Roublard        : "«create»"
+Maitre           -[#595959,dashed]->  Statistiques    : "«create»"
+MaitreAfficheur  -[#595959,dashed]->  Maitre          : "«create»"
+MaitreAfficheur "1" *-[#595959,plain]-> "MAITRE\n1" Maitre          
+MaitreAfficheur  -[#595959,dashed]->  Position        : "«create»"
+Monstre          -[#000082,plain]-^  Personnage      
+Nain             -[#000082,plain]-^  Race            
+Nain             -[#595959,dashed]->  Statistiques    : "«create»"
+Obstacle         -[#000082,plain]-^  Entite          
+Personnage       -[#000082,plain]-^  Entite          
+Personnage      "1" *-[#595959,plain]-> "_stats\n1" Statistiques    
+Race            "1" *-[#595959,plain]-> "_bonus\n1" Statistiques    
+Roublard         -[#000082,plain]-^  Joueur          
+@enduml

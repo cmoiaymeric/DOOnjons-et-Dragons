@@ -14,21 +14,12 @@ public class Donjon {
     private int _largeur;
     private int _hauteur;
 
-    private List<Entite> _joueurs;
-    private List<Entite> _monstres;
-    private List<Entite> _equipements;
-    private List<Entite> _obstacles;
-
     private List<Entite> _entites;
 
     public Donjon(String nom, int largeur, int hauteur) {
         _nom=nom;
         _largeur=largeur;
         _hauteur=hauteur;
-        _joueurs = new ArrayList<>();
-        _monstres = new ArrayList<>();
-        _equipements = new ArrayList<>();
-        _obstacles = new ArrayList<>();
         _entites = new ArrayList<>();
     }
 
@@ -36,7 +27,7 @@ public class Donjon {
     public int getHauteur() {return _hauteur;}
 
     public boolean caseOccupee(int x, int y) {
-        for (Entite entite : _obstacles) {
+        for (Entite entite : _entites) {
             if (entite.getX()==x && entite.getY()==y) {
                 return true;
             }
@@ -59,19 +50,6 @@ public class Donjon {
 
     public void ajouteEntite(Entite entite) {
         _entites.add(entite);
-    }
-
-    public void ajouteJoueur(Joueur joueur) {
-        _joueurs.add(joueur);
-    }
-    public void ajouteMonstre(Monstre monstre) {
-        _monstres.add(monstre);
-    }
-    public void ajouteEquipement(Equipement equipement) {
-        _equipements.add(equipement);
-    }
-    public void ajouteObstacle(Obstacle obstacle) {
-        _obstacles.add(obstacle);
     }
 
     public String afficher() {
