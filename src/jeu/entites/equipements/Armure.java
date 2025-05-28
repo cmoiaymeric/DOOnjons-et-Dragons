@@ -4,16 +4,10 @@ import jeu.Statistiques;
 
 public class Armure extends Equipement {
     protected int _armure;
-    protected Statistiques _bonus;
 
     public Armure(String nom, int armure, Statistiques bonus) {
-        super(nom, TypesEquipement.ARMURE);
+        super(nom, TypesEquipement.ARMURE, bonus);
         _armure = armure;
-        _bonus = bonus;
-    }
-
-    public Statistiques getBonus() {
-        return _bonus;
     }
 
     public int getArmrure() {

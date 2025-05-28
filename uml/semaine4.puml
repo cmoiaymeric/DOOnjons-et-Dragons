@@ -235,12 +235,9 @@ class Maitre {
     + afficherJoueur(indiceJoueur : Integer) : String
     + afficherMonstre(indiceMonstre : Integer) : String
     + afficheDonjon() : String
-    + joueurEquipeArme(indiceJoueur : Integer, indiceArme : Integer)
-    + joueurEquipeArmure(indiceJoueur : Integer, indiceArmure : Integer)
-    +
 }
 
-Maitre "1\n- _donjon" *---> Donjon : "> créé ce donjon"
+Maitre "1\n- _donjon" *--> Donjon : "> créé ce donjon"
 
 class MaitreAfficheur {
     - _scanner : Scanner
