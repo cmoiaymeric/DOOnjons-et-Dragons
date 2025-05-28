@@ -201,6 +201,14 @@ class ListeEntites {
     + {static} getEquipement(nom : String) : Equipement
     + {static} ajouteJoueur(joueur : Joueur)
     + {static} ajouteMonstre(monstre : Monstre)
+
+    + {static} getEquipement(nom : String) : Equipement
+    + {static} ajouteJoueur(joueur : Joueur)
+    + {static} ajouteMonstre(monstre : Monstre)
+    + {static} getJoueur(indice : Integer) : Joueur
+    + {static} getMonstres(indice : Integer) : Monstre
+    + {static} getNombreJoueurs() : Integer
+    + {static} getNombreMonstres() : Integer
 }
 
 ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
@@ -215,17 +223,10 @@ class Donjon {
     - _longueur : Integer
     + <<create>>Donjon(nom : String, largeur : Integer, hauteur : Integer)
     - creerCarte() : String[][]
-    + ajouteJoueur(joueur : Joueur)
-    + ajouteMonstre(monstre : Monstre)
-    + ajouteEquipement(equipement : Equipement)
-    + ajouteObstacle(obstacle : Obstacle)
+    + ajouteEntite(entite : Entite)
+    + caseOccupee(posX : Integer, posY : Integer) : Boolean
     + affiche() : String
 }
-
-Donjon "*\n- _joueurs" *--> Joueur : "> possède ces joueurs"
-Donjon "*\n- _monstres" *--> Monstre: "> possède ces monstres"
-Donjon "*\n- _equipements" *--> Equipement: "> possède ces équipements"
-Donjon "*\n- _obstacles" *--> Obstacle: "> possède ces obstacles"
 
 Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
 
@@ -233,24 +234,20 @@ Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
 
 class Maitre {
     +<<create>Maitre()
-    + creerJoueur(nom : String, classe : EnumClasse, race : EnumRace, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
-    + creerMonstre(nom : String, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
     + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
-    + placeJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
-    + placeMonstre(indiceMonstre : Integer), posX : Integer, posY : Integer)
-    + placeEquipement(equipement Equipement, posX : Integer, posY : Integer)
+    + placerJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
+    + placerMonstre(indiceMonstre : Integer, numeroMonstre : Integer, posX : Integer, posY : Integer)
+    + placerEquipement(equipement Equipement, posX : Integer, posY : Integer)
     + placeObstacle(posX : Integer, posY : Integer)
+    + afficherJoueur(indiceJoueur : Integer) : String
+    + afficherMonstre(indiceMonstre : Integer) : String
+    + afficheDonjon() : String
     + joueurEquipeArme(indiceJoueur : Integer, indiceArme : Integer)
     + joueurEquipeArmure(indiceJoueur : Integer, indiceArmure : Integer)
-    + joueurDeplacer(indiceJoueur : Integer, posX : Integer, posY : Integer)
-    + monstreDeplacer(indiceMonstre : Integer, posX : Integer, posY : Integer)
-    + joueurAttaque(indiceJoueur : Integer, posX : Integer, posY : Integer
-    + monstreAttaque(indiceMonstre : Integer, posX : Integer, posY : Integer)
-    + joueurRamasse(indiceJoueur : Integer)
-    + afficheDonjon() : String
-    + tour()
-    + tourJoueur()
-    + tourMonstre()
+    +
 }
 
 Maitre "1\n- _donjon" *---> Donjon : "> créé ce donjon"
@@ -258,7 +255,14 @@ Maitre "1\n- _donjon" *---> Donjon : "> créé ce donjon"
 class MaitreAfficheur {
     - _scanner : Scanner
     +<<create>>MaitreAfficheur()
+    + demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
     + creerJoueurs()
+    + creerDonjon()
+    - creerMonstres()
+    - placerObstacles(largeurMax : Integer, hauteurMax : Integer)
+    - placerJoueurs(largeurMax : Integer, hauteurMax : Integer)
+    - placerMonstres(largeurMax : Integer, hauteurMax : Integer)
+    - placerEquipements(largeurMax : Integer, hauteurMax : Integer)
 }
 
 MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"

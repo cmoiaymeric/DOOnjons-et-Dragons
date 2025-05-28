@@ -22,22 +22,9 @@ public class ListeEntites {
         put("arc court",new ArmeDistance("Arc court",6,1,16));
     }};
 
-    private static HashSet<String> _equipementNoms = new HashSet<>() {{
-        add("cotte de maille");
-        add("épée longue");
-        add("arbalète légère");
-        add("armure d'écailles");
-        add("masse d'arme");
-        add("bâton");
-        add("fronde");
-        add("rapière");
-        add("arc court");
-    }};
-
     public static Equipement getEquipement(String nom) {
         return _equipements.get(nom);
     }
-    public static Equipement getEquipement(int indice) { return _equipements.get(indice);}
 
     public static void ajouteJoueur(Joueur joueur) {
         _joueurs.add(joueur);
