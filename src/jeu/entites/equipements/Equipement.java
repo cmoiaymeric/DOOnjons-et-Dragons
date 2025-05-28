@@ -5,18 +5,23 @@ import jeu.entites.Entite;
 
 public abstract class Equipement extends Entite {
     protected TypesEquipement _type;
-    protected Statistiques _bonus;
+    protected Statistiques _bonusStats;
+    protected int _bonus;
 
     public Equipement(String nom, TypesEquipement type, Statistiques bonus) {
         super(nom);
         _type = type;
-        _bonus = bonus;
+        _bonusStats = bonus;
+        _bonus = 0;
     }
 
     public Statistiques getBonus() {
-        return _bonus;
+        return _bonusStats;
     }
-    public void ajouteBonus(Statistiques stats) {_bonus.additionne(stats);}
+    public void ajouteBonus(Statistiques bonusStats, int bonus) {
+        _bonusStats.additionne(bonusStats);
+        _bonus+=bonus;
+    }
 
     public TypesEquipement getType() {
         return _type;

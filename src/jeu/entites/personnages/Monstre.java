@@ -1,5 +1,6 @@
 package jeu.entites.personnages;
 
+import jeu.Couleur;
 import jeu.Statistiques;
 import jeu.entites.personnages.Personnage;
 
@@ -18,6 +19,10 @@ public class Monstre extends Personnage {
     public Monstre (Monstre autre, int numero) {
         this(autre.getNom(), autre._degats, autre._portee, autre._stats);
         _numero = numero;
+    }
+
+    public String getPseudo() {
+        return Couleur.rouge(super.getPseudo());
     }
 
 
