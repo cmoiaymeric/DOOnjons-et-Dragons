@@ -9,7 +9,7 @@ public class Arme extends Equipement {
     protected Statistiques _bonus;
 
     public Arme(String nom, int facesDe, int nombreDe, int portee, Statistiques bonus) {
-        super(nom);
+        super(nom, TypesEquipement.ARME);
         _facesDe = facesDe;
         _nombreDe = nombreDe;
         _portee = portee;

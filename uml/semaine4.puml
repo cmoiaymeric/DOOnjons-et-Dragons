@@ -69,8 +69,7 @@ package personnages #aabbff {
         # _armeEquipee : Integer
         + <<create>>Joueur(nom : String, classe : String, race : Race, stats : Statistiques)
         + ajoutInventaire(equipement Equipement)
-        + equiperArme(indice : Integer) : boolean
-        + equiperArmure(indice : Integer) : boolean
+        + equiperEquipement(indice : Integer) : boolean
         + afficheInventaire() : String
         + attaquer(monstre : Monstre) : Boolean
     }
@@ -128,10 +127,15 @@ package personnages #aabbff {
 }
 
 package equipements #ffaaaa {
+    enum TypesEquipement {
+        ARME,
+        ARMURE
+    }
 
     abstract class Equipement <<abstract>> extends jeu.entites.Entite {
-        +<<create>>Equipement(nom : String)
+        +<<create>>Equipement(nom : String, type : TypesEquipement)
     }
+    Equipement "1\n# _type" o--> TypesEquipement : "> est de ce type"
 
 
     class Arme extends Equipement {

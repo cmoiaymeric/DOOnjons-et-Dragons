@@ -7,7 +7,7 @@ public class Armure extends Equipement {
     protected Statistiques _bonus;
 
     public Armure(String nom, int armure, Statistiques bonus) {
-        super(nom);
+        super(nom, TypesEquipement.ARMURE);
         _armure = armure;
         _bonus = bonus;
     }
