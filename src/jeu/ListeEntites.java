@@ -20,6 +20,7 @@ public class ListeEntites {
         put("fronde",new ArmeDistance("Fronde",4,1,6));
         put("rapière",new ArmeLourde("Rapière", 8,1));
         put("arc court",new ArmeDistance("Arc court",6,1,16));
+        put("épée à deux mains", new ArmeLourde("Épée à deux mains", 6,2));
     }};
 
     public static Equipement getEquipement(String nom) {
