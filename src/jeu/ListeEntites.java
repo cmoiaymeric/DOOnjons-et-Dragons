@@ -4,10 +4,7 @@ import jeu.entites.equipements.*;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ListeEntites {
     private static List<Joueur> _joueurs = new ArrayList<>();
@@ -25,9 +22,22 @@ public class ListeEntites {
         put("arc court",new ArmeDistance("Arc court",6,1,16));
     }};
 
+    private static HashSet<String> _equipementNoms = new HashSet<>() {{
+        add("cotte de maille");
+        add("épée longue");
+        add("arbalète légère");
+        add("armure d'écailles");
+        add("masse d'arme");
+        add("bâton");
+        add("fronde");
+        add("rapière");
+        add("arc court");
+    }};
+
     public static Equipement getEquipement(String nom) {
         return _equipements.get(nom);
     }
+    public static Equipement getEquipement(int indice) { return _equipements.get(indice);}
 
     public static void ajouteJoueur(Joueur joueur) {
         _joueurs.add(joueur);

@@ -12,7 +12,7 @@ public class MaitreAfficheur {
         scanner = new Scanner(System.in);
     }
 
-    public int[] demandeCoordonées(int largeurMax, int hauteurMax) {
+    public Position demandeCoordonées(int largeurMax, int hauteurMax) {
         boolean valide = false;
         int posX = 0;
         int posY = 0;
@@ -28,7 +28,7 @@ public class MaitreAfficheur {
                 System.out.println("Coordonnés invalides\n");
             }
         }
-        return new int[] {posX, posY};
+        return new Position(posX,posY);
     }
 
     public void creerJoueurs() {
@@ -104,6 +104,7 @@ public class MaitreAfficheur {
         creerMonstres();
         placerJoueurs(largeur,hauteur);
         placerMonstres(largeur,hauteur);
+        placerEquipements(largeur,hauteur);
         System.out.println(MAITRE.afficheDonjon());
     }
 
@@ -182,8 +183,8 @@ public class MaitreAfficheur {
             System.out.println(MAITRE.afficheDonjon());
             System.out.println("Entrez les coordonnées (du type <A1>) pour ce joueur : ");
             System.out.println(ListeEntites.getJoueur(i));
-            int[] pos = demandeCoordonées(largeurMax, hauteurMax);
-            MAITRE.placerJoueur(i,pos[0],pos[1]);
+            Position pos = demandeCoordonées(largeurMax, hauteurMax);
+            MAITRE.placerJoueur(i,pos.x,pos.y);
         }
     }
 
@@ -197,9 +198,29 @@ public class MaitreAfficheur {
             for (int n=1; n<=nombre; n++) {
                 System.out.println(MAITRE.afficheDonjon());
                 System.out.println("Entrez les coordonées du "+monstre.getNom()+" numéro "+n);
-                int[] pos = demandeCoordonées(largeurMax,hauteurMax);
-                MAITRE.placerMonstre(m,n,pos[0],pos[1]);
+                Position pos = demandeCoordonées(largeurMax,hauteurMax);
+                MAITRE.placerMonstre(m,n,pos.x,pos.y);
             }
+        }
+    }
+
+    public void placerEquipements(int largeurMax, int hauteurMax) {
+        System.out.println("--- PLACEMENT DES ÉQUIPEMENTS ---");
+        System.out.println("Entrez le nombre d'équipements à placer : ");
+        int nombre = scanner.nextInt();
+        String[] nomEquip = new String[] {"cotte de maille", "épée longue", "arbalète légère", "armure d'écailles", "masse d'arme", "bâton", "fronde", "rapière", "arc court"};
+
+        for (int n=0; n<nombre; n++) {
+            for (int e=0; e<nomEquip.length; e++) {
+                System.out.println("["+e+"] "+ListeEntites.getEquipement(nomEquip[e]).getNom());
+            }
+            System.out.println("\nEntrez le numéro de l'équipement à placer : ");
+            int num = scanner.nextInt();
+
+            System.out.println(MAITRE.afficheDonjon());
+            System.out.println("Entrez les coordonées du "+ListeEntites.getEquipement(nomEquip[num]).getNom());
+            Position pos = demandeCoordonées(largeurMax,hauteurMax);
+            MAITRE.placerEquipement(ListeEntites.getEquipement(nomEquip[num]),pos.x,pos.y);
         }
     }
 

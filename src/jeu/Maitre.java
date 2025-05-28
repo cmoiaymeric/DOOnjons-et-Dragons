@@ -50,22 +50,22 @@ public class Maitre {
 
     public void placerJoueur(int indiceJoueur, int posX, int posY) {
         ListeEntites.getJoueur(indiceJoueur).setPosition(posX,posY);
-        _donjon.ajouteJoueur(ListeEntites.getJoueur(indiceJoueur));
+        _donjon.ajouteEntite(ListeEntites.getJoueur(indiceJoueur));
     }
 
     public void placerMonstre(int indiceMonstre, int numeroMonstre,int posX, int posY) {
         Monstre monstre = new Monstre(ListeEntites.getMonstre(indiceMonstre),numeroMonstre);
         monstre.setPosition(posX,posY);
-        _donjon.ajouteMonstre(monstre);
+        _donjon.ajouteEntite(monstre);
     }
 
     public void placerEquipement(Equipement equipement, int posX, int posY) {
         equipement.setPosition(posX,posY);
-        _donjon.ajouteEquipement(equipement);
+        _donjon.ajouteEntite(equipement);
     }
 
     public void placerObstacle(int posX, int posY) {
-        _donjon.ajouteObstacle(new Obstacle(posX,posY));
+        _donjon.ajouteEntite(new Obstacle(posX,posY));
     }
 
     public String afficherJoueur(int indice) {

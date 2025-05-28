@@ -36,8 +36,8 @@ public class Donjon {
     public int getHauteur() {return _hauteur;}
 
     public boolean caseOccupee(int x, int y) {
-        for (Entite obstacle : _obstacles) {
-            if (obstacle.getX()==x && obstacle.getY()==y) {
+        for (Entite entite : _obstacles) {
+            if (entite.getX()==x && entite.getY()==y) {
                 return true;
             }
         }
@@ -51,14 +51,14 @@ public class Donjon {
                map[y][x] = " . ";
             }
         }
-        _entites.addAll(_joueurs);
-        _entites.addAll(_monstres);
-        _entites.addAll(_equipements);
-        _entites.addAll(_obstacles);
         for (Entite e : _entites) {
             map[e.getY()-1][e.getX()-1] = e.getPseudo();
         }
         return map;
+    }
+
+    public void ajouteEntite(Entite entite) {
+        _entites.add(entite);
     }
 
     public void ajouteJoueur(Joueur joueur) {
