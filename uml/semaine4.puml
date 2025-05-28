@@ -87,13 +87,6 @@ package personnages #aabbff {
         +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
     }
 
-    enum EnumClasses {
-        GUERRIER,
-        CLERC,
-        MAGICIEN,
-        ROUBLARD
-    }
-
 
 
     package races #ba8080 {
@@ -116,13 +109,6 @@ package personnages #aabbff {
         }
 
         Joueur "1\n# _race" o--> Race : "> est de la race"
-
-        enum EnumRaces {
-            HUMAIN,
-            NAIN,
-            ELFE,
-            HALFELIN
-        }
     }
 }
 

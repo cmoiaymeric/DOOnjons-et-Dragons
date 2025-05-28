@@ -35,7 +35,7 @@ public class Statistiques {
         this.initiative -= autre.initiative;
     }
 
-    public void copier(Statistiques autre) {
+    public Statistiques(Statistiques autre) {
         this.vie = autre.vie;
         this.force = autre.force;
         this.dexterite = autre.dexterite;
