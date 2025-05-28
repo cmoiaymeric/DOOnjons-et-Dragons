@@ -10,5 +10,6 @@ public class Main {
         MaitreAfficheur m = new MaitreAfficheur();
         m.creerJoueurs();
         m.creerDonjon();
+        m.equiperJoueurs();
     }
 }

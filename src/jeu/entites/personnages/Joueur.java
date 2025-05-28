@@ -45,8 +45,10 @@ public abstract class Joueur extends Personnage {
         _inventaire.add(equipement);
     }
 
-    public boolean equiperArme(int indice) {  //renvoie false si l'équipement n'est pas une arme, true sinon
-        if (indice <= _inventaire.size() && _inventaire.get(indice-1) instanceof Arme arme) {
+    public boolean equiperEquipement(int indice) {
+        if (indice > _inventaire.size()) {return false;}
+        if (_inventaire.get(indice-1).getType() == TypesEquipement.ARME) {
+            Arme arme = (Arme) _inventaire.get(indice-1);
             if (_armeEquipee > -1) {
                 Arme equipee = (Arme) _inventaire.get(_armeEquipee - 1);
                 _stats.soustrait(equipee.getBonus());
@@ -54,12 +56,8 @@ public abstract class Joueur extends Personnage {
             _stats.additionne(arme.getBonus());
             _armeEquipee = indice;
             return true;
-        }
-        return false;
-    }
-
-    public boolean equiperArmure(int indice) {  //renvoie false si l'équipement n'est pas une armure, true sinon
-        if (indice <= _inventaire.size() && _inventaire.get(indice-1) instanceof Armure armure) {
+        } else if (_inventaire.get(indice-1).getType() == TypesEquipement.ARMURE) {
+            Armure armure = (Armure) _inventaire.get(indice);
             if (_armureEquipee > -1) {
                 Armure equipee = (Armure) _inventaire.get(_armureEquipee - 1);
                 _stats.soustrait(equipee.getBonus());
