@@ -20,4 +20,8 @@ public abstract class Personnage extends Entite {
     public void setPv(int pv) {
         _pv = pv;
     }
+
+    public Statistiques getStats() {
+        return _stats;
+    }
 }
