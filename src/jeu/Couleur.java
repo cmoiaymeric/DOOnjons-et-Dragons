@@ -4,8 +4,13 @@ public class Couleur {
     private static final String _reset = "\033[0m";
 
     private static final String _rouge = "\033[0;31m";
+    private static final String _bleu = "\033[0;34m";
+    private static final String _vert = "\033[0;32m";
 
     public static String rouge(String txt) {
         return _rouge+txt+_reset;
+    }
+    public static String bleu(String txt) {
+        return _bleu+txt+_reset;
     }
 }

@@ -1,4 +1,5 @@
 package jeu.entites.personnages;
+import jeu.Couleur;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.Race;
 import jeu.entites.equipements.*;
@@ -20,6 +21,10 @@ public abstract class Joueur extends Personnage {
         _inventaire = new ArrayList<Equipement>();
         _armureEquipee=-1;
         _armeEquipee=-1;
+    }
+
+    public String getPseudo() {
+        return Couleur.bleu(super.getPseudo());
     }
 
     @Override
@@ -57,7 +62,7 @@ public abstract class Joueur extends Personnage {
             _armeEquipee = indice;
             return true;
         } else if (_inventaire.get(indice-1).getType() == TypesEquipement.ARMURE) {
-            Armure armure = (Armure) _inventaire.get(indice);
+            Armure armure = (Armure) _inventaire.get(indice-1);
             if (_armureEquipee > -1) {
                 Armure equipee = (Armure) _inventaire.get(_armureEquipee - 1);
                 _stats.soustrait(equipee.getBonus());

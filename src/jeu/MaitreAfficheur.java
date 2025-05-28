@@ -227,11 +227,13 @@ public class MaitreAfficheur {
     public void equiperJoueurs() {
         System.out.println("--- ÉQUIPEMENT DES JOUEURS ---");
         for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
-            System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
-            System.out.println("Entrez l'indice de l'équipement à équiper : ");
-            int ind = scanner.nextInt();
-            ListeEntites.getJoueur(i).equiperEquipement(ind);
-            System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
+            for (int a=0; a<2; a++) {
+                System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
+                System.out.println("Entrez l'indice d'un équipement à équiper : ");
+                int ind = scanner.nextInt();
+                ListeEntites.getJoueur(i).equiperEquipement(ind);
+                System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
+            }
         }
     }
 
