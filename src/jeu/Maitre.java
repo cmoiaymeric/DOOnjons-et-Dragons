@@ -82,4 +82,11 @@ public class Maitre {
         return "Le donjon ne peut pas avoir ces dimensions.\nDimensions min : 15x15\nDimensions max : 25x25\n";
     }
 
+    public void equipeJoueur(int indiceJoueur, int indiceEquipement) {
+        ListeEntites.getJoueur(indiceJoueur).equiperEquipement(indiceEquipement);
+    }
+    public void ramasser(int indiceJoueur) {
+
+    }
+
 }

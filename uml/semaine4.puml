@@ -37,7 +37,7 @@ abstract class Entite {
     + getX() : Integer
     + getY() : Integer
     + getPosition : Position
-    + positionEntre(autre : Entite) : Integer
+    + distanceEntre(autre : Entite) : Integer
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
@@ -243,6 +243,8 @@ class Maitre {
     + afficherJoueur(indiceJoueur : Integer) : String
     + afficherMonstre(indiceMonstre : Integer) : String
     + afficheDonjon() : String
+    + equipeJoueur(indiceJoueur : Integer, indiceEquipement : Integer)
+    + ramasser(indiceJoueur : Integer)
 }
 
 Maitre "1\n- _donjon" *--> Donjon : "> créé ce donjon"

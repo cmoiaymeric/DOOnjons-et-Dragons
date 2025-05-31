@@ -235,7 +235,7 @@ public class MaitreAfficheur {
                 System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
                 System.out.println("Entrez l'indice d'un équipement à équiper : ");
                 int ind = demandeEntierEntre(0,20);
-                ListeEntites.getJoueur(i).equiperEquipement(ind);
+                MAITRE.equipeJoueur(i,ind);
             }
         }
     }
