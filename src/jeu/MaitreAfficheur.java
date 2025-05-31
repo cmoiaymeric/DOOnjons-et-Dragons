@@ -67,24 +67,24 @@ public class MaitreAfficheur {
 
 
             System.out.println("Lancez un 4d4 pour la force : ");
-            scanner.next();
+            scanner.nextLine();
             int force = De.lancer(4,4);
-            System.out.println("Vous avez fait " + force);
+            System.out.println(Couleur.vert("Vous avez fait " + force));
 
             System.out.println("Lancez un 4d4 pour la dextérité : ");
-            scanner.next();
+            scanner.nextLine();
             int dexterite = De.lancer(4,4);
-            System.out.println("Vous avez fait " + dexterite);
+            System.out.println(Couleur.vert("Vous avez fait " + dexterite));
 
             System.out.println("Lancez un 4d4 poour la vitesse : ");
-            scanner.next();
+            scanner.nextLine();
             int vitesse = De.lancer(4,4);
-            System.out.println("Vous avez fait " + vitesse);
+            System.out.println(Couleur.vert("Vous avez fait " + vitesse));
 
             System.out.println("Lancez un 4d4 pour l'initiative : ");
-            scanner.next();
+            scanner.nextLine();
             int initiative = De.lancer(4,4);
-            System.out.println("Vous avez fait " + initiative);
+            System.out.println(Couleur.vert("Vous avez fait " + initiative));
 
             MAITRE.creerJoueur(nom,classe,race,force+3,dexterite+3,vitesse+3,initiative+3);
             System.out.println("\n"+MAITRE.afficherJoueur(i)+"\n");
@@ -113,7 +113,7 @@ public class MaitreAfficheur {
 
     private void creerMonstres() {
         System.out.println("--- CRÉATION DES MONSTRES ---");
-        System.out.println("Entrez le nombre de monstres à créer");
+        System.out.println("Entrez le nombre de races de monstres à créer");
         int nbMonstre = demandeEntierEntre(0,20);
 
         for (int i=1; i<=nbMonstre; i++) {
@@ -137,7 +137,12 @@ public class MaitreAfficheur {
             System.out.println("Entrez la initiative du monstre");
             int initiative = demandeEntierEntre(0,1000);
 
-            MAITRE.creerMonstre(nom, degats, portee, pv, force, dexterite, vitesse, initiative);
+            System.out.println("Entrez le nombre de "+nom+" à créer : ");
+            int nombre = demandeEntierEntre(1,20);
+
+            for (int n=1; n<=nombre; n++) {
+                MAITRE.creerMonstre(nom, n, degats, portee, pv, force, dexterite, vitesse, initiative);
+            }
             System.out.println(ListeEntites.getMonstre(i-1).afficherMonstre());
         }
     }
@@ -195,15 +200,11 @@ public class MaitreAfficheur {
         System.out.println("--- PLACEMENT DES MONSTRES ---");
         for (int m=0; m<ListeEntites.getNombreMonstres(); m++) {
             Monstre monstre = ListeEntites.getMonstre(m);
-            System.out.println("Entrez le nombre à placer de "+monstre.getNom());
-            int nombre = demandeEntierEntre(0,100);
 
-            for (int n=1; n<=nombre; n++) {
-                System.out.println(MAITRE.afficheDonjon());
-                System.out.println("Entrez les coordonées du "+monstre.getNom()+" numéro "+n);
-                Position pos = demandeCoordonnees(largeurMax,hauteurMax);
-                MAITRE.placerMonstre(m,n,pos.x,pos.y);
-            }
+            System.out.println(MAITRE.afficheDonjon());
+            System.out.println("Entrez les coordonées du "+monstre.getNom()+" numéro "+monstre.getNumero());
+            Position pos = demandeCoordonnees(largeurMax,hauteurMax);
+            MAITRE.placerMonstre(m,pos.x,pos.y);
         }
     }
 
@@ -235,7 +236,6 @@ public class MaitreAfficheur {
                 System.out.println("Entrez l'indice d'un équipement à équiper : ");
                 int ind = demandeEntierEntre(0,20);
                 ListeEntites.getJoueur(i).equiperEquipement(ind);
-                System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
             }
         }
     }

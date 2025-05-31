@@ -13,4 +13,7 @@ public class Couleur {
     public static String bleu(String txt) {
         return _bleu+txt+_reset;
     }
+    public static String vert(String txt) {
+        return _vert+txt+_reset;
+    }
 }

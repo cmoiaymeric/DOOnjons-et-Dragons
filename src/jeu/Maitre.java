@@ -37,8 +37,8 @@ public class Maitre {
         return _donjon.caseOccupee(x,y);
     }
 
-    public void creerMonstre(String nom, int degats, int portee, int pv, int force, int dexterite, int vitesse, int initiative) {
-        ListeEntites.ajouteMonstre(new Monstre(nom, degats, portee, new Statistiques(pv, force, dexterite, vitesse, initiative)));
+    public void creerMonstre(String nom, int numero, int degats, int portee, int pv, int force, int dexterite, int vitesse, int initiative) {
+        ListeEntites.ajouteMonstre(new Monstre(nom, numero, degats, portee, new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
@@ -53,10 +53,9 @@ public class Maitre {
         _donjon.ajouteEntite(ListeEntites.getJoueur(indiceJoueur));
     }
 
-    public void placerMonstre(int indiceMonstre, int numeroMonstre,int posX, int posY) {
-        Monstre monstre = new Monstre(ListeEntites.getMonstre(indiceMonstre),numeroMonstre);
-        monstre.setPosition(posX,posY);
-        _donjon.ajouteEntite(monstre);
+    public void placerMonstre(int indiceMonstre,int posX, int posY) {
+        ListeEntites.getMonstre(indiceMonstre).setPosition(posX,posY);
+        _donjon.ajouteEntite(ListeEntites.getMonstre(indiceMonstre));
     }
 
     public void placerEquipement(Equipement equipement, int posX, int posY) {
