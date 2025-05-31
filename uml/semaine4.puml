@@ -119,7 +119,7 @@ package equipements #ffaaaa {
     }
 
     abstract class Equipement <<abstract>> extends jeu.entites.Entite {
-        +<<create>>Equipement(nom : String, type : TypesEquipement)
+        +<<create>>Equipement(nom : String, type : TypesEquipement, bonus : Statistiques)
     }
     Equipement "1\n# _type" o--> TypesEquipement : "> est de ce type"
 
@@ -161,7 +161,7 @@ package equipements #ffaaaa {
 
 }
 
-Joueur "*\n# _inventaire" *--> Equipement : "> possède ses équupements"
+Joueur "*\n# _inventaire" *--> Equipement : "> possède ses équipements"
 
 }
 
@@ -242,6 +242,7 @@ Maitre "1\n- _donjon" *--> Donjon : "> créé ce donjon"
 class MaitreAfficheur {
     - _scanner : Scanner
     +<<create>>MaitreAfficheur()
+    + demandeEntierEntre(min : Integer, max : Integer) : Integer
     + demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
     + creerJoueurs()
     + creerDonjon()
@@ -250,9 +251,12 @@ class MaitreAfficheur {
     - placerJoueurs(largeurMax : Integer, hauteurMax : Integer)
     - placerMonstres(largeurMax : Integer, hauteurMax : Integer)
     - placerEquipements(largeurMax : Integer, hauteurMax : Integer)
+    + equiperJoueurs()
 }
 
 MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
+MaitreAfficheur ..> ListeEntites
+Maitre ..> ListeEntites
 
 }
 
