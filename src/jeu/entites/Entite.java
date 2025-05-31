@@ -34,8 +34,11 @@ public abstract class Entite {
         _position = new Position(x,y);
     }
 
-    public Position getPosition() {
-        return new Position(_position);
+    public int[] getPosition() {
+        int[] position = new int[2];
+        position[0] = _position.x;
+        position[1] = _position.y;
+        return position;
     }
 
     public int distanceEntre(Entite autre) {
