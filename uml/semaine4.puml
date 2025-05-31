@@ -53,13 +53,21 @@ package personnages #aabbff {
     abstract class Personnage <<abstract>> extends jeu.entites.Entite {
         # _pv : Integer
         + <<create>>Personnage(nom : String, stats : Statistiques)
+        + getPv() : Integer
+        + setPv() : Integer
+        + getStats() : Statistiques
     }
 
 
 
     class Monstre extends Personnage {
-        - _nombre : Integer
-        +<<create>> Monstre(nom : String, nombre : Integer, stats : Statistiques)
+        - _numero : Integer
+        - _degats : Integer
+        - _portee  :Integer
+        +<<create>> Monstre(nom : String, numero : Integer, degats : Integer, portee : Integer, stats : Statistiques)
+        + getPseudo() : String
+        + getNumero() : Integer
+        + afficherMonstre() : String
     }
 
 

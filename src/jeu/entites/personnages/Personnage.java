@@ -4,7 +4,6 @@ import jeu.Statistiques;
 import jeu.entites.Entite;
 
 public abstract class Personnage extends Entite {
-    protected String _nom;
     protected Statistiques _stats;
     protected int _pv;
 
