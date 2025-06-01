@@ -34,11 +34,12 @@ public class MaitreAfficheur {
         while(true) {
             if (scanner.hasNextInt()) {
                 int e = scanner.nextInt();
-                scanner.nextLine();
                 if (min<=e && e<=max) {
+                    scanner.nextLine();
                     return e;
                 }
             }
+            scanner.nextLine();
             System.out.println(Couleur.rouge("Entrée invalide"));
         }
     }
