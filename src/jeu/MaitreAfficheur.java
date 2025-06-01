@@ -4,6 +4,7 @@ import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 
 import java.util.Scanner;
+import java.util.regex.PatternSyntaxException;
 
 public class MaitreAfficheur {
     private Maitre MAITRE = new Maitre();
@@ -12,23 +13,25 @@ public class MaitreAfficheur {
         scanner = new Scanner(System.in);
     }
 
+    public Position convertirCoordonnees(String input) {
+        return new Position(input.charAt(0) - 64, Integer.parseInt(input.substring(1)));
+    }
+
     public Position demandeCoordonnees(int largeurMax, int hauteurMax) {
         boolean valide = false;
-        int posX = 0;
-        int posY = 0;
+        Position pos = new Position(-1,-1);
         while (!valide) {
-            String input = scanner.next();
+            String input = scanner.nextLine();
             //input = input.replaceAll("\\s+","");
-            posX = input.charAt(0) - 64;
-            posY = Integer.parseInt(input.substring(1));
-            if ((posX > 0 && posX <= largeurMax) && (posY > 0 && posY <= hauteurMax) && !MAITRE.caseOccupee(posX,posY)) {
+            pos = convertirCoordonnees(input);
+            if ((pos.x > 0 && pos.x <= largeurMax) && (pos.y > 0 && pos.y <= hauteurMax) && !MAITRE.caseOccupee(pos.x,pos.y)) {
                 valide = true;
             }
             else{
                 System.out.println(Couleur.rouge("Coordonnées invalides"));
             }
         }
-        return new Position(posX,posY);
+        return pos;
     }
     public int demandeEntierEntre(int min, int max) {
         while(true) {
@@ -262,18 +265,33 @@ public class MaitreAfficheur {
         for (int nbAction=3; nbAction>0; nbAction--) {
             for (int i = 0; i < MAITRE.getNombrePersonnages(); i++) {
                 if (i == indicePersonnage) {
-                    System.out.println(Couleur.jaune("-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i)));
+                    System.out.println("-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + Couleur.jaune(" " + MAITRE.getPersonnageParOrdre(i)));
                 } else {
                     System.out.println("   " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i));
                 }
             }
+            System.out.println("\n" + MAITRE.afficheDonjon());
             if (MAITRE.getPersonnageParOrdre(indicePersonnage) instanceof Joueur) {
-                System.out.println("\n" + MAITRE.afficheDonjon());
                 System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
                 System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
                 System.out.println("attaquer (att <Case>)");
                 //...
-                scanner.nextLine();
+                String input = scanner.nextLine();
+                String cmd = input.split(" ")[0];
+                System.out.println(cmd);
+                String param = input.split(" ")[1];
+                System.out.println(param);
+                switch (cmd) {
+                    case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); break;}
+                    case ("dep") : {
+                        Position pos = convertirCoordonnees(param);
+
+                        //TESTER DISTANCE
+
+                        MAITRE.getPersonnageParOrdre(indicePersonnage).setPosition(pos.x,pos.y);
+                    }
+                    default: {break;}
+                }
             }
         }
     }

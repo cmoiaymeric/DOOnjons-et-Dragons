@@ -28,7 +28,7 @@ public class Monstre extends Personnage {
 
     @Override
     public String afficher() {
-        String txt = getNom()+" : \n";
+        String txt = getNom()+" numéro "+getNumero()+" : \n";
         txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
         txt+="\tDegats : "+_degats+"\n";
         txt+="\tPortée : "+_portee+"\n";

@@ -32,7 +32,8 @@ public abstract class Joueur extends Personnage {
         return getNom()+" ("+_race.getNom()+" "+_classe+", "+_pv+"/"+_stats.getVie()+")";
     }
 
-    public String affiche() {
+    @Override
+    public String afficher() {
         String txt = getNom()+" : \n";
         txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
         txt+="\tArmure : "+ (_armureEquipee != -1 ? armureEquipee().getNom() : "aucune")+"\n";
