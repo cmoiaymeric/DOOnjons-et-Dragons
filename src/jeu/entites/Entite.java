@@ -1,7 +1,6 @@
 package jeu.entites;
 
 import jeu.Position;
-import jeu.Statistiques;
 
 public abstract class Entite {
     protected String _nom;

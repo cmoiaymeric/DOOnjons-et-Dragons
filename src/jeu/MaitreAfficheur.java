@@ -40,7 +40,6 @@ public class MaitreAfficheur {
                 }
             }
             System.out.println(Couleur.rouge("Entrée invalide"));
-            scanner.nextLine();
         }
     }
 
@@ -113,7 +112,7 @@ public class MaitreAfficheur {
 
     private void creerMonstres() {
         System.out.println("--- CRÉATION DES MONSTRES ---");
-        System.out.println("Entrez le nombre de races de monstres à créer");
+        System.out.println("Entrez le nombre de monstres à créer");
         int nbMonstre = demandeEntierEntre(0,20);
 
         for (int i=1; i<=nbMonstre; i++) {
@@ -134,10 +133,12 @@ public class MaitreAfficheur {
             int dexterite = demandeEntierEntre(0,1000);
             System.out.println("Entrez la vitesse du monstre");
             int vitesse = demandeEntierEntre(0,1000);
-            System.out.println("Entrez la initiative du monstre");
-            int initiative = demandeEntierEntre(0,1000);
+            System.out.println("Lancez un 1d20 pour l'initiative du monstre");
+            scanner.nextLine();
+            int initiative = De.lancer(1,20);
+            System.out.println(Couleur.vert("Le monstre a " + initiative + " d'initiative"));
 
-            System.out.println("Entrez le nombre de "+nom+" à créer : ");
+            System.out.println("Entrez le nombre de " + nom + " à créer : ");
             int nombre = demandeEntierEntre(1,20);
 
             for (int n=1; n<=nombre; n++) {
