@@ -143,7 +143,7 @@ public class MaitreAfficheur {
             for (int n=1; n<=nombre; n++) {
                 MAITRE.creerMonstre(nom, n, degats, portee, pv, force, dexterite, vitesse, initiative);
             }
-            System.out.println(ListeEntites.getMonstre(i-1).afficherMonstre());
+            System.out.println(ListeEntites.getMonstre(i-1).afficher());
         }
     }
 
@@ -232,7 +232,7 @@ public class MaitreAfficheur {
         System.out.println("--- ÉQUIPEMENT DES JOUEURS ---");
         for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
             for (int a=0; a<2; a++) {
-                System.out.println(ListeEntites.getJoueur(i).afficherJoueur());
+                System.out.println(ListeEntites.getJoueur(i).afficher());
                 System.out.println("Entrez l'indice d'un équipement à équiper : ");
                 int ind = demandeEntierEntre(0,20);
                 MAITRE.equipeJoueur(i,ind);
@@ -256,11 +256,34 @@ public class MaitreAfficheur {
             System.out.println(Couleur.vert("Vous avez fait "+initiative));
             MAITRE.defInitiativePersonnage(ListeEntites.getMonstre(i),initiative);
         }
-        MAITRE.afficheOrdre();
     }
 
-    public void tourJoueur() {
+    public void tourPersonnnage(int indicePersonnage) {
+        for (int nbAction=3; nbAction>0; nbAction--) {
+            for (int i = 0; i < MAITRE.getNombrePersonnages(); i++) {
+                if (i == indicePersonnage) {
+                    System.out.println(Couleur.jaune("-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i)));
+                } else {
+                    System.out.println("   " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i));
+                }
+            }
+            if (MAITRE.getPersonnageParOrdre(indicePersonnage) instanceof Joueur) {
+                System.out.println("\n" + MAITRE.afficheDonjon());
+                System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
+                System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
+                System.out.println("attaquer (att <Case>)");
+                //...
+                scanner.nextLine();
+            }
+        }
+    }
 
+    public void jeu() {
+        for (int tour=0; tour<3; tour++) {
+            for (int p=0; p<MAITRE.getNombrePersonnages(); p++) {
+                tourPersonnnage(p);
+            }
+        }
     }
 
 

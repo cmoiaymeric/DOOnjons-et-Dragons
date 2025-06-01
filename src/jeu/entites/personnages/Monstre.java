@@ -20,9 +20,14 @@ public class Monstre extends Personnage {
         return Couleur.rouge(super.getPseudo());
     }
     public int getNumero() {return _numero;}
+    @Override
+    public String toString() {
+        return getNom()+" ("+_pv+"/"+_stats.getVie()+")";
+    }
 
 
-    public String afficherMonstre() {
+    @Override
+    public String afficher() {
         String txt = getNom()+" : \n";
         txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
         txt+="\tDegats : "+_degats+"\n";

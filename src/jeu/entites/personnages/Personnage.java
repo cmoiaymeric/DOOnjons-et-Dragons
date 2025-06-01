@@ -23,4 +23,14 @@ public abstract class Personnage extends Entite {
     public Statistiques getStats() {
         return _stats;
     }
+
+    public String afficher() {
+        String txt = getNom()+" : \n";
+        txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
+        txt+="\tForce : "+_stats.getForce()+"\n";
+        txt+="\tDextérité : "+_stats.getDexterite()+"\n";
+        txt+="\tVitesse : "+_stats.getVitesse()+"\n";
+
+        return txt;
+    }
 }

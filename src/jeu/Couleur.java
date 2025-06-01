@@ -6,6 +6,7 @@ public class Couleur {
     private static final String _rouge = "\033[0;31m";
     private static final String _bleu = "\033[0;34m";
     private static final String _vert = "\033[0;32m";
+    private static final String _jaune = "\033[0;33m";
 
     public static String rouge(String txt) {
         return _rouge+txt+_reset;
@@ -16,4 +17,5 @@ public class Couleur {
     public static String vert(String txt) {
         return _vert+txt+_reset;
     }
+    public static String jaune(String txt) {return _jaune+txt+_reset;}
 }

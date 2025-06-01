@@ -68,10 +68,10 @@ public class Maitre {
     }
 
     public String afficherJoueur(int indice) {
-        return ListeEntites.getJoueur(indice).afficherJoueur();
+        return ListeEntites.getJoueur(indice).afficher();
     }
     public String afficherMonstre(int indice) {
-        return ListeEntites.getJoueur(indice).afficherJoueur();
+        return ListeEntites.getJoueur(indice).afficher();
     }
 
 
@@ -90,17 +90,13 @@ public class Maitre {
         int initiativeTotale = initiative + personnage.getStats().getInitiative();
         _persoInitiative.put(personnage, initiativeTotale);
         _ordrePersonnages.add(personnage);
-        _ordrePersonnages.sort(Comparator.comparingInt(_persoInitiative::get));
+        _ordrePersonnages.sort(Comparator.comparingInt(_persoInitiative::get).reversed());
     }
     public int getNombrePersonnages() {
         return _ordrePersonnages.size();
     }
-
-    public void afficheOrdre() {
-        for (Personnage p : _ordrePersonnages) {
-            System.out.println(p.getNom());
-        }
-
+    public Personnage getPersonnageParOrdre(int indice) {
+        return _ordrePersonnages.get(indice);
     }
 
     public void ramasser(int indiceJoueur) {
