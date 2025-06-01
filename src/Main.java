@@ -11,6 +11,7 @@ public class Main {
         m.creerJoueurs();
         m.creerDonjon();
         m.equiperJoueurs();
+        m.defInitiative();
 
     }
 }

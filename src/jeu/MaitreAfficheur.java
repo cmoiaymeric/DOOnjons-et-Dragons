@@ -92,7 +92,7 @@ public class MaitreAfficheur {
     }
 
     public void creerDonjon() {
-        System.out.println("--- CRÉATION D'UN DONJON ---");
+        System.out.println("\n--- CRÉATION D'UN DONJON ---");
         System.out.println("Entrez le nom du donjon : ");
         String nomDonjon = scanner.next();
 
@@ -112,7 +112,7 @@ public class MaitreAfficheur {
     }
 
     private void creerMonstres() {
-        System.out.println("--- CRÉATION DES MONSTRES ---");
+        System.out.println("\n--- CRÉATION DES MONSTRES ---");
         System.out.println("Entrez le nombre de monstres à créer");
         int nbMonstre = demandeEntierEntre(0,20);
 
@@ -134,10 +134,8 @@ public class MaitreAfficheur {
             int dexterite = demandeEntierEntre(0,1000);
             System.out.println("Entrez la vitesse du monstre");
             int vitesse = demandeEntierEntre(0,1000);
-            System.out.println("Lancez un 1d20 pour l'initiative du monstre");
-            scanner.nextLine();
-            int initiative = De.lancer(1,20);
-            System.out.println(Couleur.vert("Le monstre a " + initiative + " d'initiative"));
+            System.out.println("Entrez l'inititative du monstre");
+            int initiative = demandeEntierEntre(0,1000);
 
             System.out.println("Entrez le nombre de " + nom + " à créer : ");
             int nombre = demandeEntierEntre(1,20);
@@ -151,7 +149,7 @@ public class MaitreAfficheur {
 
     private void placerObstables(int largeurMax, int hauteurMax){
 
-        System.out.println("--- PLACEMENT DES OBSTACLES ---");
+        System.out.println("\n--- PLACEMENT DES OBSTACLES ---");
 
         boolean stopPlacer = false;
         while (!stopPlacer) {
@@ -240,6 +238,29 @@ public class MaitreAfficheur {
                 MAITRE.equipeJoueur(i,ind);
             }
         }
+    }
+
+    public void defInitiative() {
+        System.out.println("--- LANCER DES DÉS D'INITIATIVE ---");
+        for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
+            System.out.println("Lancez un dé pour l'initiative de "+ListeEntites.getJoueur(i).getNom());
+            scanner.nextLine();
+            int initiative = De.lancer(20);
+            System.out.println(Couleur.vert("Vous avez fait "+initiative));
+            MAITRE.defInitiativePersonnage(ListeEntites.getJoueur(i),initiative);
+        }
+        for (int i=0; i<ListeEntites.getNombreMonstres(); i++) {
+            System.out.println("Lancez un dé pour l'initiative de "+ListeEntites.getMonstre(i).getNom()+" "+ListeEntites.getMonstre(i).getNumero());
+            scanner.nextLine();
+            int initiative = De.lancer(20);
+            System.out.println(Couleur.vert("Vous avez fait "+initiative));
+            MAITRE.defInitiativePersonnage(ListeEntites.getMonstre(i),initiative);
+        }
+        MAITRE.afficheOrdre();
+    }
+
+    public void tourJoueur() {
+
     }
 
 

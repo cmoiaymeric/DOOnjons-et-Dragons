@@ -5,13 +5,13 @@ import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.*;
 import jeu.entites.personnages.races.*;
 
-import java.util.List;
+import java.util.*;
 
 public class Maitre {
 
     private Donjon _donjon;
-
-    private List<Personnage> _persoInitiative;
+    private Map<Personnage,Integer> _persoInitiative = new HashMap<>();
+    private List<Personnage> _ordrePersonnages = new ArrayList<>();
 
 
     public void creerJoueur(String nom, int classe, int race, int force, int dexterite, int vitesse, int initiative) {
@@ -85,6 +85,24 @@ public class Maitre {
     public void equipeJoueur(int indiceJoueur, int indiceEquipement) {
         ListeEntites.getJoueur(indiceJoueur).equiperEquipement(indiceEquipement);
     }
+
+    public void defInitiativePersonnage(Personnage personnage, int initiative) {
+        int initiativeTotale = initiative + personnage.getStats().getInitiative();
+        _persoInitiative.put(personnage, initiativeTotale);
+        _ordrePersonnages.add(personnage);
+        _ordrePersonnages.sort(Comparator.comparingInt(_persoInitiative::get));
+    }
+    public int getNombrePersonnages() {
+        return _ordrePersonnages.size();
+    }
+
+    public void afficheOrdre() {
+        for (Personnage p : _ordrePersonnages) {
+            System.out.println(p.getNom());
+        }
+
+    }
+
     public void ramasser(int indiceJoueur) {
 
     }
