@@ -1,5 +1,6 @@
 package jeu.entites.personnages;
 
+import jeu.Position;
 import jeu.Statistiques;
 import jeu.entites.Entite;
 
@@ -32,5 +33,13 @@ public abstract class Personnage extends Entite {
         txt+="\tVitesse : "+_stats.getVitesse()+"\n";
 
         return txt;
+    }
+
+    public boolean seDeplacer(int posX, int posY) {
+        if (this.distanceEntre(new Position(posX,posY)) < this.getStats().getVitesse()/3) {
+            this.setPosition(posX,posY);
+            return true;
+        }
+        return false;
     }
 }

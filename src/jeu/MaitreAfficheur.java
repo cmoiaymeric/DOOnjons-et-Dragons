@@ -288,7 +288,7 @@ public class MaitreAfficheur {
 
                         //TESTER DISTANCE
 
-                        MAITRE.getPersonnageParOrdre(indicePersonnage).setPosition(pos.x,pos.y);
+                        MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x,pos.y);
                     }
                     default: {break;}
                 }
