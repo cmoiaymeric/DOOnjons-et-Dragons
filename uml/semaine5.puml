@@ -1,0 +1,280 @@
+@startuml
+
+skinparam classFontStyle Bold
+skinparam style strictuml
+hide empty member
+left to right direction
+
+skinparam linetype ortho
+
+package jeu {
+
+class De <<static>> {
+    - {static} random : Random
+    + {static} lancer(faces) : Integer
+    + {static} lancer(faces, nombre) : Integer
+}
+
+class Position {
+    + x : Integer
+    + y : Integer
+    +<<create>>Position()
+    +<<create>>Position(X : Integer, Y: Integer)
+    +<<create>>Position(autre : Position)
+    + distanceEntre(autre : Position) : Integer
+}
+
+
+package entites #aaffaa {
+
+abstract class Entite {
+    # _nom : String
+    # _pseudo : String
+    +<<create>>Entite(nom : String)
+    + getNom() : String
+    + getPseudo() : String
+    + setPosition(x : Integer, y : Integer)
+    + getX() : Integer
+    + getY() : Integer
+    + getPosition : Position
+    + distanceEntre(autre : Entite) : Integer
+}
+
+Entite "1\n# _position" *--> Position : "> a pour position"
+
+class Obstacle extends Entite {
+    +<<create>>Obstacle()
+}
+
+
+
+package personnages #aabbff {
+
+    abstract class Personnage <<abstract>> extends jeu.entites.Entite {
+        # _pv : Integer
+        + <<create>>Personnage(nom : String, stats : Statistiques)
+        + getPv() : Integer
+        + setPv() : Integer
+        + getStats() : Statistiques
+    }
+
+
+
+    class Monstre extends Personnage {
+        - _numero : Integer
+        - _degats : Integer
+        - _portee  :Integer
+        +<<create>> Monstre(nom : String, numero : Integer, degats : Integer, portee : Integer, stats : Statistiques)
+        + getPseudo() : String
+        + getNumero() : Integer
+        + afficherMonstre() : String
+    }
+
+
+    abstract class Joueur <<abstract>> extends Personnage {
+        # _classe : String
+        # _armureEquipee : Integer
+        # _armeEquipee : Integer
+        + <<create>>Joueur(nom : String, classe : String, race : Race, stats : Statistiques)
+        + ajoutInventaire(equipement Equipement)
+        + equiperEquipement(indice : Integer) : boolean
+        + afficheInventaire() : String
+        + attaquer(monstre : Monstre) : Boolean
+    }
+
+    class Guerrier extends Joueur {
+        + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
+    }
+    class Clerc extends Joueur{
+        + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
+    }
+    class Magicien extends Joueur {
+        +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
+    }
+    class Roublard extends Joueur {
+        +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
+    }
+
+
+
+    package races #ba8080 {
+        abstract class Race <<abstract>> {
+            - _nom : String
+            + <<create>>Race(nom : String, bonus : Statistiques)
+            + getStats() : Statistiques
+        }
+        class Humain extends Race {
+            +<<create>>Humain()
+        }
+        class Nain extends Race {
+            +<<create>>Nain()
+        }
+        class Elfe extends Race {
+            +<<create>>Elfe()
+        }
+        class Halfelin extends Race {
+            +<<create>>Halfelin()
+        }
+
+        Joueur "1\n# _race" o--> Race : "> est de la race"
+    }
+}
+
+package equipements #ffaaaa {
+    enum TypesEquipement {
+        ARME,
+        ARMURE
+    }
+
+    abstract class Equipement <<abstract>> extends jeu.entites.Entite {
+        +<<create>>Equipement(nom : String, type : TypesEquipement, bonus : Statistiques)
+    }
+    Equipement "1\n# _type" o--> TypesEquipement : "> est de ce type"
+
+
+    class Arme extends Equipement {
+        # _facesDe : Integer
+        # _nombreDe : Integer
+        # _portee : Integer
+
+        +<<create>>Arme(nom : String, facesDe : Integer, nombreDe : Integer, portee : Integer, bonus : Statistiques)
+        + getBonus() : Statistiques
+        + getDegats() : Integer
+        + getPortee() : Integer
+    }
+
+    class ArmeLegere extends Arme {
+        + <<create>>ArmeLegere(nom : String, facesDe : Integer, nombreDe : Integer)
+    }
+    class ArmeLourde extends Arme {
+        + <<create>>ArmeLourde(nom : String, facesDe : Integer, nombreDe : Integer)
+    }
+    class ArmeDistance extends Arme {
+        + <<create>>ArmeDistance(nom : String, facesDe : Integer, nombreDe : Integer, portee : Integer)
+    }
+
+
+    class Armure extends Equipement {
+        # _armure : Integer
+        +<<create>>Armure(nom : String, armure : Integer, bonus : Statistiques)
+        + getBonus() : Statistiques
+        + getArmure() : Integer
+    }
+    class ArmureLegere extends Armure {
+        + <<create>>ArmureLegere(nom : String, armure : Integer)
+    }
+    class ArmureLourde extends Armure {
+        + <<create>>ArmureLourde(nom : String, armure : Integer)
+    }
+
+}
+
+Joueur "*\n# _inventaire" *--> Equipement : "> possède ses équipements"
+
+}
+
+class Statistiques {
+    - _vie : Integer
+    - _force : Integer
+    - _dexterite : Integer
+    - _vitesse : Integer
+    - _initiative : Integer
+
+    + <<create>>Statistiques()
+    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
+    + additionne(autre : Statistiques)
+    + soustrait(autre : Statistiques)
+    + copy(autre : Statistiques)
+}
+
+Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
+Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
+
+Race "1\n# _bonus" o-right-> Statistiques : "> possède comme bonus"
+Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
+
+
+
+class ListeEntites {
+    + {static} getEquipement(nom : String) : Equipement
+    + {static} ajouteJoueur(joueur : Joueur)
+    + {static} ajouteMonstre(monstre : Monstre)
+
+    + {static} getEquipement(nom : String) : Equipement
+    + {static} ajouteJoueur(joueur : Joueur)
+    + {static} ajouteMonstre(monstre : Monstre)
+    + {static} getJoueur(indice : Integer) : Joueur
+    + {static} getMonstres(indice : Integer) : Monstre
+    + {static} getNombreJoueurs() : Integer
+    + {static} getNombreMonstres() : Integer
+}
+
+ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
+ListeEntites "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
+
+ListeEntites "*\n- _equipements" *--> Equipement : "> répertorie des équipements"
+
+
+class Donjon {
+    - _nom : String
+    - _largeur : Integer
+    - _longueur : Integer
+    + <<create>>Donjon(nom : String, largeur : Integer, hauteur : Integer)
+    - creerCarte() : String[][]
+    + ajouteEntite(entite : Entite)
+    + caseOccupee(posX : Integer, posY : Integer) : Boolean
+    + affiche() : String
+}
+
+Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
+
+
+
+class Maitre {
+    +<<create>Maitre()
+    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
+    + placerJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
+    + placerMonstre(indiceMonstre : Integer, numeroMonstre : Integer, posX : Integer, posY : Integer)
+    + placerEquipement(equipement Equipement, posX : Integer, posY : Integer)
+    + placeObstacle(posX : Integer, posY : Integer)
+    + afficherJoueur(indiceJoueur : Integer) : String
+    + afficherMonstre(indiceMonstre : Integer) : String
+    + afficheDonjon() : String
+    + equipeJoueur(indiceJoueur : Integer, indiceEquipement : Integer)
+    + defInitiativePersonnage(personnage : Personnage, initiative : Integer)
+    + getNombrePersonnage() : Integer
+    + getPersonnageParOrdre(indice : Integer) : Personnage
+    + ramasser(indiceJoueur : Integer)
+}
+
+Maitre "1\n- _donjon" *--> Donjon : "> créé ce donjon"
+Maitre "*\n- _ordrePersonnages" o--> Personnage
+
+class MaitreAfficheur {
+    - _scanner : Scanner
+    +<<create>>MaitreAfficheur()
+    + demandeEntierEntre(min : Integer, max : Integer) : Integer
+    + demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
+    + creerJoueurs()
+    + creerDonjon()
+    - creerMonstres()
+    - placerObstacles(largeurMax : Integer, hauteurMax : Integer)
+    - placerJoueurs(largeurMax : Integer, hauteurMax : Integer)
+    - placerMonstres(largeurMax : Integer, hauteurMax : Integer)
+    - placerEquipements(largeurMax : Integer, hauteurMax : Integer)
+    + equiperJoueurs()
+    + defInitiative()
+    + tourPersonnage(indicePersonnage : Integer)
+    + jeu()
+}
+
+MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
+MaitreAfficheur ..> ListeEntites
+Maitre ..> ListeEntites
+
+}
+
+@enduml
