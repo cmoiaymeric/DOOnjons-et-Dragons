@@ -60,18 +60,18 @@ public abstract class Joueur extends Personnage {
             Arme arme = (Arme) _inventaire.get(indice-1);
             if (_armeEquipee > -1) {
                 Arme equipee = (Arme) _inventaire.get(_armeEquipee - 1);
-                _stats.soustrait(equipee.getBonus());
+                _stats.soustrait(equipee.getBonusStats());
             }
-            _stats.additionne(arme.getBonus());
+            _stats.additionne(arme.getBonusStats());
             _armeEquipee = indice;
             return true;
         } else if (_inventaire.get(indice-1).getType() == TypesEquipement.ARMURE) {
             Armure armure = (Armure) _inventaire.get(indice-1);
             if (_armureEquipee > -1) {
                 Armure equipee = (Armure) _inventaire.get(_armureEquipee - 1);
-                _stats.soustrait(equipee.getBonus());
+                _stats.soustrait(equipee.getBonusStats());
             }
-            _stats.additionne(armure.getBonus());
+            _stats.additionne(armure.getBonusStats());
             _armureEquipee = indice;
             return true;
         }
@@ -92,6 +92,8 @@ public abstract class Joueur extends Personnage {
     public int getPortee() {return getArmeEquipee().getPortee();}
     @Override
     public int getPuissance() {return getPortee() > 1 ? getStats().getDexterite() : getStats().getForce();}
+    public int getFacesDe() {return getArmeEquipee().getFacesDe();}
+    public int getNombreDe() {return getArmeEquipee().getNombreDe();}
 
     public boolean ajouteStatsArme(int indiceInventaire, Statistiques stats, int bonus) {
         if (_inventaire.get(indiceInventaire-1).getType() == TypesEquipement.ARME) {
@@ -109,18 +111,10 @@ public abstract class Joueur extends Personnage {
         return txt;
     }
 
-    /*
-    public boolean attaquer(Monstre monstre, int resultatJet) {
-        int statUtil = armeEquipee().getPortee() > 1 ? _stats.getDexterite() : _stats.getForce();
-
-        if (resultatJet + statUtil < monstre.getArmure()) {
-            if (this.distanceEntre(monstre.getPosition()) <= this._portee) {
-                monstre.setPv(monstre.getPv() - this._degats);
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public int attaquer(Personnage p, int degats) {
+        int degTotal = degats + getArmeEquipee().getBonus();
+        return p.getPv() - p.subir(degTotal);
     }
-    */
 
 }

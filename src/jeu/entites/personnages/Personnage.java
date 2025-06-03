@@ -52,4 +52,18 @@ public abstract class Personnage extends Entite {
     public boolean aPorteeDAttaque(Position position) {
         return distanceEntre(position) <= getPortee();
     }
+
+    public boolean perceArmure(Personnage p, int resultatJet) {
+        return (resultatJet+getPuissance() >= p.getArmure());
+    }
+
+    public int attaquer(Personnage p, int degats) {
+        return p.getPv() - p.subir(degats);
+    }
+
+    public int subir(int degats) {
+        _pv -=degats;
+        if (_pv < 0) {_pv = 0;}
+        return _pv;
+    }
 }

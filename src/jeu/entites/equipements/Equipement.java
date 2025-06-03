@@ -17,9 +17,10 @@ public abstract class Equipement extends Entite {
         _typeEntite= EnumEntites.EQUIPEMENT;
     }
 
-    public Statistiques getBonus() {
+    public Statistiques getBonusStats() {
         return _bonusStats;
     }
+    public int getBonus() {return _bonus;}
     public void ajouteBonus(Statistiques bonusStats, int bonus) {
         _bonusStats.additionne(bonusStats);
         _bonus+=bonus;

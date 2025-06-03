@@ -284,18 +284,23 @@ public class MaitreAfficheur {
         if(!MAITRE.deplacerPersonnage(indicePersonnage, pos.x, pos.y)){
             System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
             return false;
-        } else {
+        }
+        else if (MAITRE.caseOccupee(pos.x, pos.y)) {
+            System.out.println(Couleur.rouge("Déplacement impossible, case occupée"));
+            return false;
+        }
+        else {
             System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
             return true;
         }
     }
 
     private void tourJoueur(int indicePersonnage, int nbAction) {
-        System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
+        System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).afficher());
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
         System.out.println("commenter (com <txt>");
         System.out.println("attaquer (att <Case>)");
-        System.out.println("deplacer (dep <Case>");
+        System.out.println("deplacer (dep <Case>)");
 
         boolean valide = false;
         while(!valide) {
@@ -309,18 +314,32 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
-                    case ("dep") : { deplacerPersonnage(indicePersonnage,param); break;}
+                    case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break; }
                     case ("att") : {
                         Position pos = new Position(param);
-                        if (((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).aPorteeDAttaque(pos)) {
+                        if (MAITRE.getPersonnageParOrdre(indicePersonnage).aPorteeDAttaque(pos)) {
                             Personnage cible = MAITRE.getPersonnageParPosition(pos);
                             if (cible != null) {
+                                valide=true;
                                 System.out.println("Lancez 1d20 pour votre attaque : ");
                                 scanner.nextLine();
                                 int att = De.lancer(20);
                                 System.out.println("Vous avez fait "+att);
-                                System.out.println("Votre attaque est donc de"+(att+((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).getPuissance()) );
+                                System.out.println("Votre attaque est donc de"+(att+MAITRE.getPersonnageParOrdre(indicePersonnage).getPuissance()) );
+                                if (MAITRE.getPersonnageParOrdre(indicePersonnage).perceArmure(cible,att)) {
+                                    System.out.println("Votre attaque perce l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")");
+                                    int facesDe = ((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).getFacesDe();
+                                    int nombreDe = ((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).getNombreDe();
+                                    System.out.println("Lancez "+nombreDe+"d"+facesDe+" pour infliger des dégats : ");
+                                    scanner.nextLine();
+                                    int degats = De.lancer(facesDe,nombreDe);
+                                    degats = MAITRE.getPersonnageParOrdre(indicePersonnage).attaquer(cible,degats);
+                                    System.out.println("Le "+cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV");
 
+                                }
+                                else {
+                                    System.out.println("Votre attaque ne perce pas l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")");
+                                }
                             }
                             else {
                                 System.out.println(Couleur.rouge("Il n'y a pas de personnage à cette position"));
@@ -360,7 +379,8 @@ public class MaitreAfficheur {
                 String cmd = parts[0];
                 String param = parts[1];
                 switch (cmd) {
-                    case ("dep") : { deplacerPersonnage(indicePersonnage,param); break;}
+                    case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break;}
+
                     default: {break;}
                 }
             }
