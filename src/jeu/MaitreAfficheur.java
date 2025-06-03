@@ -4,6 +4,7 @@ import jeu.entites.EnumEntites;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 
+import java.awt.geom.Area;
 import java.util.Scanner;
 import java.util.regex.PatternSyntaxException;
 
@@ -277,6 +278,17 @@ public class MaitreAfficheur {
             }
         }
     }
+    private boolean deplacerPersonnage(int indicePersonnage, String param) {
+        Position pos = new Position(param);
+        if(!MAITRE.deplacerPersonnage(indicePersonnage, pos.x, pos.y)){
+            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
+            return false;
+        } else {
+            System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
+            return true;
+        }
+    }
+
     private void tourJoueur(int indicePersonnage, int nbAction) {
         System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
@@ -296,19 +308,7 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
-                    case ("dep") : {
-                        Position pos = new Position(param);
-
-                        //TESTER DISTANCE
-
-                        if(!MAITRE.deplacerPersonnage(indicePersonnage, pos.x, pos.y)){
-                            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
-                        } else {
-                            System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
-                            valide=true;
-                        }
-                        break;
-                    }
+                    case ("dep") : { deplacerPersonnage(indicePersonnage,param); break;}
                     default: {break;}
                 }
             }
@@ -340,16 +340,7 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("dep") : {
-                        Position pos = new Position(param);
-
-                        //TESTER DISTANCE
-
-                        if(!MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x, pos.y)){
-                            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
-                        } else {
-                            System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
-                            valide=true;
-                        }
+                        deplacerPersonnage(indicePersonnage,param);
                         break;
                     }
                     default: {break;}
