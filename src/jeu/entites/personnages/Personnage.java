@@ -38,7 +38,7 @@ public abstract class Personnage extends Entite {
     }
 
     public boolean seDeplacer(int posX, int posY) {
-        if (this.distanceEntre(new Position(posX,posY)) < this.getStats().getVitesse()/3) {
+        if (this.distanceEntre(new Position(posX,posY)) <= this.getStats().getVitesse()/3) {
             this.setPosition(posX,posY);
             return true;
         }
