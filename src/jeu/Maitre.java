@@ -99,6 +99,10 @@ public class Maitre {
         return _ordrePersonnages.get(indice);
     }
 
+
+    public boolean deplacerPersonnage(int indicePersonnage, int posX, int posY) {
+        return getPersonnageParOrdre(indicePersonnage).seDeplacer(posX, posY);
+    }
     public void ramasser(int indiceJoueur) {
 
     }

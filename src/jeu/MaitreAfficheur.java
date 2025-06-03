@@ -14,17 +14,13 @@ public class MaitreAfficheur {
         scanner = new Scanner(System.in);
     }
 
-    public Position convertirCoordonnees(String input) {
-        return new Position(input.charAt(0) - 64, Integer.parseInt(input.substring(1)));
-    }
-
     public Position demandeCoordonnees(int largeurMax, int hauteurMax) {
         boolean valide = false;
         Position pos = new Position(-1,-1);
         while (!valide) {
             String input = scanner.nextLine();
             //input = input.replaceAll("\\s+","");
-            pos = convertirCoordonnees(input);
+            pos = new Position(input);
             if ((pos.x > 0 && pos.x <= largeurMax) && (pos.y > 0 && pos.y <= hauteurMax) && !MAITRE.caseOccupee(pos.x,pos.y)) {
                 valide = true;
             }
@@ -301,11 +297,11 @@ public class MaitreAfficheur {
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
                     case ("dep") : {
-                        Position pos = convertirCoordonnees(param);
+                        Position pos = new Position(param);
 
                         //TESTER DISTANCE
 
-                        if(!MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x, pos.y)){
+                        if(!MAITRE.deplacerPersonnage(indicePersonnage, pos.x, pos.y)){
                             System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
                         } else {
                             System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
@@ -344,7 +340,7 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("dep") : {
-                        Position pos = convertirCoordonnees(param);
+                        Position pos = new Position(param);
 
                         //TESTER DISTANCE
 

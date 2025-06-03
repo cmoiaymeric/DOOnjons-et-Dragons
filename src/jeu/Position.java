@@ -25,4 +25,16 @@ public class Position {
         distY = distY >= 0 ? distY : -distY;
         return distX+distY;
     }
+
+    public Position (String input) {
+        this(input.charAt(0) - 64, Integer.parseInt(input.substring(1)));
+    }
+    public String toCoordonnees() {
+        return ((char)(x+64))+""+y;
+    }
+
+    @Override
+    public String toString() {
+        return toCoordonnees();
+    }
 }
