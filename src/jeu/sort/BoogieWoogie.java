@@ -16,10 +16,12 @@ public class BoogieWoogie extends Sort{
 
         Position positionSource = personnageSource.getPosition();
         Position positionCible = personnageCible.getPosition();
+
         int xs = positionSource.x;
         int ys = positionSource.y;
         int xc = positionCible.x;
         int yc = positionCible.y;
+
         personnageSource.setPosition(xc,yc);
         personnageCible.setPosition(xs,ys);
 
