@@ -272,7 +272,7 @@ public class MaitreAfficheur {
                 }
             }
             System.out.println("\n" + MAITRE.afficheDonjon());
-            //JOUEUR
+
             if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.JOUEUR) {
                 tourJoueur(indicePersonnage,nbAction);
             }
@@ -315,7 +315,11 @@ public class MaitreAfficheur {
                     }
                     default: {break;}
                 }
-            } finally {
+            }
+            catch (Exception ex){
+                System.out.println(Couleur.rouge("Problème de commande"));
+            }
+            finally {
                 if (!valide) {
                     System.out.println(Couleur.rouge("Action impossible"));
                 }
