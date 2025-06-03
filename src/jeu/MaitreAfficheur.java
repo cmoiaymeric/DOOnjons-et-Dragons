@@ -287,7 +287,12 @@ public class MaitreAfficheur {
 
                         //TESTER DISTANCE
 
-                        MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x,pos.y);
+                        if(!MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x, pos.y)){
+                            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
+                            nbAction++; // on ne consomme pas l'action si le déplacement est impossible
+                        } else {
+                            System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
+                        }
                     }
                     default: {break;}
                 }
