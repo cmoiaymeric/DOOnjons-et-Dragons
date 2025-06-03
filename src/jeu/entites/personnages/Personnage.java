@@ -3,6 +3,7 @@ package jeu.entites.personnages;
 import jeu.Position;
 import jeu.Statistiques;
 import jeu.entites.Entite;
+import jeu.entites.EnumEntites;
 
 public abstract class Personnage extends Entite {
     protected Statistiques _stats;
@@ -12,6 +13,7 @@ public abstract class Personnage extends Entite {
         super(nom);
         _stats = stats;
         _pv = _stats.getVie();
+        _typeEntite= EnumEntites.PERSONNAGE;
     }
 
     public int getPv() {

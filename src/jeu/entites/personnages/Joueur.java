@@ -1,6 +1,7 @@
 package jeu.entites.personnages;
 import jeu.Couleur;
 import jeu.Statistiques;
+import jeu.entites.EnumEntites;
 import jeu.entites.personnages.races.Race;
 import jeu.entites.equipements.*;
 
@@ -21,6 +22,7 @@ public abstract class Joueur extends Personnage {
         _inventaire = new ArrayList<Equipement>();
         _armureEquipee=-1;
         _armeEquipee=-1;
+        _typeEntite = EnumEntites.JOUEUR;
     }
 
     public String getPseudo() {

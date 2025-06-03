@@ -2,6 +2,7 @@ package jeu.entites.equipements;
 
 import jeu.Statistiques;
 import jeu.entites.Entite;
+import jeu.entites.EnumEntites;
 
 public abstract class Equipement extends Entite {
     protected TypesEquipement _type;
@@ -13,6 +14,7 @@ public abstract class Equipement extends Entite {
         _type = type;
         _bonusStats = bonus;
         _bonus = 0;
+        _typeEntite= EnumEntites.EQUIPEMENT;
     }
 
     public Statistiques getBonus() {

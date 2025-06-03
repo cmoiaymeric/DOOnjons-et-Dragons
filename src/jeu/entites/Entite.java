@@ -5,6 +5,7 @@ import jeu.Position;
 public abstract class Entite {
     protected String _nom;
     protected String _pseudo;
+    protected EnumEntites _typeEntite;
 
     protected Position _position;
 
@@ -15,12 +16,14 @@ public abstract class Entite {
             _pseudo = nom.substring(0,3);
         }
         _position = new Position();
+        _typeEntite = null;
     }
 
     public String getNom() {
         return _nom;
     }
     public String getPseudo() {return _pseudo;}
+    public EnumEntites getTypeEntite() {return _typeEntite;}
 
     public int getX() {
         return _position.x;

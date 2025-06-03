@@ -1,5 +1,6 @@
 package jeu;
 
+import jeu.entites.EnumEntites;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 
@@ -14,7 +15,7 @@ public class MaitreAfficheur {
     }
 
     public Position convertirCoordonnees(String input) {
-        return new Position(input.charAt(0) - 64, Integer.parseInt(input.substring(1)));
+        return new Position((input.charAt(0)) - 64, Integer.parseInt(input.substring(1)));
     }
 
     public Position demandeCoordonnees(int largeurMax, int hauteurMax) {
@@ -271,16 +272,14 @@ public class MaitreAfficheur {
                 }
             }
             System.out.println("\n" + MAITRE.afficheDonjon());
-            if (MAITRE.getPersonnageParOrdre(indicePersonnage) instanceof Joueur) {
+            if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.JOUEUR) {
                 System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
                 System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
                 System.out.println("attaquer (att <Case>)");
                 //...
                 String input = scanner.nextLine();
                 String cmd = input.split(" ")[0];
-                System.out.println(cmd);
                 String param = input.split(" ")[1];
-                System.out.println(param);
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); break;}
                     case ("dep") : {
