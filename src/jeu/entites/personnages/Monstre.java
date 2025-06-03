@@ -2,7 +2,7 @@ package jeu.entites.personnages;
 
 import jeu.Couleur;
 import jeu.Statistiques;
-import jeu.De;
+import jeu.entites.EnumEntites;
 
 public class Monstre extends Personnage {
     private int _numero;
@@ -14,6 +14,7 @@ public class Monstre extends Personnage {
         _numero = numero;
         _degats = degats;
         _portee = portee;
+        _typeEntite = EnumEntites.MONSTRE;
     }
 
     public String getPseudo() {

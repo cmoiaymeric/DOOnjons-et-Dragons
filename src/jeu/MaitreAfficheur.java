@@ -1,5 +1,6 @@
 package jeu;
 
+import jeu.entites.EnumEntites;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 
@@ -271,18 +272,34 @@ public class MaitreAfficheur {
                 }
             }
             System.out.println("\n" + MAITRE.afficheDonjon());
-            if (MAITRE.getPersonnageParOrdre(indicePersonnage) instanceof Joueur) {
-                System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
-                System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
-                System.out.println("attaquer (att <Case>)");
-                //...
+
+            if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.JOUEUR) {
+                tourJoueur(indicePersonnage,nbAction);
+            }
+            else if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.MONSTRE) {
+                tourMonstre(indicePersonnage,nbAction);
+            }
+        }
+    }
+    private void tourJoueur(int indicePersonnage, int nbAction) {
+        System.out.println(((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
+        System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
+        System.out.println("commenter (com <txt>");
+        System.out.println("attaquer (att <Case>)");
+        System.out.println("deplacer (dep <Case>");
+
+        boolean valide = false;
+        while(!valide) {
+            try {
                 String input = scanner.nextLine();
-                String cmd = input.split(" ")[0];
-                System.out.println(cmd);
-                String param = input.split(" ")[1];
-                System.out.println(param);
+                String[] parts = input.trim().split(" ");
+                if (parts.length < 2) {
+                    throw new IllegalArgumentException("Commande incomplète");
+                }
+                String cmd = parts[0];
+                String param = parts[1];
                 switch (cmd) {
-                    case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); break;}
+                    case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
                     case ("dep") : {
                         Position pos = convertirCoordonnees(param);
 
@@ -290,14 +307,67 @@ public class MaitreAfficheur {
 
                         if(!MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x, pos.y)){
                             System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
-                            nbAction++; // on ne consomme pas l'action si le déplacement est impossible
                         } else {
                             System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
+                            valide=true;
                         }
+                        break;
                     }
                     default: {break;}
                 }
             }
+            catch (Exception ex){
+                System.out.println(Couleur.rouge("Problème de commande"));
+            }
+            finally {
+                if (!valide) {
+                    System.out.println(Couleur.rouge("Action impossible"));
+                }
+            }
+        }
+    }
+    private void tourMonstre(int indicePersonnage, int nbAction) {
+        System.out.println(((Monstre)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
+        System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
+        System.out.println("attaquer (att <Case>)");
+        System.out.println("deplacer (dep <Case>");
+
+        boolean valide = false;
+        while(!valide) {
+            try {
+                String input = scanner.nextLine();
+                String[] parts = input.trim().split(" ");
+                if (parts.length < 2) {
+                    throw new IllegalArgumentException("Commande incomplète");
+                }
+                String cmd = parts[0];
+                String param = parts[1];
+                switch (cmd) {
+                    case ("dep") : {
+                        Position pos = convertirCoordonnees(param);
+
+                        //TESTER DISTANCE
+
+                        if(!MAITRE.getPersonnageParOrdre(indicePersonnage).seDeplacer(pos.x, pos.y)){
+                            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
+                        } else {
+                            System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
+                            valide=true;
+                        }
+                        break;
+                    }
+                    default: {break;}
+                }
+            }
+            catch (Exception ex){
+                System.out.println(Couleur.rouge("Problème de commande"));
+            }
+            finally {
+                if (!valide) {
+                    System.out.println(Couleur.rouge("Action impossible"));
+                }
+            }
+
         }
     }
 
