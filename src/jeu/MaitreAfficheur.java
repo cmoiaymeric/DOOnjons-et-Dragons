@@ -3,6 +3,7 @@ package jeu;
 import jeu.entites.EnumEntites;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
+import jeu.entites.personnages.Personnage;
 
 import java.awt.geom.Area;
 import java.util.Scanner;
@@ -123,10 +124,10 @@ public class MaitreAfficheur {
 
             System.out.println("Entrez la portée de ses attaques (1 pour du corps à corps)");
             int portee = demandeEntierEntre(0,1000);
-
             System.out.println("Entrez les dégats du monstres");
             int degats = demandeEntierEntre(0,1000);
-
+            System.out.println("Entrez la classe d'armure du monstre");
+            int armure = demandeEntierEntre(0,1000);
             System.out.println("Entrez les pv du monstre");
             int pv = demandeEntierEntre(0,1000);
             System.out.println("Entrez la force du monstre");
@@ -142,7 +143,7 @@ public class MaitreAfficheur {
             int nombre = demandeEntierEntre(1,20);
 
             for (int n=1; n<=nombre; n++) {
-                MAITRE.creerMonstre(nom, n, degats, portee, pv, force, dexterite, vitesse, initiative);
+                MAITRE.creerMonstre(nom, n, degats, portee, armure, pv, force, dexterite, vitesse, initiative);
             }
             System.out.println(ListeEntites.getMonstre(i-1).afficher());
         }
@@ -309,10 +310,30 @@ public class MaitreAfficheur {
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
                     case ("dep") : { deplacerPersonnage(indicePersonnage,param); break;}
+                    case ("att") : {
+                        Position pos = new Position(param);
+                        if (((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).aPorteeDAttaque(pos)) {
+                            Personnage cible = MAITRE.getPersonnageParPosition(pos);
+                            if (cible != null) {
+                                System.out.println("Lancez 1d20 pour votre attaque : ");
+                                scanner.nextLine();
+                                int att = De.lancer(20);
+                                System.out.println("Vous avez fait "+att);
+                                System.out.println("Votre attaque est donc de"+(att+((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).getPuissance()) );
+
+                            }
+                            else {
+                                System.out.println(Couleur.rouge("Il n'y a pas de personnage à cette position"));
+                            }
+                        }
+                        else {
+                            System.out.println(Couleur.rouge("Vous n'êtes pas à portée d'attaque"));
+                        }
+                    }
                     default: {break;}
                 }
             }
-            catch (Exception ex){
+            catch (Exception ex) {
                 System.out.println(Couleur.rouge("Problème de commande"));
             }
             finally {
@@ -339,14 +360,11 @@ public class MaitreAfficheur {
                 String cmd = parts[0];
                 String param = parts[1];
                 switch (cmd) {
-                    case ("dep") : {
-                        deplacerPersonnage(indicePersonnage,param);
-                        break;
-                    }
+                    case ("dep") : { deplacerPersonnage(indicePersonnage,param); break;}
                     default: {break;}
                 }
             }
-            catch (Exception ex){
+            catch (Exception ex) {
                 System.out.println(Couleur.rouge("Problème de commande"));
             }
             finally {

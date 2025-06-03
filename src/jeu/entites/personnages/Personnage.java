@@ -26,6 +26,10 @@ public abstract class Personnage extends Entite {
     public Statistiques getStats() {
         return _stats;
     }
+    public int getArmure() {return 0;}
+    public int aPorteeDattque(Position position) {return 0;}
+    public int getPortee() {return 0;}
+    public int getPuissance() {return 0;}
 
     public String afficher() {
         String txt = getNom()+" : \n";
@@ -43,5 +47,9 @@ public abstract class Personnage extends Entite {
             return true;
         }
         return false;
+    }
+
+    public boolean aPorteeDAttaque(Position position) {
+        return distanceEntre(position) <= getPortee();
     }
 }

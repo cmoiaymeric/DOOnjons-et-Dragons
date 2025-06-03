@@ -1,5 +1,6 @@
 package jeu;
 
+import jeu.entites.EnumEntites;
 import jeu.entites.Obstacle;
 import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.*;
@@ -37,8 +38,8 @@ public class Maitre {
         return _donjon.caseOccupee(x,y);
     }
 
-    public void creerMonstre(String nom, int numero, int degats, int portee, int pv, int force, int dexterite, int vitesse, int initiative) {
-        ListeEntites.ajouteMonstre(new Monstre(nom, numero, degats, portee, new Statistiques(pv, force, dexterite, vitesse, initiative)));
+    public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {
+        ListeEntites.ajouteMonstre(new Monstre(nom, numero, degats, portee, armure, new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
@@ -103,6 +104,16 @@ public class Maitre {
     public boolean deplacerPersonnage(int indicePersonnage, int posX, int posY) {
         return getPersonnageParOrdre(indicePersonnage).seDeplacer(posX, posY);
     }
+
+    public Personnage getPersonnageParPosition(Position position) {
+        for (int i=0; i<getNombrePersonnages(); i++) {
+            if (getPersonnageParOrdre(i).getPosition().distanceEntre(position) == 0 && getPersonnageParOrdre(i).getTypeEntite() == EnumEntites.MONSTRE) {
+                return getPersonnageParOrdre(i);
+            }
+        }
+        return null;
+    }
+
     public void ramasser(int indiceJoueur) {
 
     }

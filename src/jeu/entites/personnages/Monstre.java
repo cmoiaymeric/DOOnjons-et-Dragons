@@ -1,6 +1,7 @@
 package jeu.entites.personnages;
 
 import jeu.Couleur;
+import jeu.Position;
 import jeu.Statistiques;
 import jeu.entites.EnumEntites;
 
@@ -8,12 +9,14 @@ public class Monstre extends Personnage {
     private int _numero;
     private int _degats;
     private int _portee;
+    private int _armure;
 
-    public Monstre(String nom, int numero, int degats, int portee, Statistiques statsMax) {
+    public Monstre(String nom, int numero, int degats, int portee, int armure, Statistiques statsMax) {
         super(nom, statsMax);
         _numero = numero;
         _degats = degats;
         _portee = portee;
+        _armure = armure;
         _typeEntite = EnumEntites.MONSTRE;
     }
 
@@ -21,6 +24,12 @@ public class Monstre extends Personnage {
         return Couleur.rouge(super.getPseudo());
     }
     public int getNumero() {return _numero;}
+    public int getArmure() {return _armure;}
+    @Override
+    public int getPortee() {return _portee;}
+    @Override
+    public int getPuissance() {return getPortee() > 1 ? getStats().getDexterite() : getStats().getForce();}
+
     @Override
     public String toString() {
         return getNom()+" ("+_pv+"/"+_stats.getVie()+")";

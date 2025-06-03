@@ -14,8 +14,11 @@ public class Arme extends Equipement {
         _portee = portee;
     }
 
-    public int getDegats() {
-        return De.lancer(_facesDe,_nombreDe)+_bonus;
+    public int getFacesDe() {
+        return _facesDe;
+    }
+    public int getNombreDe() {
+        return _nombreDe;
     }
 
     public int getPortee() {
