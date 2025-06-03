@@ -23,7 +23,7 @@ public class Position {
         int distY = (autre.y-y);
         distX = distX >= 0 ? distX : -distX;
         distY = distY >= 0 ? distY : -distY;
-        return distX+distY;
+        return Math.max(distX,distY);
     }
 
     public Position (String input) {
