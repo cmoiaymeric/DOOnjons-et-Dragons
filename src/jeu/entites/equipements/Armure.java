@@ -10,7 +10,7 @@ public class Armure extends Equipement {
         _armure = armure;
     }
 
-    public int getArmrure() {
+    public int getArmure() {
         return _armure;
     }
 }

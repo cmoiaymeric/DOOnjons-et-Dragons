@@ -81,6 +81,9 @@ public abstract class Joueur extends Personnage {
     public Armure armureEquipee() {
         return (Armure) _inventaire.get(_armureEquipee-1);
     }
+    public int getArmure(){
+        return ((Armure) _inventaire.get(_armureEquipee)).getArmure();
+    }
 
     public boolean ajouteStatsArme(int indiceInventaire, Statistiques stats, int bonus) {
         if (_inventaire.get(indiceInventaire-1).getType() == TypesEquipement.ARME) {

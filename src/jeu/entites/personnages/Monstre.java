@@ -2,7 +2,7 @@ package jeu.entites.personnages;
 
 import jeu.Couleur;
 import jeu.Statistiques;
-import jeu.entites.personnages.Personnage;
+import jeu.De;
 
 public class Monstre extends Personnage {
     private int _numero;
@@ -37,5 +37,18 @@ public class Monstre extends Personnage {
         txt+="\tVitesse : "+_stats.getVitesse()+"\n";
 
         return txt;
+    }
+
+    public boolean attaquer(Joueur j, int resultatJet) {
+
+        int statUtil = _portee > 1 ? _stats.getDexterite() : _stats.getForce();
+
+        if (resultatJet + statUtil < j.getArmure()) {
+            if (this.distanceEntre(j.getPosition()) <= this._portee) {
+                j.setPv(j.getPv() - this._degats);
+                return true;
+            }
+        }
+        return false;
     }
 }
