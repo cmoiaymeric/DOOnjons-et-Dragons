@@ -270,7 +270,7 @@ public class MaitreAfficheur {
 
     private boolean deplacerPersonnage(int indicePersonnage, String param) {
         Position pos = new Position(param);
-        if (MAITRE.caseOccupee(pos.x, pos.y)) {
+        if (MAITRE.caseBloquee(pos.x, pos.y)) {
             System.out.println(Couleur.rouge("Déplacement impossible, case occupée"));
             return false;
         }

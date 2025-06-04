@@ -260,9 +260,11 @@ class Donjon {
     + <<create>>Donjon(nom : String, largeur : Integer, hauteur : Integer)
     + getLargeur() : Integer
     + getLongueur() : Integer
+    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + entitesSurCase(x : Integer, y : Integer) : Entite[]
+    + caseBloquee(x : Integer, y : Integer) : Boolean
     - creerCarte() : String[][]
     + ajouteEntite(entite : Entite)
-    + caseOccupee(x : Integer, y : Integer) : Boolean
     + afficher() : String
 }
 
@@ -280,6 +282,7 @@ class Maitre {
     + getNombreMonstres() : Integer
     + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
     + caseOccupee(x : Integer, y : Integer) : Boolean
+    + caseBloquee(x : Integer, y : Integer) : Boolean
     + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
     + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
     + placerJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
@@ -326,8 +329,7 @@ class MaitreAfficheur {
 
 MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
 MaitreAfficheur ..> De
-MaitreAfficheur ..> ListeEntites
-Maitre ..> ListeEntites
+
 
 }
 

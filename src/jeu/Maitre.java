@@ -1,5 +1,6 @@
 package jeu;
 
+import jeu.entites.Entite;
 import jeu.entites.EnumEntites;
 import jeu.entites.Obstacle;
 import jeu.entites.equipements.Equipement;
@@ -51,6 +52,9 @@ public class Maitre {
 
     public boolean caseOccupee(int x, int y) {
         return _donjon.caseOccupee(x,y);
+    }
+    public boolean caseBloquee(int x, int y) {
+        return _donjon.caseBloquee(x,y);
     }
 
     public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {
@@ -129,8 +133,14 @@ public class Maitre {
         return null;
     }
 
-    public void ramasser(int indiceJoueur) {
-
+    public int nombreEquipementSurCase(int posX, int posY) {
+        return _donjon.entitesSurCase(posX,posY,EnumEntites.EQUIPEMENT).size();
+    }
+    public Equipement equipementSurCase(int indice, int posX, int posY) {
+        return (Equipement)_donjon.entitesSurCase(posX,posY,EnumEntites.EQUIPEMENT).get(indice);
+    }
+    public void ramasser(int indiceJoueur, Equipement equipement) {
+        getJoueur(indiceJoueur).ajoutInventaire(equipement);
     }
 
 }

@@ -1,6 +1,7 @@
 package jeu;
 
 import jeu.entites.Entite;
+import jeu.entites.EnumEntites;
 import jeu.entites.Obstacle;
 import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.Joueur;
@@ -27,8 +28,29 @@ public class Donjon {
     public int getHauteur() {return _hauteur;}
 
     public boolean caseOccupee(int x, int y) {
+        return entitesSurCase(x,y).size() > 0;
+    }
+    public List<Entite> entitesSurCase(int x, int y) {
+        List<Entite> presents = new ArrayList<>();
         for (Entite entite : _entites) {
             if (entite.getX()==x && entite.getY()==y) {
+                presents.add(entite);
+            }
+        }
+        return presents;
+    }
+    public List<Entite> entitesSurCase(int x, int y, EnumEntites typeEntite) {
+        List<Entite> presents = new ArrayList<>();
+        for (Entite entite : _entites) {
+            if (entite.getX()==x && entite.getY()==y && entite.getTypeEntite() == typeEntite) {
+                presents.add(entite);
+            }
+        }
+        return presents;
+    }
+    public boolean caseBloquee(int x, int y) {
+        for (Entite entite : entitesSurCase(x,y)) {
+            if (entite.getTypeEntite() != EnumEntites.EQUIPEMENT) {
                 return true;
             }
         }
