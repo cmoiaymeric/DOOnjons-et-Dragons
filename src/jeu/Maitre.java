@@ -107,7 +107,7 @@ public class Maitre {
 
     public Personnage getPersonnageParPosition(Position position) {
         for (int i=0; i<getNombrePersonnages(); i++) {
-            if (getPersonnageParOrdre(i).getPosition().distanceEntre(position) == 0 && getPersonnageParOrdre(i).getTypeEntite() == EnumEntites.MONSTRE) {
+            if (getPersonnageParOrdre(i).getPosition().equals(position)) {
                 return getPersonnageParOrdre(i);
             }
         }

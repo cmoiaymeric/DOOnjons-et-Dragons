@@ -46,18 +46,25 @@ public class MaitreAfficheur {
         }
     }
 
+    public String demandeString() {
+        while (true) {
+            String input = scanner.next();
+            scanner.nextLine();
+            if (input.length()>0) {
+                return input;
+            }
+            System.out.println(Couleur.rouge("Chaine vide, réessayez"));
+        }
+    }
+
     public void creerJoueurs() {
         System.out.println("--- CRÉATION DES JOUEURS ---");
         System.out.println("Nombre de joueur : ");
-        int nbJoueur = demandeEntierEntre(0,10);
-        while (nbJoueur < 1) {
-            System.out.println("Entrée invalide");
-            nbJoueur = scanner.nextInt();
-        }
+        int nbJoueur = demandeEntierEntre(1,10);
 
         for (int i=0; i<nbJoueur; i++) {
             System.out.println("Joueur "+(i+1)+", choisissez un nom : ");
-            String nom = scanner.next();
+            String nom = demandeString();
 
             System.out.println("Choisissez une race parmi la liste suivante :  1. Humain  2. Nain  3. Elfe  4. Halfelin");
             System.out.print("Votre choix : ");
@@ -96,7 +103,7 @@ public class MaitreAfficheur {
     public void creerDonjon() {
         System.out.println("\n--- CRÉATION D'UN DONJON ---");
         System.out.println("Entrez le nom du donjon : ");
-        String nomDonjon = scanner.next();
+        String nomDonjon = demandeString();
 
         System.out.println("Entrez la largeur du donjon (entre 15 et 25) : ");
         int largeur = demandeEntierEntre(15,25);
@@ -120,7 +127,7 @@ public class MaitreAfficheur {
 
         for (int i=1; i<=nbMonstre; i++) {
             System.out.println("Entrez un nom d'espèce pour votre monstre "+i);
-            String nom = scanner.next();
+            String nom = scanner.nextLine();
 
             System.out.println("Entrez la portée de ses attaques (1 pour du corps à corps)");
             int portee = demandeEntierEntre(0,1000);
@@ -159,7 +166,7 @@ public class MaitreAfficheur {
             System.out.println(MAITRE.afficheDonjon());
             System.out.println("Taper \"end\" pour arrêter de placer des obstacles");
             System.out.println("Pour placer un obstacle entrez le couple lettre, chiffre (ex: A1) : ");
-            String Obstacle = scanner.nextLine();
+            String Obstacle = scanner.nextLine();;
 
             if (Obstacle.equals("end")) {
                 stopPlacer = true;
@@ -260,39 +267,54 @@ public class MaitreAfficheur {
         }
     }
 
-    public void tourPersonnnage(int indicePersonnage) {
-        for (int nbAction=3; nbAction>0; nbAction--) {
-            for (int i = 0; i < MAITRE.getNombrePersonnages(); i++) {
-                if (i == indicePersonnage) {
-                    System.out.println("-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + Couleur.jaune(" " + MAITRE.getPersonnageParOrdre(i)));
-                } else {
-                    System.out.println("   " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i));
-                }
-            }
-            System.out.println("\n" + MAITRE.afficheDonjon());
-
-            if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.JOUEUR) {
-                tourJoueur(indicePersonnage,nbAction);
-            }
-            else if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.MONSTRE) {
-                tourMonstre(indicePersonnage,nbAction);
-            }
-        }
-    }
     private boolean deplacerPersonnage(int indicePersonnage, String param) {
         Position pos = new Position(param);
-        if(!MAITRE.deplacerPersonnage(indicePersonnage, pos.x, pos.y)){
-            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
+        if (MAITRE.caseOccupee(pos.x, pos.y)) {
+            System.out.println(Couleur.rouge("Déplacement impossible, case occupée"));
             return false;
         }
-        else if (MAITRE.caseOccupee(pos.x, pos.y)) {
-            System.out.println(Couleur.rouge("Déplacement impossible, case occupée"));
+        else if(!MAITRE.deplacerPersonnage(indicePersonnage, pos.x, pos.y)){
+            System.out.println(Couleur.rouge("Déplacement impossible, trop loin"));
             return false;
         }
         else {
             System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" se déplace en "+pos);
             return true;
         }
+    }
+    private boolean attaquerPersonnage(int indiceAttaquant, String param) {
+        Position pos = new Position(param);
+        if (MAITRE.getPersonnageParOrdre(indiceAttaquant).aPorteeDAttaque(pos)) {
+            Personnage cible = MAITRE.getPersonnageParPosition(pos);
+            if (cible != null) {
+                System.out.println("Lancez 1d20 pour votre attaque : ");
+                scanner.nextLine();
+                int att = De.lancer(20);
+                System.out.println(Couleur.vert("Vous avez fait "+att));
+                System.out.println("Votre attaque est donc de "+(att+MAITRE.getPersonnageParOrdre(indiceAttaquant).getPuissance()) );
+                if (MAITRE.getPersonnageParOrdre(indiceAttaquant).perceArmure(cible,att)) {
+                    System.out.println(Couleur.vert("Votre attaque perce l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")"));
+                    int facesDe = (MAITRE.getPersonnageParOrdre(indiceAttaquant)).getFacesDe();
+                    int nombreDe = (MAITRE.getPersonnageParOrdre(indiceAttaquant)).getNombreDe();
+                    System.out.println("Lancez "+nombreDe+"d"+facesDe+" pour infliger des dégats : ");
+                    scanner.nextLine();
+                    int degats = De.lancer(facesDe,nombreDe);
+                    degats = MAITRE.getPersonnageParOrdre(indiceAttaquant).attaquer(cible,degats);
+                    System.out.println(Couleur.vert("Le "+cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV"));
+                    return true;
+                }
+                else {
+                    System.out.println("Votre attaque ne perce pas l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")");
+                }
+            }
+            else {
+                System.out.println(Couleur.rouge("Il n'y a pas de personnage à cette position"));
+            }
+        }
+        else {
+            System.out.println(Couleur.rouge("Vous n'êtes pas à portée d'attaque"));
+        }
+        return false;
     }
 
     private void tourJoueur(int indicePersonnage, int nbAction) {
@@ -316,38 +338,7 @@ public class MaitreAfficheur {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
                     case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break; }
                     case ("att") : {
-                        Position pos = new Position(param);
-                        if (MAITRE.getPersonnageParOrdre(indicePersonnage).aPorteeDAttaque(pos)) {
-                            Personnage cible = MAITRE.getPersonnageParPosition(pos);
-                            if (cible != null) {
-                                valide=true;
-                                System.out.println("Lancez 1d20 pour votre attaque : ");
-                                scanner.nextLine();
-                                int att = De.lancer(20);
-                                System.out.println("Vous avez fait "+att);
-                                System.out.println("Votre attaque est donc de"+(att+MAITRE.getPersonnageParOrdre(indicePersonnage).getPuissance()) );
-                                if (MAITRE.getPersonnageParOrdre(indicePersonnage).perceArmure(cible,att)) {
-                                    System.out.println("Votre attaque perce l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")");
-                                    int facesDe = ((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).getFacesDe();
-                                    int nombreDe = ((Joueur)MAITRE.getPersonnageParOrdre(indicePersonnage)).getNombreDe();
-                                    System.out.println("Lancez "+nombreDe+"d"+facesDe+" pour infliger des dégats : ");
-                                    scanner.nextLine();
-                                    int degats = De.lancer(facesDe,nombreDe);
-                                    degats = MAITRE.getPersonnageParOrdre(indicePersonnage).attaquer(cible,degats);
-                                    System.out.println("Le "+cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV");
-
-                                }
-                                else {
-                                    System.out.println("Votre attaque ne perce pas l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")");
-                                }
-                            }
-                            else {
-                                System.out.println(Couleur.rouge("Il n'y a pas de personnage à cette position"));
-                            }
-                        }
-                        else {
-                            System.out.println(Couleur.rouge("Vous n'êtes pas à portée d'attaque"));
-                        }
+                        valide = attaquerPersonnage(indicePersonnage,param);
                     }
                     default: {break;}
                 }
@@ -380,6 +371,9 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break;}
+                    case ("att") : {
+                        valide = attaquerPersonnage(indicePersonnage,param);
+                    }
 
                     default: {break;}
                 }
@@ -393,6 +387,28 @@ public class MaitreAfficheur {
                 }
             }
 
+        }
+    }
+
+    public void tourPersonnnage(int indicePersonnage) {
+        for (int nbAction=3; nbAction>0; nbAction--) {
+            for (int i = 0; i < MAITRE.getNombrePersonnages(); i++) {
+                if (i == indicePersonnage) {
+                    System.out.println("\n\n-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + Couleur.jaune(" " + MAITRE.getPersonnageParOrdre(i)));
+                } else {
+                    System.out.println("   " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i));
+                }
+            }
+            System.out.println("\n" + MAITRE.afficheDonjon());
+
+            if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.JOUEUR) {
+                tourJoueur(indicePersonnage,nbAction);
+            }
+            else if (MAITRE.getPersonnageParOrdre(indicePersonnage).getTypeEntite() == EnumEntites.MONSTRE) {
+                tourMonstre(indicePersonnage,nbAction);
+            }
+            System.out.println("Terminer l'action : ");
+            scanner.nextLine();
         }
     }
 

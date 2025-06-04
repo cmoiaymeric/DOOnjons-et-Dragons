@@ -29,6 +29,10 @@ public class Monstre extends Personnage {
     public int getPortee() {return _portee;}
     @Override
     public int getPuissance() {return getPortee() > 1 ? getStats().getDexterite() : getStats().getForce();}
+    @Override
+    public int getFacesDe() {return _degats;}
+    @Override
+    public int getNombreDe() {return 1;}
 
     @Override
     public String toString() {

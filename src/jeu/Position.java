@@ -25,6 +25,9 @@ public class Position {
         distY = distY >= 0 ? distY : -distY;
         return Math.max(distX,distY);
     }
+    public boolean equals(Position autre) {
+        return x==autre.x && y== autre.y;
+    }
 
     public Position (String input) {
         this(input.charAt(0) - 64, Integer.parseInt(input.substring(1)));

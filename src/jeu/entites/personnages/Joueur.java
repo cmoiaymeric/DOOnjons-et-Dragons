@@ -92,7 +92,9 @@ public abstract class Joueur extends Personnage {
     public int getPortee() {return getArmeEquipee().getPortee();}
     @Override
     public int getPuissance() {return getPortee() > 1 ? getStats().getDexterite() : getStats().getForce();}
+    @Override
     public int getFacesDe() {return getArmeEquipee().getFacesDe();}
+    @Override
     public int getNombreDe() {return getArmeEquipee().getNombreDe();}
 
     public boolean ajouteStatsArme(int indiceInventaire, Statistiques stats, int bonus) {
