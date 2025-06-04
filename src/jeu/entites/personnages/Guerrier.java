@@ -13,8 +13,8 @@ public class Guerrier extends Joueur {
     stats.setVie(PV);
     _pv=PV;
 
-    ajoutInventaire(ListeEntites.getEquipement("cotte de maille"));
     ajoutInventaire(ListeEntites.getEquipement("épée longue"));
+    ajoutInventaire(ListeEntites.getEquipement("cotte de maille"));
     ajoutInventaire(ListeEntites.getEquipement("arbalète légère"));
 
   }

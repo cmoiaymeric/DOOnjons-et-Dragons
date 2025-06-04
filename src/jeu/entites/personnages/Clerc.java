@@ -13,8 +13,8 @@ public class Clerc extends Joueur {
         stats.setVie(PV);
         _pv=PV;
 
-        ajoutInventaire(ListeEntites.getEquipement("armure d'écailles"));
         ajoutInventaire(ListeEntites.getEquipement("masse d'arme"));
+        ajoutInventaire(ListeEntites.getEquipement("armure d'écailles"));
         ajoutInventaire(ListeEntites.getEquipement("arbalète légère"));
 
     }
