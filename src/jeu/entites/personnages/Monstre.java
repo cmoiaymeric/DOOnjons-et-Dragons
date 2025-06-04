@@ -54,17 +54,4 @@ public class Monstre extends Personnage {
 
         return txt;
     }
-
-    public boolean attaquer(Joueur j, int resultatJet) {
-
-        int statUtil = _portee > 1 ? _stats.getDexterite() : _stats.getForce();
-
-        if (resultatJet + statUtil < j.getArmure()) {
-            if (this.distanceEntre(j.getPosition()) <= this._portee) {
-                j.setPv(j.getPv() - this._degats);
-                return true;
-            }
-        }
-        return false;
-    }
 }

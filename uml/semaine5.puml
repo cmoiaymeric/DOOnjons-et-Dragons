@@ -45,20 +45,21 @@ abstract class Entite {
     + getNom() : String
     + getPseudo() : String
     + getTypeEntite()
-    + setPosition(x : Integer, y : Integer)
     + getX() : Integer
     + getY() : Integer
+    + setPosition(x : Integer, y : Integer)
     + getPosition : Position
     + distanceEntre(autre : Entite) : Integer
+    + distanceEntre(position : Position) : Integer
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
 Entite "1\n# _typeEntite" *--> EnumEntites
 
 class Obstacle extends Entite {
-    +<<create>>Obstacle()
+    +<<create>>Obstacle(posX : Integer, posY : Integer)
+    + getPseudo() : String
 }
-
 
 
 package personnages #aabbff {
@@ -69,6 +70,18 @@ package personnages #aabbff {
         + getPv() : Integer
         + setPv() : Integer
         + getStats() : Statistiques
+        + getArmure() : Integer
+        + getPortee() : Integer
+        + getPuissance() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
+        + afficher() : String
+        + seDeplacer(posX : Integer, posY : Integer) : Boolean
+        + aPorteeDattaque(position : Position) : Integer
+        + perceArmure(p : Personnage, resultatJet : Integer) : Boolean
+        + attaquer(p : Personnage, degats : Integer) : Integer
+        + subir(degats : Integer) : Integer
+
     }
 
 
@@ -77,10 +90,18 @@ package personnages #aabbff {
         - _numero : Integer
         - _degats : Integer
         - _portee  :Integer
+        - _armure : Integer
         +<<create>> Monstre(nom : String, numero : Integer, degats : Integer, portee : Integer, stats : Statistiques)
         + getPseudo() : String
         + getNumero() : Integer
-        + afficherMonstre() : String
+        + getNom() : String
+        + getArmure() : Integer
+        + getPortee() : Integer
+        + getPuissance() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
+        + toString() : String
+        + afficher() : String
     }
 
 
@@ -89,22 +110,37 @@ package personnages #aabbff {
         # _armureEquipee : Integer
         # _armeEquipee : Integer
         + <<create>>Joueur(nom : String, classe : String, race : Race, stats : Statistiques)
+        + getPseudo() : String
+        + toString() : String
+        + afficher() : String
         + ajoutInventaire(equipement Equipement)
         + equiperEquipement(indice : Integer) : boolean
+        + getArmeEquipee() : Arme
+        + getArmureEquipee() : Armure
+        + getArmure() : Integer
+        + getPortee() : Integer
+        + getPuissance() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
+        + ajouteStatsArme(indiceInventaire : Integer, stats : Statistiques, bonus : Integer) : Boolean
         + afficheInventaire() : String
-        + attaquer(monstre : Monstre) : Boolean
+        + attaquer(p : Personnage, degats : Integer) : Boolean
     }
 
     class Guerrier extends Joueur {
+        - PV : Integer = 20
         + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
     }
     class Clerc extends Joueur{
+        - PV : Integer = 16
         + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
     }
     class Magicien extends Joueur {
+        - PV : Integer = 12
         +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
     }
     class Roublard extends Joueur {
+        - PV : Integer = 16
         +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
     }
 
