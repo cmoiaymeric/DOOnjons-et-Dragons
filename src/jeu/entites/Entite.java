@@ -22,8 +22,11 @@ public abstract class Entite {
         if (_nom.length()>3) {
             pseudo = _nom.substring(0,3);
         }
-        while (pseudo.length()<=3) {
+        if (pseudo.length()<3) {
             pseudo+=" ";
+        }
+        if (pseudo.length()<3) {
+            pseudo = " "+pseudo;
         }
         return pseudo;
     }
