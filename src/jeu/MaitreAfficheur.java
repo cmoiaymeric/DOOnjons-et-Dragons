@@ -10,10 +10,11 @@ import java.util.Scanner;
 import java.util.regex.PatternSyntaxException;
 
 public class MaitreAfficheur {
-    private Maitre MAITRE = new Maitre();
+    private Maitre MAITRE;
     private Scanner scanner;
-    public MaitreAfficheur() {
+    public MaitreAfficheur(Maitre maitre) {
         scanner = new Scanner(System.in);
+        MAITRE = maitre;
     }
 
     public Position demandeCoordonnees(int largeurMax, int hauteurMax) {

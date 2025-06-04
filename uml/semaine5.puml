@@ -21,18 +21,30 @@ class Position {
     +<<create>>Position()
     +<<create>>Position(X : Integer, Y: Integer)
     +<<create>>Position(autre : Position)
+    +<<create>>Position(input : String)
     + distanceEntre(autre : Position) : Integer
+    + equals(autre : Position) : Boolean
+    + toCoordonnees() : String
+    + toString() : String
 }
 
 
 package entites #aaffaa {
 
+enum EnumEntites {
+    JOUEUR,
+    MONSTRE,
+    PERSONNAGE,
+    EQUIPEMENT,
+    OBSTACLE
+}
+
 abstract class Entite {
     # _nom : String
-    # _pseudo : String
     +<<create>>Entite(nom : String)
     + getNom() : String
     + getPseudo() : String
+    + getTypeEntite()
     + setPosition(x : Integer, y : Integer)
     + getX() : Integer
     + getY() : Integer
@@ -41,6 +53,7 @@ abstract class Entite {
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
+Entite "1\n# _typeEntite" *--> EnumEntites
 
 class Obstacle extends Entite {
     +<<create>>Obstacle()
