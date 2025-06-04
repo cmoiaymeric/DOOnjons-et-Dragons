@@ -300,11 +300,11 @@ public class MaitreAfficheur {
                     scanner.nextLine();
                     int degats = De.lancer(facesDe,nombreDe);
                     degats = MAITRE.getPersonnageParOrdre(indiceAttaquant).attaquer(cible,degats);
-                    System.out.println(Couleur.vert("Le "+cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV"));
+                    System.out.println(Couleur.vert(cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV"));
                     return true;
                 }
                 else {
-                    System.out.println("Votre attaque ne perce pas l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")");
+                    System.out.println("Votre attaque ne perce pas l'armure de "+cible.getNom()+" (armure:"+cible.getArmure()+")");
                 }
             }
             else {

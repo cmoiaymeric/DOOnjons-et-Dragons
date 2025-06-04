@@ -21,9 +21,11 @@ public class Monstre extends Personnage {
     }
 
     public String getPseudo() {
-        return Couleur.rouge(super.getPseudo());
+        return Couleur.rouge(super.getPseudo().substring(0,2)+getNumero());
     }
     public int getNumero() {return _numero;}
+    @Override
+    public String getNom() { return super.getNom()+" "+getNumero();}
     public int getArmure() {return _armure;}
     @Override
     public int getPortee() {return _portee;}

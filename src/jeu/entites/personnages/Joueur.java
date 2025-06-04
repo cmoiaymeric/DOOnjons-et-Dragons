@@ -86,7 +86,7 @@ public abstract class Joueur extends Personnage {
     }
     @Override
     public int getArmure(){
-        return getArmureEquipee().getArmure();
+        return _armureEquipee == -1 ? 0 : getArmureEquipee().getArmure();
     }
     @Override
     public int getPortee() {return getArmeEquipee().getPortee();}
