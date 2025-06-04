@@ -258,10 +258,12 @@ class Donjon {
     - _largeur : Integer
     - _longueur : Integer
     + <<create>>Donjon(nom : String, largeur : Integer, hauteur : Integer)
+    + getLargeur() : Integer
+    + getLongueur() : Integer
     - creerCarte() : String[][]
     + ajouteEntite(entite : Entite)
-    + caseOccupee(posX : Integer, posY : Integer) : Boolean
-    + affiche() : String
+    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + afficher() : String
 }
 
 Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
@@ -276,9 +278,8 @@ class Maitre {
     + getMonstres(indice : Integer) : Monstre
     + getNombreJoueurs() : Integer
     + getNombreMonstres() : Integer
-
-    + caseOccupee(x : Integer, y : Integer) : Boolean
     + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + caseOccupee(x : Integer, y : Integer) : Boolean
     + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
     + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
     + placerJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
@@ -292,7 +293,8 @@ class Maitre {
     + defInitiativePersonnage(personnage : Personnage, initiative : Integer)
     + getNombrePersonnage() : Integer
     + getPersonnageParOrdre(indice : Integer) : Personnage
-    + ramasser(indiceJoueur : Integer)
+    + deplacerPersonnage(position : Position) : Boolean
+
 }
 Maitre "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
 Maitre "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
@@ -304,6 +306,7 @@ class MaitreAfficheur {
     +<<create>>MaitreAfficheur()
     + demandeEntierEntre(min : Integer, max : Integer) : Integer
     + demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
+    + demandeString() : String
     + creerJoueurs()
     + creerDonjon()
     - creerMonstres()
@@ -313,6 +316,10 @@ class MaitreAfficheur {
     - placerEquipements(largeurMax : Integer, hauteurMax : Integer)
     + equiperJoueurs()
     + defInitiative()
+    + deplacerPersonnage(indicePersonnage : Integer, param : String) : Boolean
+    + attaquerPersonnage(indicePersonnage : Integer, param : String) : Boolean
+    + tourJoueur(indiceJoueur : Integer, nbAction : Integer)
+    + tourMonstre(indiceMonstre : Integer, nbAction : Integer)
     + tourPersonnage(indicePersonnage : Integer)
     + jeu()
 }
