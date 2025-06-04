@@ -320,7 +320,7 @@ public class MaitreAfficheur {
     private void tourJoueur(int indicePersonnage, int nbAction) {
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).afficher());
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
-        System.out.println("commenter (com <txt>");
+        System.out.println("commenter (com <txt>)");
         System.out.println("attaquer (att <Case>)");
         System.out.println("deplacer (dep <Case>)");
 
@@ -357,7 +357,7 @@ public class MaitreAfficheur {
         System.out.println(((Monstre)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
         System.out.println("attaquer (att <Case>)");
-        System.out.println("deplacer (dep <Case>");
+        System.out.println("deplacer (dep <Case>)");
 
         boolean valide = false;
         while(!valide) {
