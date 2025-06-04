@@ -9,10 +9,25 @@ import jeu.entites.personnages.races.*;
 import java.util.*;
 
 public class Maitre {
+    private List<Joueur> _joueurs = new ArrayList<>();
+    private List<Monstre> _monstres = new ArrayList<>();
 
     private Donjon _donjon;
-    private Map<Personnage,Integer> _persoInitiative = new HashMap<>();
+    private Map<Personnage,Integer> _persoInitiative = new HashMap<>();     //besoin temporairement (définission de l'ordre)
     private List<Personnage> _ordrePersonnages = new ArrayList<>();
+
+    public void ajouteJoueur(Joueur joueur) {
+        _joueurs.add(joueur);
+    }
+    public void ajouteMonstre(Monstre monstre) { _monstres.add(monstre); }
+    public Joueur getJoueur(int indice) {
+        return _joueurs.get(indice);
+    }
+    public Monstre getMonstre(int indice) {
+        return _monstres.get(indice);
+    }
+    public int getNombreJoueurs() {return _joueurs.size();}
+    public int getNombreMonstres() {return _monstres.size();}
 
 
     public void creerJoueur(String nom, int classe, int race, int force, int dexterite, int vitesse, int initiative) {
@@ -26,10 +41,10 @@ public class Maitre {
             case 4 -> ra = new Halfelin();
         }
         switch (classe) {
-            case 1 -> ListeEntites.ajouteJoueur(new Guerrier(nom,ra,stats));
-            case 2 -> ListeEntites.ajouteJoueur(new Clerc(nom,ra,stats));
-            case 3 -> ListeEntites.ajouteJoueur(new Magicien(nom,ra,stats));
-            case 4 -> ListeEntites.ajouteJoueur(new Roublard(nom,ra,stats));
+            case 1 -> ajouteJoueur(new Guerrier(nom,ra,stats));
+            case 2 -> ajouteJoueur(new Clerc(nom,ra,stats));
+            case 3 -> ajouteJoueur(new Magicien(nom,ra,stats));
+            case 4 -> ajouteJoueur(new Roublard(nom,ra,stats));
         }
 
     }
@@ -39,7 +54,7 @@ public class Maitre {
     }
 
     public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {
-        ListeEntites.ajouteMonstre(new Monstre(nom, numero, degats, portee, armure, new Statistiques(pv, force, dexterite, vitesse, initiative)));
+        ajouteMonstre(new Monstre(nom, numero, degats, portee, armure, new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
@@ -50,13 +65,13 @@ public class Maitre {
 
 
     public void placerJoueur(int indiceJoueur, int posX, int posY) {
-        ListeEntites.getJoueur(indiceJoueur).setPosition(posX,posY);
-        _donjon.ajouteEntite(ListeEntites.getJoueur(indiceJoueur));
+        getJoueur(indiceJoueur).setPosition(posX,posY);
+        _donjon.ajouteEntite(getJoueur(indiceJoueur));
     }
 
     public void placerMonstre(int indiceMonstre,int posX, int posY) {
-        ListeEntites.getMonstre(indiceMonstre).setPosition(posX,posY);
-        _donjon.ajouteEntite(ListeEntites.getMonstre(indiceMonstre));
+        getMonstre(indiceMonstre).setPosition(posX,posY);
+        _donjon.ajouteEntite(getMonstre(indiceMonstre));
     }
 
     public void placerEquipement(Equipement equipement, int posX, int posY) {
@@ -69,10 +84,10 @@ public class Maitre {
     }
 
     public String afficherJoueur(int indice) {
-        return ListeEntites.getJoueur(indice).afficher();
+        return getJoueur(indice).afficher();
     }
     public String afficherMonstre(int indice) {
-        return ListeEntites.getJoueur(indice).afficher();
+        return getJoueur(indice).afficher();
     }
 
 
@@ -84,14 +99,14 @@ public class Maitre {
     }
 
     public void equipeJoueur(int indiceJoueur, int indiceEquipement) {
-        ListeEntites.getJoueur(indiceJoueur).equiperEquipement(indiceEquipement);
+        getJoueur(indiceJoueur).equiperEquipement(indiceEquipement);
     }
 
     public void defInitiativePersonnage(Personnage personnage, int initiative) {
         int initiativeTotale = initiative + personnage.getStats().getInitiative();
         _persoInitiative.put(personnage, initiativeTotale);
         _ordrePersonnages.add(personnage);
-        _ordrePersonnages.sort(Comparator.comparingInt(_persoInitiative::get).reversed());
+        _ordrePersonnages.sort(Comparator.comparingInt(_persoInitiative::get).reversed());  //trie les persos dans _ordrePersonnages à l'aide du Hashmap<Perso,initiative>
     }
     public int getNombrePersonnages() {
         return _ordrePersonnages.size();

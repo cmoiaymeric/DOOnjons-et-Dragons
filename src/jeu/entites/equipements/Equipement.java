@@ -17,6 +17,7 @@ public abstract class Equipement extends Entite {
         _typeEntite= EnumEntites.EQUIPEMENT;
     }
 
+    public String getNom() {return _nom;}
     public Statistiques getBonusStats() {
         return _bonusStats;
     }

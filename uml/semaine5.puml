@@ -188,9 +188,11 @@ package equipements #ffaaaa {
         ARMURE
     }
 
+
     abstract class Equipement <<abstract>> extends jeu.entites.Entite {
         # _bonus : Integer
         +<<create>>Equipement(nom : String, type : TypesEquipement, bonus : Statistiques)
+        + getNom() : String
         + getBonusStats() : Statistiques
         + getBonus() : Integer
         + ajouteBonus(bonusStats : Statistiques, bonus : Integer)
@@ -234,37 +236,21 @@ package equipements #ffaaaa {
         + <<create>>ArmureLourde(nom : String, armure : Integer)
     }
 
+    class EnumEquipement {
+        + getEquipement() : Equipement
+    }
+    EnumEquipement "1\n- _equipements" *--> Equipement : "énumération d'équipements"
+
 }
 
 Joueur "*\n# _inventaire" *--> Equipement : "> possède ses équipements"
 
 }
 
-
-
 Race "1\n# _bonus" o--> Statistiques : "> possède comme bonus"
 Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
 
-
-class ListeEntites {
-    + {static} getEquipement(nom : String) : Equipement
-    + {static} ajouteJoueur(joueur : Joueur)
-    + {static} ajouteMonstre(monstre : Monstre)
-
-    + {static} getEquipement(nom : String) : Equipement
-    + {static} ajouteJoueur(joueur : Joueur)
-    + {static} ajouteMonstre(monstre : Monstre)
-    + {static} getJoueur(indice : Integer) : Joueur
-    + {static} getMonstres(indice : Integer) : Monstre
-    + {static} getNombreJoueurs() : Integer
-    + {static} getNombreMonstres() : Integer
-}
-
-ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
-ListeEntites "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
-
-ListeEntites "*\n- _equipements" *--> Equipement : "> répertorie des équipements"
 
 
 class Donjon {
@@ -284,6 +270,13 @@ Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
 
 class Maitre {
     +<<create>Maitre()
+    + ajouteJoueur(joueur : Joueur)
+    + ajouteMonstre(monstre : Monstre)
+    + getJoueur(indice : Integer) : Joueur
+    + getMonstres(indice : Integer) : Monstre
+    + getNombreJoueurs() : Integer
+    + getNombreMonstres() : Integer
+
     + caseOccupee(x : Integer, y : Integer) : Boolean
     + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
     + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
@@ -301,7 +294,8 @@ class Maitre {
     + getPersonnageParOrdre(indice : Integer) : Personnage
     + ramasser(indiceJoueur : Integer)
 }
-
+Maitre "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
+Maitre "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
 Maitre "1\n- _donjon" *--> Donjon : "> créé ce donjon"
 Maitre "*\n- _ordrePersonnages" o--> Personnage
 
@@ -324,6 +318,7 @@ class MaitreAfficheur {
 }
 
 MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
+MaitreAfficheur ..> De
 MaitreAfficheur ..> ListeEntites
 Maitre ..> ListeEntites
 
