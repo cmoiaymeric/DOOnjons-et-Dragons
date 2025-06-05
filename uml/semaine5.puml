@@ -327,8 +327,14 @@ class MaitreAfficheur {
     + jeu()
 }
 
-MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
+MaitreAfficheur "1\n- MAITRE" o---> Maitre : "> utilise"
 MaitreAfficheur ..> De
+MaitreAfficheur ..> Entite
+MaitreAfficheur ..> Personnage
+MaitreAfficheur ..> Position
+
+
+
 
 
 package Sort{

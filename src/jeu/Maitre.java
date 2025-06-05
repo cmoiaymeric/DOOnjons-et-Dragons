@@ -136,6 +136,15 @@ public class Maitre {
         return getPersonnageParOrdre(indicePersonnage).seDeplacer(posX, posY);
     }
 
+    public int attaquePersonnage(int indiceAttaquant, Personnage cible, int degats) {
+        int deg = getPersonnageParOrdre(indiceAttaquant).attaquer(cible,degats);
+        if (cible.getPv() <= 0) {
+            _donjon.retirerEntite(cible);
+            cible.setPosition(-1,-1);
+        }
+        return deg;
+    }
+
     public Personnage getPersonnageParPosition(Position position) {
         for (int i=0; i<getNombrePersonnages(); i++) {
             if (getPersonnageParOrdre(i).getPosition().equals(position)) {

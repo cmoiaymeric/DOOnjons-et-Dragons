@@ -302,7 +302,7 @@ public class MaitreAfficheur {
                     System.out.println("Lancez "+nombreDe+"d"+facesDe+" pour infliger des dégats : ");
                     scanner.nextLine();
                     int degats = De.lancer(facesDe,nombreDe);
-                    degats = MAITRE.getPersonnageParOrdre(indiceAttaquant).attaquer(cible,degats);
+                    degats = MAITRE.attaquePersonnage(indiceAttaquant,cible,degats);
                     System.out.println(Couleur.vert(cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV"));
                 }
                 else {
@@ -456,13 +456,15 @@ public class MaitreAfficheur {
 
             while (!gameover && !donjonGagne) {
                 for (int p = 0; p < MAITRE.getNombrePersonnages() && !gameover && !donjonGagne; p++) {
-                    tourPersonnnage(p);
-                    if (MAITRE.unJoueurMort() != null) {
-                        gameover = true;
-                        System.out.println("\n" + Couleur.rouge("GAME OVER : " + MAITRE.unJoueurMort().getNom() + " est mort !"));
-                    } else if (MAITRE.tousMonstresMorts()) {
-                        donjonGagne = true;
-                        System.out.println("\n" + Couleur.jaune("Tous les monstres ont été vaincus !"));
+                    if (MAITRE.getPersonnageParOrdre(p).getPv() > 0) {
+                        tourPersonnnage(p);
+                        if (MAITRE.unJoueurMort() != null) {
+                            gameover = true;
+                            System.out.println("\n" + Couleur.rouge("GAME OVER : " + MAITRE.unJoueurMort().getNom() + " est mort !"));
+                        } else if (MAITRE.tousMonstresMorts()) {
+                            donjonGagne = true;
+                            System.out.println("\n" + Couleur.jaune("Tous les monstres ont été vaincus !"));
+                        }
                     }
                 }
             }
