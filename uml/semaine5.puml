@@ -21,31 +21,58 @@ class Position {
     +<<create>>Position()
     +<<create>>Position(X : Integer, Y: Integer)
     +<<create>>Position(autre : Position)
+    +<<create>>Position(input : String)
     + distanceEntre(autre : Position) : Integer
+    + equals(autre : Position) : Boolean
+    + toCoordonnees() : String
+    + toString() : String
 }
 
+class Statistiques {
+    - _vie : Integer
+    - _force : Integer
+    - _dexterite : Integer
+    - _vitesse : Integer
+    - _initiative : Integer
+
+    + <<create>>Statistiques()
+    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
+    + additionne(autre : Statistiques)
+    + soustrait(autre : Statistiques)
+    + copy(autre : Statistiques)
+}
 
 package entites #aaffaa {
 
+enum EnumEntites {
+    JOUEUR,
+    MONSTRE,
+    PERSONNAGE,
+    EQUIPEMENT,
+    OBSTACLE
+}
+
 abstract class Entite {
     # _nom : String
-    # _pseudo : String
     +<<create>>Entite(nom : String)
     + getNom() : String
     + getPseudo() : String
-    + setPosition(x : Integer, y : Integer)
+    + getTypeEntite()
     + getX() : Integer
     + getY() : Integer
+    + setPosition(x : Integer, y : Integer)
     + getPosition : Position
     + distanceEntre(autre : Entite) : Integer
+    + distanceEntre(position : Position) : Integer
 }
 
 Entite "1\n# _position" *--> Position : "> a pour position"
+Entite "1\n# _typeEntite" *--> EnumEntites
 
 class Obstacle extends Entite {
-    +<<create>>Obstacle()
+    +<<create>>Obstacle(posX : Integer, posY : Integer)
+    + getPseudo() : String
 }
-
 
 
 package personnages #aabbff {
@@ -56,6 +83,18 @@ package personnages #aabbff {
         + getPv() : Integer
         + setPv() : Integer
         + getStats() : Statistiques
+        + getArmure() : Integer
+        + getPortee() : Integer
+        + getPuissance() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
+        + afficher() : String
+        + seDeplacer(posX : Integer, posY : Integer) : Boolean
+        + aPorteeDattaque(position : Position) : Integer
+        + perceArmure(p : Personnage, resultatJet : Integer) : Boolean
+        + attaquer(p : Personnage, degats : Integer) : Integer
+        + subir(degats : Integer) : Integer
+
     }
 
 
@@ -64,10 +103,18 @@ package personnages #aabbff {
         - _numero : Integer
         - _degats : Integer
         - _portee  :Integer
+        - _armure : Integer
         +<<create>> Monstre(nom : String, numero : Integer, degats : Integer, portee : Integer, stats : Statistiques)
         + getPseudo() : String
         + getNumero() : Integer
-        + afficherMonstre() : String
+        + getNom() : String
+        + getArmure() : Integer
+        + getPortee() : Integer
+        + getPuissance() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
+        + toString() : String
+        + afficher() : String
     }
 
 
@@ -76,22 +123,37 @@ package personnages #aabbff {
         # _armureEquipee : Integer
         # _armeEquipee : Integer
         + <<create>>Joueur(nom : String, classe : String, race : Race, stats : Statistiques)
+        + getPseudo() : String
+        + toString() : String
+        + afficher() : String
         + ajoutInventaire(equipement Equipement)
         + equiperEquipement(indice : Integer) : boolean
+        + getArmeEquipee() : Arme
+        + getArmureEquipee() : Armure
+        + getArmure() : Integer
+        + getPortee() : Integer
+        + getPuissance() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
+        + ajouteStatsArme(indiceInventaire : Integer, stats : Statistiques, bonus : Integer) : Boolean
         + afficheInventaire() : String
-        + attaquer(monstre : Monstre) : Boolean
+        + attaquer(p : Personnage, degats : Integer) : Boolean
     }
 
     class Guerrier extends Joueur {
+        - PV : Integer = 20
         + <<create>>Guerrier(nom : String, race : Race, stats : Statistiques)
     }
     class Clerc extends Joueur{
+        - PV : Integer = 16
         + <<create>>Clerc(nom : String, race : Race, stats : Statistiques))
     }
     class Magicien extends Joueur {
+        - PV : Integer = 12
         +<<create>>Magicien(nom : String, race : Race, stats : Statistiques))
     }
     class Roublard extends Joueur {
+        - PV : Integer = 16
         +<<create>>Roublard(nom : String, race : Race, stats : Statistiques))
     }
 
@@ -126,10 +188,18 @@ package equipements #ffaaaa {
         ARMURE
     }
 
+
     abstract class Equipement <<abstract>> extends jeu.entites.Entite {
+        # _bonus : Integer
         +<<create>>Equipement(nom : String, type : TypesEquipement, bonus : Statistiques)
+        + getNom() : String
+        + getBonusStats() : Statistiques
+        + getBonus() : Integer
+        + ajouteBonus(bonusStats : Statistiques, bonus : Integer)
+        + getType() : TypesEquipement
     }
     Equipement "1\n# _type" o--> TypesEquipement : "> est de ce type"
+    Equipement "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
 
 
     class Arme extends Equipement {
@@ -138,8 +208,8 @@ package equipements #ffaaaa {
         # _portee : Integer
 
         +<<create>>Arme(nom : String, facesDe : Integer, nombreDe : Integer, portee : Integer, bonus : Statistiques)
-        + getBonus() : Statistiques
-        + getDegats() : Integer
+        + getFacesDe() : Integer
+        + getNombreDe() : Integer
         + getPortee() : Integer
     }
 
@@ -157,7 +227,6 @@ package equipements #ffaaaa {
     class Armure extends Equipement {
         # _armure : Integer
         +<<create>>Armure(nom : String, armure : Integer, bonus : Statistiques)
-        + getBonus() : Statistiques
         + getArmure() : Integer
     }
     class ArmureLegere extends Armure {
@@ -167,52 +236,21 @@ package equipements #ffaaaa {
         + <<create>>ArmureLourde(nom : String, armure : Integer)
     }
 
+    class EnumEquipement {
+        + getEquipement() : Equipement
+    }
+    EnumEquipement "1\n- _equipements" *--> Equipement : "énumération d'équipements"
+
 }
 
 Joueur "*\n# _inventaire" *--> Equipement : "> possède ses équipements"
 
 }
 
-class Statistiques {
-    - _vie : Integer
-    - _force : Integer
-    - _dexterite : Integer
-    - _vitesse : Integer
-    - _initiative : Integer
-
-    + <<create>>Statistiques()
-    + <<create>>Statistiques(vie : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative : Integer)
-    + additionne(autre : Statistiques)
-    + soustrait(autre : Statistiques)
-    + copy(autre : Statistiques)
-}
-
-Arme "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
-Armure "1\n# _bonus" o--> Statistiques : "> apporte ces bonus/malus"
-
-Race "1\n# _bonus" o-right-> Statistiques : "> possède comme bonus"
+Race "1\n# _bonus" o--> Statistiques : "> possède comme bonus"
 Personnage "1\n# _stats" o--> Statistiques : "> a pour caractéristiques"
 
 
-
-class ListeEntites {
-    + {static} getEquipement(nom : String) : Equipement
-    + {static} ajouteJoueur(joueur : Joueur)
-    + {static} ajouteMonstre(monstre : Monstre)
-
-    + {static} getEquipement(nom : String) : Equipement
-    + {static} ajouteJoueur(joueur : Joueur)
-    + {static} ajouteMonstre(monstre : Monstre)
-    + {static} getJoueur(indice : Integer) : Joueur
-    + {static} getMonstres(indice : Integer) : Monstre
-    + {static} getNombreJoueurs() : Integer
-    + {static} getNombreMonstres() : Integer
-}
-
-ListeEntites "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
-ListeEntites "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
-
-ListeEntites "*\n- _equipements" *--> Equipement : "> répertorie des équipements"
 
 
 class Donjon {
@@ -220,10 +258,14 @@ class Donjon {
     - _largeur : Integer
     - _longueur : Integer
     + <<create>>Donjon(nom : String, largeur : Integer, hauteur : Integer)
+    + getLargeur() : Integer
+    + getLongueur() : Integer
+    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + entitesSurCase(x : Integer, y : Integer) : Entite[]
+    + caseBloquee(x : Integer, y : Integer) : Boolean
     - creerCarte() : String[][]
     + ajouteEntite(entite : Entite)
-    + caseOccupee(posX : Integer, posY : Integer) : Boolean
-    + affiche() : String
+    + afficher() : String
 }
 
 Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
@@ -232,8 +274,15 @@ Donjon "*\n- _entites" *--> Entite: "> possède toutes ces entités"
 
 class Maitre {
     +<<create>Maitre()
-    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + ajouteJoueur(joueur : Joueur)
+    + ajouteMonstre(monstre : Monstre)
+    + getJoueur(indice : Integer) : Joueur
+    + getMonstres(indice : Integer) : Monstre
+    + getNombreJoueurs() : Integer
+    + getNombreMonstres() : Integer
     + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + caseOccupee(x : Integer, y : Integer) : Boolean
+    + caseBloquee(x : Integer, y : Integer) : Boolean
     + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
     + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
     + placerJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
@@ -247,9 +296,11 @@ class Maitre {
     + defInitiativePersonnage(personnage : Personnage, initiative : Integer)
     + getNombrePersonnage() : Integer
     + getPersonnageParOrdre(indice : Integer) : Personnage
-    + ramasser(indiceJoueur : Integer)
-}
+    + deplacerPersonnage(position : Position) : Boolean
 
+}
+Maitre "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
+Maitre "*\n- _monstres" o--> Monstre : "> répertorie des monstres"
 Maitre "1\n- _donjon" *--> Donjon : "> créé ce donjon"
 Maitre "*\n- _ordrePersonnages" o--> Personnage
 
@@ -258,6 +309,7 @@ class MaitreAfficheur {
     +<<create>>MaitreAfficheur()
     + demandeEntierEntre(min : Integer, max : Integer) : Integer
     + demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
+    + demandeString() : String
     + creerJoueurs()
     + creerDonjon()
     - creerMonstres()
@@ -267,13 +319,17 @@ class MaitreAfficheur {
     - placerEquipements(largeurMax : Integer, hauteurMax : Integer)
     + equiperJoueurs()
     + defInitiative()
+    + deplacerPersonnage(indicePersonnage : Integer, param : String) : Boolean
+    + attaquerPersonnage(indicePersonnage : Integer, param : String) : Boolean
+    + tourJoueur(indiceJoueur : Integer, nbAction : Integer)
+    + tourMonstre(indiceMonstre : Integer, nbAction : Integer)
     + tourPersonnage(indicePersonnage : Integer)
     + jeu()
 }
 
 MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
-MaitreAfficheur ..> ListeEntites
-Maitre ..> ListeEntites
+MaitreAfficheur ..> De
+
 
 package Sort{
     abstract class Sort <<abstract>> {

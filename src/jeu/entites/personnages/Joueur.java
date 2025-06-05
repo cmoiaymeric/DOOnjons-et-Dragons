@@ -22,7 +22,7 @@ public abstract class Joueur extends Personnage {
         _stats.additionne(_race.getStats());
         _inventaire = new ArrayList<Equipement>();
         _armureEquipee=-1;
-        _armeEquipee=-1;
+        _armeEquipee=1;
         _typeEntite = EnumEntites.JOUEUR;
     }
 

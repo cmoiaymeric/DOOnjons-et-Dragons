@@ -27,7 +27,6 @@ public abstract class Personnage extends Entite {
         return _stats;
     }
     public int getArmure() {return 0;}
-    public int aPorteeDattque(Position position) {return 0;}
     public int getPortee() {return 0;}
     public int getPuissance() {return 0;}
     public int getFacesDe() {return 0;}

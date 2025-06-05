@@ -1,9 +1,7 @@
 package jeu.entites.personnages;
-import jeu.ListeEntites;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
-import jeu.De;
 
 public class Guerrier extends Joueur {
   private final static int PV = 20;
@@ -13,9 +11,9 @@ public class Guerrier extends Joueur {
     stats.setVie(PV);
     _pv=PV;
 
-    ajoutInventaire(ListeEntites.getEquipement("cotte de maille"));
-    ajoutInventaire(ListeEntites.getEquipement("épée longue"));
-    ajoutInventaire(ListeEntites.getEquipement("arbalète légère"));
+    ajoutInventaire(EnumEquipements.EPEE_LONGUE.getEquipement());
+    ajoutInventaire(EnumEquipements.COTTE_DE_MAILLE.getEquipement());
+    ajoutInventaire(EnumEquipements.ARBALETE_LEGERE.getEquipement());
 
   }
 }

@@ -1,9 +1,7 @@
 package jeu.entites.personnages;
-import jeu.ListeEntites;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
-import jeu.De;
 
 public class Clerc extends Joueur {
     private final static int PV = 16;
@@ -13,9 +11,9 @@ public class Clerc extends Joueur {
         stats.setVie(PV);
         _pv=PV;
 
-        ajoutInventaire(ListeEntites.getEquipement("armure d'écailles"));
-        ajoutInventaire(ListeEntites.getEquipement("masse d'arme"));
-        ajoutInventaire(ListeEntites.getEquipement("arbalète légère"));
+        ajoutInventaire(EnumEquipements.MASSE_ARME.getEquipement());
+        ajoutInventaire(EnumEquipements.ARMURE_ECAILLES.getEquipement());
+        ajoutInventaire(EnumEquipements.ARBALETE_LEGERE.getEquipement());
 
     }
 }

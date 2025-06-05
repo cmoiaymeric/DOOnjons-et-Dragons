@@ -1,6 +1,7 @@
 package jeu;
 
 import jeu.entites.EnumEntites;
+import jeu.entites.equipements.EnumEquipements;
 import jeu.entites.personnages.Joueur;
 import jeu.entites.personnages.Monstre;
 import jeu.entites.personnages.Personnage;
@@ -10,10 +11,11 @@ import java.util.Scanner;
 import java.util.regex.PatternSyntaxException;
 
 public class MaitreAfficheur {
-    private Maitre MAITRE = new Maitre();
+    private Maitre MAITRE;
     private Scanner scanner;
-    public MaitreAfficheur() {
+    public MaitreAfficheur(Maitre maitre) {
         scanner = new Scanner(System.in);
+        MAITRE = maitre;
     }
 
     public Position demandeCoordonnees(int largeurMax, int hauteurMax) {
@@ -152,7 +154,7 @@ public class MaitreAfficheur {
             for (int n=1; n<=nombre; n++) {
                 MAITRE.creerMonstre(nom, n, degats, portee, armure, pv, force, dexterite, vitesse, initiative);
             }
-            System.out.println(ListeEntites.getMonstre(i-1).afficher());
+            System.out.println(MAITRE.getMonstre(i-1).afficher());
         }
     }
 
@@ -196,10 +198,10 @@ public class MaitreAfficheur {
     private void placerJoueurs(int largeurMax, int hauteurMax) {
         System.out.println("--- PLACEMENT DES JOUEURS ---");
 
-        for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
+        for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
             System.out.println(MAITRE.afficheDonjon());
             System.out.println("Entrez les coordonnées (du type <A1>) pour ce joueur : ");
-            System.out.println(ListeEntites.getJoueur(i));
+            System.out.println(MAITRE.getJoueur(i));
             Position pos = demandeCoordonnees(largeurMax, hauteurMax);
             MAITRE.placerJoueur(i,pos.x,pos.y);
         }
@@ -207,8 +209,8 @@ public class MaitreAfficheur {
 
     private void placerMonstres(int largeurMax, int hauteurMax) {
         System.out.println("--- PLACEMENT DES MONSTRES ---");
-        for (int m=0; m<ListeEntites.getNombreMonstres(); m++) {
-            Monstre monstre = ListeEntites.getMonstre(m);
+        for (int m=0; m<MAITRE.getNombreMonstres(); m++) {
+            Monstre monstre = MAITRE.getMonstre(m);
 
             System.out.println(MAITRE.afficheDonjon());
             System.out.println("Entrez les coordonées du "+monstre.getNom()+" numéro "+monstre.getNumero());
@@ -221,27 +223,26 @@ public class MaitreAfficheur {
         System.out.println("--- PLACEMENT DES ÉQUIPEMENTS ---");
         System.out.println("Entrez le nombre d'équipements à placer : ");
         int nombre = demandeEntierEntre(0,100);
-        String[] nomEquip = new String[] {"cotte de maille", "épée longue", "arbalète légère", "armure d'écailles", "masse d'arme", "bâton", "fronde", "rapière", "arc court"};
 
         for (int n=0; n<nombre; n++) {
-            for (int e=0; e<nomEquip.length; e++) {
-                System.out.println("["+e+"] "+ListeEntites.getEquipement(nomEquip[e]).getNom());
+            for (int e=0; e<EnumEquipements.values().length; e++) {
+                System.out.println("["+e+"] "+EnumEquipements.values()[e].getEquipement().getNom());
             }
             System.out.println("\nEntrez le numéro de l'équipement à placer : ");
-            int num = demandeEntierEntre(0,10);
+            int num = demandeEntierEntre(0,EnumEquipements.values().length-1);
 
             System.out.println(MAITRE.afficheDonjon());
-            System.out.println("Entrez les coordonées du "+ListeEntites.getEquipement(nomEquip[num]).getNom());
+            System.out.println("Entrez les coordonées du "+EnumEquipements.values()[num].getEquipement().getNom());
             Position pos = demandeCoordonnees(largeurMax,hauteurMax);
-            MAITRE.placerEquipement(ListeEntites.getEquipement(nomEquip[num]),pos.x,pos.y);
+            MAITRE.placerEquipement(EnumEquipements.values()[num].getEquipement(),pos.x,pos.y);
         }
     }
 
     public void equiperJoueurs() {
         System.out.println("--- ÉQUIPEMENT DES JOUEURS ---");
-        for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
+        for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
             for (int a=0; a<2; a++) {
-                System.out.println(ListeEntites.getJoueur(i).afficher());
+                System.out.println(MAITRE.getJoueur(i).afficher());
                 System.out.println("Entrez l'indice d'un équipement à équiper : ");
                 int ind = demandeEntierEntre(0,20);
                 MAITRE.equipeJoueur(i,ind);
@@ -251,25 +252,25 @@ public class MaitreAfficheur {
 
     public void defInitiative() {
         System.out.println("--- LANCER DES DÉS D'INITIATIVE ---");
-        for (int i=0; i<ListeEntites.getNombreJoueurs(); i++) {
-            System.out.println("Lancez un dé pour l'initiative de "+ListeEntites.getJoueur(i).getNom());
+        for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
+            System.out.println("Lancez un dé pour l'initiative de "+MAITRE.getJoueur(i).getNom());
             scanner.nextLine();
             int initiative = De.lancer(20);
             System.out.println(Couleur.vert("Vous avez fait "+initiative));
-            MAITRE.defInitiativePersonnage(ListeEntites.getJoueur(i),initiative);
+            MAITRE.defInitiativePersonnage(MAITRE.getJoueur(i),initiative);
         }
-        for (int i=0; i<ListeEntites.getNombreMonstres(); i++) {
-            System.out.println("Lancez un dé pour l'initiative de "+ListeEntites.getMonstre(i).getNom()+" "+ListeEntites.getMonstre(i).getNumero());
+        for (int i=0; i<MAITRE.getNombreMonstres(); i++) {
+            System.out.println("Lancez un dé pour l'initiative de "+MAITRE.getMonstre(i).getNom()+" "+MAITRE.getMonstre(i).getNumero());
             scanner.nextLine();
             int initiative = De.lancer(20);
             System.out.println(Couleur.vert("Vous avez fait "+initiative));
-            MAITRE.defInitiativePersonnage(ListeEntites.getMonstre(i),initiative);
+            MAITRE.defInitiativePersonnage(MAITRE.getMonstre(i),initiative);
         }
     }
 
     private boolean deplacerPersonnage(int indicePersonnage, String param) {
         Position pos = new Position(param);
-        if (MAITRE.caseOccupee(pos.x, pos.y)) {
+        if (MAITRE.caseBloquee(pos.x, pos.y)) {
             System.out.println(Couleur.rouge("Déplacement impossible, case occupée"));
             return false;
         }

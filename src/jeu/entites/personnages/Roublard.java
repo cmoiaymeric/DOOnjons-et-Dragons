@@ -1,9 +1,7 @@
 package jeu.entites.personnages;
-import jeu.ListeEntites;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
-import jeu.De;
 
 public class Roublard extends Joueur {
     private final static int PV = 16;
@@ -13,8 +11,8 @@ public class Roublard extends Joueur {
         stats.setVie(PV);
         _pv=PV;
 
-        ajoutInventaire(ListeEntites.getEquipement("rapière"));
-        ajoutInventaire(ListeEntites.getEquipement("arc court"));
+        ajoutInventaire(EnumEquipements.RAPIERE.getEquipement());
+        ajoutInventaire(EnumEquipements.ARC_COURT.getEquipement());
 
     }
 }
