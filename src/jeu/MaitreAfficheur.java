@@ -123,6 +123,7 @@ public class MaitreAfficheur {
     }
 
     private void creerMonstres() {
+        MAITRE.reinitialiserMonstres();
         System.out.println("\n--- CRÉATION DES MONSTRES ---");
         System.out.println("Entrez le nombre de monstres à créer");
         int nbMonstre = demandeEntierEntre(0,20);
@@ -251,6 +252,7 @@ public class MaitreAfficheur {
     }
 
     public void defInitiative() {
+        MAITRE.reinitialiserOrdre();
         System.out.println("--- LANCER DES DÉS D'INITIATIVE ---");
         for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
             System.out.println("Lancez un dé pour l'initiative de "+MAITRE.getJoueur(i).getNom());
@@ -441,9 +443,28 @@ public class MaitreAfficheur {
     }
 
     public void jeu() {
-        for (int tour=0; tour<3; tour++) {
-            for (int p=0; p<MAITRE.getNombrePersonnages(); p++) {
-                tourPersonnnage(p);
+        boolean gameover = false;
+        boolean donjonGagne =  false;
+        creerJoueurs();
+
+        for (int dj=1; dj<=3 && !gameover; dj++) {
+            System.out.println("\t----- DONJON "+dj+" -----");
+            MAITRE.setJoueursPvMax();
+            creerDonjon();
+            equiperJoueurs();
+            defInitiative();
+
+            while (!gameover && !donjonGagne) {
+                for (int p = 0; p < MAITRE.getNombrePersonnages() && !gameover && !donjonGagne; p++) {
+                    tourPersonnnage(p);
+                    if (MAITRE.unJoueurMort() != null) {
+                        gameover = true;
+                        System.out.println("\n" + Couleur.rouge("GAME OVER : " + MAITRE.unJoueurMort().getNom() + " est mort !"));
+                    } else if (MAITRE.tousMonstresMorts()) {
+                        donjonGagne = true;
+                        System.out.println("\n" + Couleur.jaune("Tous les monstres ont été vaincus !"));
+                    }
+                }
             }
         }
     }

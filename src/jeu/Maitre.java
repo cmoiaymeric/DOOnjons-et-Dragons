@@ -49,6 +49,11 @@ public class Maitre {
         }
 
     }
+    public void setJoueursPvMax() {
+        for (int i=0; i<getNombreJoueurs(); i++) {
+            getJoueur(i).setPv(getJoueur(i).getStats().getVie());
+        }
+    }
 
     public boolean caseOccupee(int x, int y) {
         return _donjon.caseOccupee(x,y);
@@ -59,6 +64,9 @@ public class Maitre {
 
     public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {
         ajouteMonstre(new Monstre(nom, numero, degats, portee, armure, new Statistiques(pv, force, dexterite, vitesse, initiative)));
+    }
+    public void reinitialiserMonstres() {
+        _monstres = new ArrayList<>();
     }
 
     public void initialiseDonjon(String nom, int largeur, int hauteur) {
@@ -106,6 +114,10 @@ public class Maitre {
         getJoueur(indiceJoueur).equiperEquipement(indiceEquipement);
     }
 
+    public void reinitialiserOrdre() {
+        _ordrePersonnages = new ArrayList<>();
+        _persoInitiative = new HashMap<>();
+    }
     public void defInitiativePersonnage(Personnage personnage, int initiative) {
         int initiativeTotale = initiative + personnage.getStats().getInitiative();
         _persoInitiative.put(personnage, initiativeTotale);
@@ -142,6 +154,25 @@ public class Maitre {
     public void ramasser(int indiceJoueur, Equipement equipement) {
         getJoueur(indiceJoueur).ajoutInventaire(equipement);
         _donjon.retirerEntite(equipement);
+    }
+
+
+    public Joueur unJoueurMort() {
+        for (Joueur joueur : _joueurs) {
+            if (joueur.getPv() == 0) {
+                return joueur;
+            }
+        }
+        return null;
+    }
+
+    public boolean tousMonstresMorts() {
+        for (Monstre monstre : _monstres) {
+            if (monstre.getPv() > 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
 }
