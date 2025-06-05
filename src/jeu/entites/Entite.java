@@ -42,6 +42,9 @@ public abstract class Entite {
     public void setPosition(int x, int y) {
         _position = new Position(x,y);
     }
+    public void setPosition(Position position) {
+        _position = new Position(position);
+    }
 
     public Position getPosition() {
         return (new Position(_position));

@@ -61,6 +61,9 @@ public class Maitre {
     public boolean caseBloquee(int x, int y) {
         return _donjon.caseBloquee(x,y);
     }
+    public int nombreEntiteSurCase(EnumEntites type, int x, int y) {
+        return _donjon.entitesSurCase(x,y,EnumEntites.EQUIPEMENT).size();
+    }
 
     public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {
         ajouteMonstre(new Monstre(nom, numero, degats, portee, armure, new Statistiques(pv, force, dexterite, vitesse, initiative)));
@@ -74,6 +77,8 @@ public class Maitre {
             _donjon = new Donjon(nom, largeur, hauteur);
         }
     }
+    public int getLargeurDonjon() {return _donjon.getLargeur();}
+    public int getHauteurDonjon() {return _donjon.getHauteur();}
 
 
     public void placerJoueur(int indiceJoueur, int posX, int posY) {

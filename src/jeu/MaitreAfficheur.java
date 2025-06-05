@@ -401,10 +401,7 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break;}
-                    case ("att") : {
-                        valide = attaquerPersonnage(indicePersonnage,param);
-                    }
-
+                    case ("att") : { valide = attaquerPersonnage(indicePersonnage,param); break;}
                     default: {break;}
                 }
             }
@@ -442,6 +439,79 @@ public class MaitreAfficheur {
         }
     }
 
+    public void tourMaitre() {
+        System.out.println("\n--- Tour de Maître ---\n");
+        System.out.println("Maître, que voulez vous faire ?");
+
+        System.out.println("Déplacer un personnage (dep <CasePerso>)");
+        System.out.println("Infliger des dégats à un personnage (att <Case>)");
+        System.out.println("Placer un obstacle (obs <Case>)");
+        System.out.println("Commenter (com <txt>)");
+        boolean valide = false;
+        while(!valide) {
+            try {
+                String input = scanner.nextLine();
+                String[] parts = input.trim().split(" ");
+                if (parts.length < 2) {
+                    throw new IllegalArgumentException("Commande incomplète");
+                }
+                String cmd = parts[0];
+                String param = parts[1];
+                switch (cmd) {
+                    case ("dep") : {
+                        System.out.println("Entrez les coordonnées destinations : ");
+                        Position cible = demandeCoordonnees(MAITRE.getLargeurDonjon(),MAITRE.getHauteurDonjon());
+                        MAITRE.getPersonnageParPosition(new Position(param)).setPosition(cible);
+                        valide = true; break;
+                    }
+                    case ("att") : {
+                        Position posCible = new Position(param);
+                        if (MAITRE.nombreEntiteSurCase(EnumEntites.MONSTRE, posCible.x, posCible.y)>0 || MAITRE.nombreEntiteSurCase(EnumEntites.JOUEUR, posCible.x, posCible.y)>0) {
+                            Personnage cible = MAITRE.getPersonnageParPosition(posCible);
+                            int facesDe = demandeEntierEntre(2, 100);
+                            int nombreDe = demandeEntierEntre(1, 100);
+                            System.out.println("Lancez " + nombreDe + "d" + facesDe + " pour infliger des dégats : ");
+                            scanner.nextLine();
+                            int degats = De.lancer(facesDe, nombreDe);
+                            degats = cible.subir(degats);
+                            System.out.println(Couleur.vert(cible.getNom() + " subit " + degats + " dégats ! Il lui reste " + cible.getPv() + " PV"));
+                            valide = true;
+                        }
+                        else {
+                            System.out.println(Couleur.rouge("Pas de personnage sur cette Case"));
+                        }
+                        break;
+                    }
+                    case ("obs") : {
+                        Position pos = new Position(param);
+                        if (!MAITRE.caseOccupee(pos.x, pos.y)) {
+                            MAITRE.placerObstacle(pos.x, pos.y);
+                            valide=true;
+                        }
+                        else {
+                            System.out.println(Couleur.rouge("Position déjà occupée"));
+                        }
+                        break;
+                    }
+                    case ("com") : {
+                        System.out.println("Maître : <<"+param+">>");
+                        valide=true;
+                    }
+
+                    default: {break;}
+                }
+            }
+            catch (Exception ex) {
+                System.out.println(Couleur.rouge("Problème de commande"));
+            }
+            finally {
+                if (!valide) {
+                    System.out.println(Couleur.rouge("Action impossible"));
+                }
+            }
+        }
+    }
+
     public void jeu() {
         boolean gameover = false;
         creerJoueurs();
@@ -457,7 +527,10 @@ public class MaitreAfficheur {
             while (!gameover && !donjonGagne) {
                 for (int p = 0; p < MAITRE.getNombrePersonnages() && !gameover && !donjonGagne; p++) {
                     if (MAITRE.getPersonnageParOrdre(p).getPv() > 0) {
+
                         tourPersonnnage(p);
+                        tourMaitre();
+
                         if (MAITRE.unJoueurMort() != null) {
                             gameover = true;
                             System.out.println("\n" + Couleur.rouge("GAME OVER : " + MAITRE.unJoueurMort().getNom() + " est mort !"));
