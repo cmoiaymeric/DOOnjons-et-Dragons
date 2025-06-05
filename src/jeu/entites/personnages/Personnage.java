@@ -59,12 +59,13 @@ public abstract class Personnage extends Entite {
     }
 
     public int attaquer(Personnage p, int degats) {
-        return p.getPv() - p.subir(degats);
+        return p.subir(degats);
     }
 
     public int subir(int degats) {
+        int pvAvant = _pv;
         _pv -=degats;
         if (_pv < 0) {_pv = 0;}
-        return _pv;
+        return pvAvant - _pv;
     }
 }

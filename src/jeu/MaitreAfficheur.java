@@ -253,7 +253,7 @@ public class MaitreAfficheur {
 
     public void defInitiative() {
         MAITRE.reinitialiserOrdre();
-        System.out.println("--- LANCER DES DÉS D'INITIATIVE ---");
+        System.out.println("\n--- LANCER DES DÉS D'INITIATIVE ---");
         for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
             System.out.println("Lancez un dé pour l'initiative de "+MAITRE.getJoueur(i).getNom());
             scanner.nextLine();
@@ -262,7 +262,7 @@ public class MaitreAfficheur {
             MAITRE.defInitiativePersonnage(MAITRE.getJoueur(i),initiative);
         }
         for (int i=0; i<MAITRE.getNombreMonstres(); i++) {
-            System.out.println("Lancez un dé pour l'initiative de "+MAITRE.getMonstre(i).getNom()+" "+MAITRE.getMonstre(i).getNumero());
+            System.out.println("Lancez un dé pour l'initiative de "+MAITRE.getMonstre(i).getNom());
             scanner.nextLine();
             int initiative = De.lancer(20);
             System.out.println(Couleur.vert("Vous avez fait "+initiative));
@@ -296,7 +296,7 @@ public class MaitreAfficheur {
                 System.out.println(Couleur.vert("Vous avez fait "+att));
                 System.out.println("Votre attaque est donc de "+(att+MAITRE.getPersonnageParOrdre(indiceAttaquant).getPuissance()) );
                 if (MAITRE.getPersonnageParOrdre(indiceAttaquant).perceArmure(cible,att)) {
-                    System.out.println(Couleur.vert("Votre attaque perce l'armure du "+cible.getNom()+" (armure:"+cible.getArmure()+")"));
+                    System.out.println(Couleur.vert("Votre attaque perce l'armure de "+cible.getNom()+" (armure:"+cible.getArmure()+")"));
                     int facesDe = (MAITRE.getPersonnageParOrdre(indiceAttaquant)).getFacesDe();
                     int nombreDe = (MAITRE.getPersonnageParOrdre(indiceAttaquant)).getNombreDe();
                     System.out.println("Lancez "+nombreDe+"d"+facesDe+" pour infliger des dégats : ");
@@ -448,7 +448,7 @@ public class MaitreAfficheur {
 
         for (int dj=1; dj<=3 && !gameover; dj++) {
             boolean donjonGagne =  false;
-            System.out.println("\t----- DONJON "+dj+" -----");
+            System.out.println(Couleur.jaune("\t----- DONJON "+dj+" -----"));
             MAITRE.setJoueursPvMax();
             creerDonjon();
             equiperJoueurs();
@@ -463,7 +463,7 @@ public class MaitreAfficheur {
                             System.out.println("\n" + Couleur.rouge("GAME OVER : " + MAITRE.unJoueurMort().getNom() + " est mort !"));
                         } else if (MAITRE.tousMonstresMorts()) {
                             donjonGagne = true;
-                            System.out.println("\n" + Couleur.jaune("Tous les monstres ont été vaincus !"));
+                            System.out.println("\n" + Couleur.jaune("Tous les monstres ont été vaincus !\n"));
                         }
                     }
                 }

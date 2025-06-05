@@ -116,7 +116,7 @@ public abstract class Joueur extends Personnage {
     @Override
     public int attaquer(Personnage p, int degats) {
         int degTotal = degats + getArmeEquipee().getBonus();
-        return p.getPv() - p.subir(degTotal);
+        return p.subir(degTotal);
     }
 
 }
