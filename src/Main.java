@@ -1,8 +1,4 @@
 import jeu.*;
-import jeu.entites.personnages.Guerrier;
-import jeu.entites.personnages.Joueur;
-import jeu.entites.personnages.races.*;
-import jeu.entites.equipements.*;
 
 public class Main {
     public static void main(String args[]){
@@ -13,5 +9,6 @@ public class Main {
         m.equiperJoueurs();
         m.defInitiative();
         m.jeu();
+
     }
 }
