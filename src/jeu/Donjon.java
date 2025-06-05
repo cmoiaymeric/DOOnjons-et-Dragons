@@ -74,7 +74,8 @@ public class Donjon {
                map[y][x] = " . ";
             }
         }
-        for (Entite e : _entites) {
+        for (int i=_entites.size()-1; i>=0; i--) {
+            Entite e = _entites.get(i);
             map[e.getY()-1][e.getX()-1] = e.getPseudo();
         }
         return map;
