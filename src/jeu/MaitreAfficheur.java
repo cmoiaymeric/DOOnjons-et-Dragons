@@ -444,10 +444,10 @@ public class MaitreAfficheur {
 
     public void jeu() {
         boolean gameover = false;
-        boolean donjonGagne =  false;
         creerJoueurs();
 
         for (int dj=1; dj<=3 && !gameover; dj++) {
+            boolean donjonGagne =  false;
             System.out.println("\t----- DONJON "+dj+" -----");
             MAITRE.setJoueursPvMax();
             creerDonjon();
