@@ -275,6 +275,24 @@ MaitreAfficheur "1\n- MAITRE" *---> Maitre : "> utilise"
 MaitreAfficheur ..> ListeEntites
 Maitre ..> ListeEntites
 
+package Sort{
+    abstract class Sort <<abstract>> {
+        # _nom : String
+        + <<create>>Sort(nom : String)
+    }
+    class Guerison extends Sort {
+        + <<create>>Guerison(nom : String)
+        + lancerSort(joueur : Joueur)
+    }
+    class BoogieWoogie extends Sort {
+        + <<create>>BoogieWoogie(nom : String)
+        + lancerSort(personnageSource : Personnage, personnageCible : Personnage)
+    }
+    class ArmeMagique extends Sort {
+        + <<create>>ArmeMagique(nom : String)
+        + lancerSort(j : Joueur, indiceArme : Integer)
+    }
+}
 }
 
 @enduml
