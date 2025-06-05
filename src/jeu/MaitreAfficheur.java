@@ -302,11 +302,11 @@ public class MaitreAfficheur {
                     int degats = De.lancer(facesDe,nombreDe);
                     degats = MAITRE.getPersonnageParOrdre(indiceAttaquant).attaquer(cible,degats);
                     System.out.println(Couleur.vert(cible.getNom()+" subit "+degats+" dégats ! Il lui reste "+cible.getPv()+" PV"));
-                    return true;
                 }
                 else {
                     System.out.println("Votre attaque ne perce pas l'armure de "+cible.getNom()+" (armure:"+cible.getArmure()+")");
                 }
+                return true;
             }
             else {
                 System.out.println(Couleur.rouge("Il n'y a pas de personnage à cette position"));
@@ -317,6 +317,31 @@ public class MaitreAfficheur {
         }
         return false;
     }
+    public boolean ramasserEquipements(int indiceJoueur) {
+        Position pos = MAITRE.getJoueur(indiceJoueur).getPosition();
+        boolean auMoinsUn = false;
+        for (int i=0; i<MAITRE.nombreEquipementSurCase(pos.x, pos.y); i++) {
+            System.out.println("Vous ramassez : "+MAITRE.equipementSurCase(i, pos.x, pos.y).getNom());
+            MAITRE.ramasser(indiceJoueur,MAITRE.equipementSurCase(i,pos.x,pos.y));
+            auMoinsUn = true;
+        }
+        if (!auMoinsUn) {
+            System.out.println(Couleur.rouge("Il n'y avait pas d'équipement sur cette case..."));
+        }
+        return auMoinsUn;
+    }
+
+    public boolean equiperJoueur(int indiceJoueur, String param) {
+        try {
+            int num = Integer.parseInt(param);
+            MAITRE.equipeJoueur(indiceJoueur,num);
+            return true;
+        } catch (Exception e) {
+            System.out.println(Couleur.rouge(param+" n'est pas un numéro d'équipement valide"));
+            return false;
+        }
+    }
+
 
     private void tourJoueur(int indicePersonnage, int nbAction) {
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).afficher());
@@ -324,6 +349,8 @@ public class MaitreAfficheur {
         System.out.println("commenter (com <txt>)");
         System.out.println("attaquer (att <Case>)");
         System.out.println("deplacer (dep <Case>)");
+        System.out.println("ramasser (ram <txt aléatoire>)");
+        System.out.println("equiper (equ <numero equipement>");
 
         boolean valide = false;
         while(!valide) {
@@ -337,10 +364,10 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
-                    case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break; }
-                    case ("att") : {
-                        valide = attaquerPersonnage(indicePersonnage,param);
-                    }
+                    case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break;}
+                    case ("att") : { valide = attaquerPersonnage(indicePersonnage,param); break;}
+                    case ("ram") : { valide = ramasserEquipements(indicePersonnage); break;}
+                    case ("equ") : { valide = equiperJoueur(indicePersonnage,param); break;}
                     default: {break;}
                 }
             }

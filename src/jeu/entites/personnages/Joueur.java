@@ -55,7 +55,7 @@ public abstract class Joueur extends Personnage {
     }
 
     public boolean equiperEquipement(int indice) {
-        if (indice > _inventaire.size()) {return false;}
+        if (indice > _inventaire.size() && indice < 1) {return false;}
         if (_inventaire.get(indice-1).getType() == TypesEquipement.ARME) {
             Arme arme = (Arme) _inventaire.get(indice-1);
             if (_armeEquipee > -1) {

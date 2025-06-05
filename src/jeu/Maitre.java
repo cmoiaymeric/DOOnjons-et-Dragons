@@ -141,6 +141,7 @@ public class Maitre {
     }
     public void ramasser(int indiceJoueur, Equipement equipement) {
         getJoueur(indiceJoueur).ajoutInventaire(equipement);
+        _donjon.retirerEntite(equipement);
     }
 
 }

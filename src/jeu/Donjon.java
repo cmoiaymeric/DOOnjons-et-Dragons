@@ -57,6 +57,16 @@ public class Donjon {
         return false;
     }
 
+    public boolean retirerEntite(Entite entite) {
+        for (Entite e : _entites) {
+            if (entite == e) {
+                _entites.remove(e);
+                return true;
+            }
+        }
+        return false;
+    }
+
     private String[][] creerCarte() {
         String[][] map = new String[_hauteur][_largeur];
         for (int y=0; y<_hauteur; y++) {
