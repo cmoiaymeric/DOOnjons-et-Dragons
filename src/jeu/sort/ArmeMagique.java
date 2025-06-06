@@ -21,6 +21,6 @@ public class ArmeMagique extends Sort{
 
     @Override
     public String getIndication() {
-        return "Entrez l'indice de l'arme à équiper";
+        return "Entrez l'indice de l'arme à améliorer";
     }
 }

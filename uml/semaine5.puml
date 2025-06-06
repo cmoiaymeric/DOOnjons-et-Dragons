@@ -337,7 +337,8 @@ class MaitreAfficheur {
     - deplacerPersonnage(indicePersonnage : Integer, param : String) : Boolean
     - attaquerPersonnage(indicePersonnage : Integer, param : String) : Boolean
     - ramasserEquipement(indiceJoueur : Integer) : Boolean
-    - equiperJoueur(indiceJoueur : Integer, String param) : Boolean
+    - equiperJoueur(indiceJoueur : Integer, param : String) : Boolean
+    - lancerSort(indiceJoueur : Integer, param : String) : Boolean
     - tourJoueur(indiceJoueur : Integer, nbAction : Integer)
     - tourMonstre(indiceMonstre : Integer, nbAction : Integer)
     - tourPersonnage(indicePersonnage : Integer)
@@ -358,21 +359,28 @@ MaitreAfficheur ..> Position
 package Sort{
     abstract class Sort <<abstract>> {
         # _nom : String
-        + <<create>>Sort(nom : String)
+        # _facesDe : Integer
+        + <<create>>Sort(nom : String, facesDe : Integer)
+        + getFacesDe() : Integer
+        + getIndication() : String
+        + lancerSort(personnage : Personnage, personnageCible : Personnage, resultatJet : Integer) : String
     }
     class Guerison extends Sort {
         + <<create>>Guerison(nom : String)
-        + lancerSort(joueur : Joueur)
+        + lancerSort(personnage : Personnage, personnageCible : Personnage, resultatJet : Integer) : String
     }
     class BoogieWoogie extends Sort {
         + <<create>>BoogieWoogie(nom : String)
-        + lancerSort(personnageSource : Personnage, personnageCible : Personnage)
+        + lancerSort(personnage : Personnage, personnageCible : Personnage, resultatJet : Integer) : String
     }
     class ArmeMagique extends Sort {
         + <<create>>ArmeMagique(nom : String)
-        + lancerSort(j : Joueur, indiceArme : Integer)
+        + getIndication() : String
+        + lancerSort(personnage : Personnage, personnageCible : Personnage, indiceArme : Integer) : String
     }
 }
+
+
 }
 
 @enduml
