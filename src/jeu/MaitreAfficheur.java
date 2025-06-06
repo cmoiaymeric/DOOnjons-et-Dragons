@@ -7,9 +7,12 @@ import jeu.sort.Sort;
 
 import java.util.Scanner;
 
+import java.util.Random;
+
 public class MaitreAfficheur {
     private Maitre MAITRE;
     private Scanner scanner;
+    private Random rand = new Random();
     public MaitreAfficheur(Maitre maitre) {
         scanner = new Scanner(System.in);
         MAITRE = maitre;
@@ -122,7 +125,7 @@ public class MaitreAfficheur {
             placerEquipements(largeur, hauteur);
         }
         else {
-            MAITRE.genererDonjonAuto(1);
+            MAITRE.genererDonjonAuto(rand.nextInt(1,21));
         }
         System.out.println(MAITRE.afficheDonjon());
     }
@@ -191,10 +194,10 @@ public class MaitreAfficheur {
                         MAITRE.placerObstacle(posX, posY);
                     }
                     else{
-                        System.out.println("Coordonnés invalides\n");
+                        System.out.println(Couleur.rouge("Coordonnés invalides"));
                     }
                 } else {
-                    System.out.println("Coordonnées invalides, réessayez.");
+                    System.out.println(Couleur.rouge("Cordonnées invalides"));
                 }
             }
         }
