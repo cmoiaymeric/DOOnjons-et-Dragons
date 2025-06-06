@@ -62,7 +62,7 @@ public class Maitre {
         return _donjon.caseBloquee(x,y);
     }
     public int nombreEntiteSurCase(EnumEntites type, int x, int y) {
-        return _donjon.entitesSurCase(x,y,EnumEntites.EQUIPEMENT).size();
+        return _donjon.entitesSurCase(x,y,type).size();
     }
 
     public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {

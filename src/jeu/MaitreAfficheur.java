@@ -417,11 +417,12 @@ public class MaitreAfficheur {
         }
     }
 
-    public void tourPersonnnage(int indicePersonnage) {
+    public void tourPersonnnage(int indicePersonnage, int tour) {
         for (int nbAction=3; nbAction>0; nbAction--) {
+            System.out.println("Tour "+tour+" :\n");
             for (int i = 0; i < MAITRE.getNombrePersonnages(); i++) {
                 if (i == indicePersonnage) {
-                    System.out.println("\n\n-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + Couleur.jaune(" " + MAITRE.getPersonnageParOrdre(i)));
+                    System.out.println("-> " + MAITRE.getPersonnageParOrdre(i).getPseudo() + Couleur.jaune(" " + MAITRE.getPersonnageParOrdre(i)));
                 } else {
                     System.out.println("   " + MAITRE.getPersonnageParOrdre(i).getPseudo() + " " + MAITRE.getPersonnageParOrdre(i));
                 }
@@ -459,10 +460,17 @@ public class MaitreAfficheur {
                 String param = parts[1];
                 switch (cmd) {
                     case ("dep") : {
-                        System.out.println("Entrez les coordonnées destinations : ");
-                        Position cible = demandeCoordonnees(MAITRE.getLargeurDonjon(),MAITRE.getHauteurDonjon());
-                        MAITRE.getPersonnageParPosition(new Position(param)).setPosition(cible);
-                        valide = true; break;
+                        Position pos = new Position(param);
+                        if (MAITRE.nombreEntiteSurCase(EnumEntites.MONSTRE, pos.x, pos.y)>0 || MAITRE.nombreEntiteSurCase(EnumEntites.JOUEUR, pos.x, pos.y)>0) {
+                            System.out.println("Entrez les coordonnées destinations : ");
+                            Position cible = demandeCoordonnees(MAITRE.getLargeurDonjon(), MAITRE.getHauteurDonjon());
+                            MAITRE.getPersonnageParPosition(pos).setPosition(cible);
+                            valide = true;
+                        }
+                        else {
+                            System.out.println(Couleur.rouge("Pas de personnage sur cette Case"));
+                        }
+                        break;
                     }
                     case ("att") : {
                         Position posCible = new Position(param);
@@ -523,12 +531,13 @@ public class MaitreAfficheur {
             creerDonjon();
             equiperJoueurs();
             defInitiative();
-
+            int tour = 0;
             while (!gameover && !donjonGagne) {
+                tour++;
                 for (int p = 0; p < MAITRE.getNombrePersonnages() && !gameover && !donjonGagne; p++) {
                     if (MAITRE.getPersonnageParOrdre(p).getPv() > 0) {
 
-                        tourPersonnnage(p);
+                        tourPersonnnage(p,tour);
                         tourMaitre();
 
                         if (MAITRE.unJoueurMort() != null) {
