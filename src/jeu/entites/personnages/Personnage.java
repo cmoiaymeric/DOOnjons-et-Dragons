@@ -4,16 +4,23 @@ import jeu.Position;
 import jeu.Statistiques;
 import jeu.entites.Entite;
 import jeu.entites.EnumEntites;
+import jeu.sort.Sort;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Personnage extends Entite {
     protected Statistiques _stats;
     protected int _pv;
+
+    protected List<Sort> _sorts;
 
     public Personnage(String nom, Statistiques stats) {
         super(nom);
         _stats = stats;
         _pv = _stats.getVie();
         _typeEntite= EnumEntites.PERSONNAGE;
+        _sorts = new ArrayList<>();
     }
 
     public int getPv() {
@@ -31,6 +38,9 @@ public abstract class Personnage extends Entite {
     public int getPuissance() {return 0;}
     public int getFacesDe() {return 0;}
     public int getNombreDe() {return 0;}
+    public int getNombreSorts() {return _sorts.size();}
+    public Sort getSort(int indice) {return _sorts.get(indice);}
+    public void ajouteSort(Sort sort) {_sorts.add(sort);}
 
     public String afficher() {
         String txt = getNom()+" : \n";
@@ -67,5 +77,9 @@ public abstract class Personnage extends Entite {
         _pv -=degats;
         if (_pv < 0) {_pv = 0;}
         return pvAvant - _pv;
+    }
+
+    public String lancerSort(int indiceSort, Personnage cible, int resultatJet) {
+        return getSort(indiceSort).lancerSort(this, cible, resultatJet);
     }
 }

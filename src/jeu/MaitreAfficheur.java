@@ -3,6 +3,7 @@ package jeu;
 import jeu.entites.EnumEntites;
 import jeu.entites.equipements.EnumEquipements;
 import jeu.entites.personnages.Personnage;
+import jeu.sort.Sort;
 
 import java.util.Scanner;
 
@@ -338,6 +339,44 @@ public class MaitreAfficheur {
         }
     }
 
+    private boolean lancerSort(int indiceJoueur, String param) {
+        Position posCible = new Position(param);
+        if (MAITRE.nombreEntiteSurCase(EnumEntites.JOUEUR, posCible.x, posCible.y)>0 || MAITRE.nombreEntiteSurCase(EnumEntites.MONSTRE, posCible.x, posCible.y)>0) {
+            if (MAITRE.getPersonnageParOrdre(indiceJoueur).getNombreSorts() > 0) {
+                System.out.println("Entrez le numéro du sort à utiliser : ");
+                for (int i = 0; i < MAITRE.getPersonnageParOrdre(indiceJoueur).getNombreSorts(); i++) {
+                    System.out.println("[" + (i + 1) + "] " + MAITRE.getPersonnageParOrdre(indiceJoueur).getSort(i).getNom());
+                }
+                int num = demandeEntierEntre(1, MAITRE.getPersonnageParOrdre(indiceJoueur).getNombreSorts()) - 1;
+                Sort sort = MAITRE.getPersonnageParOrdre(indiceJoueur).getSort(num);
+                Personnage cible = MAITRE.getPersonnageParPosition(posCible);
+                Integer faces = MAITRE.getPersonnageParOrdre(indiceJoueur).getSort(num).getFacesDe();
+                int res = 0;
+                if (faces == null) {
+                    res = 0;
+                }
+                else if (faces == 0) {
+                    System.out.println(sort.getIndication());
+                    res = demandeEntierEntre(1, 10);
+                } else if (faces > 0) {
+                    System.out.println("Lancez 1d" + faces + " : ");
+                    scanner.nextLine();
+                    res = De.lancer(faces);
+                    System.out.println(Couleur.vert("Vous avez fait " + res));
+                }
+                System.out.println(MAITRE.getPersonnageParOrdre(indiceJoueur).lancerSort(num, cible, res));
+                return true;
+            }
+            else {
+                System.out.println(Couleur.rouge("Ce personnage ne possède pas de sorts"));
+            }
+        }
+        else {
+            System.out.println(Couleur.rouge("Il n'y a pas de joueur à cette position"));
+        }
+        return false;
+    }
+
 
     private void tourJoueur(int indicePersonnage, int nbAction) {
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).afficher());
@@ -347,6 +386,7 @@ public class MaitreAfficheur {
         System.out.println("deplacer (dep <Case>)");
         System.out.println("ramasser (ram <txt aléatoire>)");
         System.out.println("equiper (equ <numero equipement>");
+        System.out.println("lancer un sort (sor <Case>)");
 
         boolean valide = false;
         while(!valide) {
@@ -364,6 +404,7 @@ public class MaitreAfficheur {
                     case ("att") : { valide = attaquerPersonnage(indicePersonnage,param); break;}
                     case ("ram") : { valide = ramasserEquipements(indicePersonnage); break;}
                     case ("equ") : { valide = equiperJoueur(indicePersonnage,param); break;}
+                    case ("sor") : { valide = lancerSort(indicePersonnage,param); break;}
                     default: {break;}
                 }
             }

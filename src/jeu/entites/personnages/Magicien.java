@@ -2,6 +2,9 @@ package jeu.entites.personnages;
 import jeu.Statistiques;
 import jeu.entites.personnages.races.*;
 import jeu.entites.equipements.*;
+import jeu.sort.ArmeMagique;
+import jeu.sort.BoogieWoogie;
+import jeu.sort.Guerison;
 
 public class Magicien extends Joueur {
     private final static int PV = 12;
@@ -13,6 +16,9 @@ public class Magicien extends Joueur {
 
         ajoutInventaire(EnumEquipements.BATON.getEquipement());
         ajoutInventaire(EnumEquipements.FRONDE.getEquipement());
+        ajouteSort(new Guerison());
+        ajouteSort(new BoogieWoogie());
+        ajouteSort(new ArmeMagique());
 
     }
 }

@@ -6,15 +6,15 @@ import jeu.entites.personnages.Personnage;
 
 public class BoogieWoogie extends Sort{
     public BoogieWoogie() {
-        super("Boogie Woogie");
+        super("Boogie Woogie",null);
     }
 
-    // Méthode pour lancer le sort
-    public void lancerSort(Personnage personnageSource, Personnage personnageCible) {
+    @Override
+    public String lancerSort(Personnage personnage, Personnage personnageCible, int resultatJet) {
         // Logique du sort Boogie Woogie : le personnage détenteur du sort peut
         // choisir deux personnages (y compris lui-même), de deux monstres ou d'un personnage (y compris lui-même) et d'un monstre et échanger leur position dans le donjon.
 
-        Position positionSource = personnageSource.getPosition();
+        Position positionSource = personnage.getPosition();
         Position positionCible = personnageCible.getPosition();
 
         int xs = positionSource.x;
@@ -22,8 +22,8 @@ public class BoogieWoogie extends Sort{
         int xc = positionCible.x;
         int yc = positionCible.y;
 
-        personnageSource.setPosition(xc,yc);
+        personnage.setPosition(xc,yc);
         personnageCible.setPosition(xs,ys);
-
+        return "Les positions de "+personnage.getNom()+" et "+personnageCible.getNom()+" ont été échangées";
     }
 }

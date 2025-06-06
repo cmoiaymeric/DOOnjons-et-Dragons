@@ -115,7 +115,7 @@ public class Donjon {
         sb.append("   *");
         sb.append("-".repeat(Math.max(0, (_largeur * 3) + 2)));
         sb.append("*\n");
-        sb.append(Couleur.bleu("Jou")+" : Joueur  |  "+Couleur.rouge("Mo1")+" : Monstre  |  "+Couleur.fondBlanc("   ")+" : Obstacle  | 1 "+"equ : Équipement");
+        sb.append(Couleur.bleu("Jou")+" : Joueur  |  "+Couleur.rouge("Mo1")+" : Monstre  |  "+Couleur.fondBlanc("   ")+" : Obstacle  | equ : Équipement");
 
         return sb.toString();
     }
