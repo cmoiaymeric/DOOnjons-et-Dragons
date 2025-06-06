@@ -100,22 +100,30 @@ public class MaitreAfficheur {
     }
 
     private void creerDonjon() {
-        System.out.println("\n--- CRÉATION D'UN DONJON ---");
-        System.out.println("Entrez le nom du donjon : ");
-        String nomDonjon = demandeString();
+        System.out.println("\n--- CRÉATION D'UN DONJON ---\n");
+        System.out.println("Choisissez une méthode de création :");
+        System.out.println("[1] Génération manuelle\n[2] Génération par défaut");
+        int choix = demandeEntierEntre(1,2);
+        if (choix==1) {
+            System.out.println("Entrez le nom du donjon : ");
+            String nomDonjon = demandeString();
 
-        System.out.println("Entrez la largeur du donjon (entre 15 et 25) : ");
-        int largeur = demandeEntierEntre(15,25);
+            System.out.println("Entrez la largeur du donjon (entre 15 et 25) : ");
+            int largeur = demandeEntierEntre(15, 25);
 
-        System.out.println("Entrez la hauteur du donjon (entre 15 et 25) : ");
-        int hauteur = demandeEntierEntre(15,25);
+            System.out.println("Entrez la hauteur du donjon (entre 15 et 25) : ");
+            int hauteur = demandeEntierEntre(15, 25);
 
-        MAITRE.initialiseDonjon(nomDonjon,largeur,hauteur);
-        placerObstables(largeur,hauteur);
-        creerMonstres();
-        placerJoueurs(largeur,hauteur);
-        placerMonstres(largeur,hauteur);
-        placerEquipements(largeur,hauteur);
+            MAITRE.initialiseDonjon(nomDonjon, largeur, hauteur);
+            placerObstables(largeur, hauteur);
+            creerMonstres();
+            placerJoueurs(largeur, hauteur);
+            placerMonstres(largeur, hauteur);
+            placerEquipements(largeur, hauteur);
+        }
+        else {
+            MAITRE.genererDonjonAuto(1);
+        }
         System.out.println(MAITRE.afficheDonjon());
     }
 

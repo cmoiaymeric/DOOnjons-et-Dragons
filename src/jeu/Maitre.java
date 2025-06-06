@@ -3,6 +3,7 @@ package jeu;
 import jeu.entites.Entite;
 import jeu.entites.EnumEntites;
 import jeu.entites.Obstacle;
+import jeu.entites.equipements.EnumEquipements;
 import jeu.entites.equipements.Equipement;
 import jeu.entites.personnages.*;
 import jeu.entites.personnages.races.*;
@@ -187,6 +188,45 @@ public class Maitre {
             }
         }
         return true;
+    }
+
+
+    public void genererDonjonAuto(int seed) {
+        if (seed==1) {
+            initialiseDonjon("La crique", 20, 16);
+            placerObstacle(10, 8);
+            placerObstacle(10, 9);
+            placerObstacle(11, 9);
+            placerObstacle(11, 10);
+            placerObstacle(11, 11);
+
+            placerObstacle(7, 11);
+            placerObstacle(7, 12);
+            placerObstacle(6, 12);
+            placerObstacle(5, 12);
+
+            placerObstacle(16, 3);
+            placerObstacle(16, 2);
+            placerObstacle(17, 3);
+            placerObstacle(17, 4);
+            placerObstacle(17, 5);
+
+            creerMonstre("Dragon", 1, 15, 8, 15, 25, 15, 15, 15, 12);
+            creerMonstre("Squelette", 1, 4, 4, 5, 8, 0, 8, 8, 5);
+            creerMonstre("Squelette", 2, 4, 4, 5, 8, 0, 8, 8, 5);
+
+            for (int j = 0; j < getNombreJoueurs(); j++) {
+                placerJoueur(j, 2, j * 2 + 2);
+            }
+
+            placerMonstre(0, 18, 14);
+            placerMonstre(1, 16, 10);
+            placerMonstre(2, 13, 13);
+
+            placerEquipement(EnumEquipements.EPEE_DEUX_MAINS.getEquipement(), 10, 2);
+            placerEquipement(EnumEquipements.ARBALETE_LEGERE.getEquipement(), 4, 14);
+            placerEquipement(EnumEquipements.ARMURE_ECAILLES.getEquipement(), 7, 1);
+        }
     }
 
 }
