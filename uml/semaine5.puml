@@ -262,9 +262,11 @@ class Donjon {
     + getLongueur() : Integer
     + caseOccupee(x : Integer, y : Integer) : Boolean
     + entitesSurCase(x : Integer, y : Integer) : Entite[]
+    + entitesSurCase(x : Integer, y : Integer, EnumEntites type) : Entite[]
     + caseBloquee(x : Integer, y : Integer) : Boolean
-    - creerCarte() : String[][]
     + ajouteEntite(entite : Entite)
+    + retirerEntite(entite : Entite) : Boolean
+    - creerCarte() : String[][]
     + afficher() : String
 }
 
@@ -281,10 +283,15 @@ class Maitre {
     + getNombreJoueurs() : Integer
     + getNombreMonstres() : Integer
     + creerJoueur(nom : String, classe : Integer, race : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + setJoueursPvMax()
     + caseOccupee(x : Integer, y : Integer) : Boolean
     + caseBloquee(x : Integer, y : Integer) : Boolean
+    + nombreEntiteSurCase(type : EnumEntites, x : Integer, y : Integer) : Integer
     + creerMonstre(nom : String, degats : Integer, portee : Integer, pv : Integer, force : Integer, dexterite : Integer, vitesse : Integer, initiative, : Integer)
+    + reinitialiserMonstres()
     + initialiseDonjon(nom : String, largeur : Integer, hauteur : Integer)
+    + getLargeurDonjon() : Integer
+    + getHauteurDonjon() : Integer
     + placerJoueur(indiceJoueur : Integer, posX : Integer, posY : Integer)
     + placerMonstre(indiceMonstre : Integer, numeroMonstre : Integer, posX : Integer, posY : Integer)
     + placerEquipement(equipement Equipement, posX : Integer, posY : Integer)
@@ -293,10 +300,18 @@ class Maitre {
     + afficherMonstre(indiceMonstre : Integer) : String
     + afficheDonjon() : String
     + equipeJoueur(indiceJoueur : Integer, indiceEquipement : Integer)
+    + reinitialiserOrdre()
     + defInitiativePersonnage(personnage : Personnage, initiative : Integer)
     + getNombrePersonnage() : Integer
     + getPersonnageParOrdre(indice : Integer) : Personnage
     + deplacerPersonnage(position : Position) : Boolean
+    + attaquePersonnage(indiceAttaquant : Integer, cible : Personnage, degats : Integer) : Integer
+    + getPersonnageParPosition(position : Position) : Personnage
+    + nombreEquipementSurCase(posX : Integer, posY : Integer) : Integer
+    + equipementSurCase(indice : Integer, posX : Integer, posY : Integer) : Equipement
+    + ramasser(indiceJoueur : Integer, equipement : Equipement)
+    + unJoueurMort() : Boolean
+    + tousMonstresMorts() : Boolean
 
 }
 Maitre "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
@@ -306,24 +321,27 @@ Maitre "*\n- _ordrePersonnages" o--> Personnage
 
 class MaitreAfficheur {
     - _scanner : Scanner
-    +<<create>>MaitreAfficheur()
-    + demandeEntierEntre(min : Integer, max : Integer) : Integer
-    + demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
-    + demandeString() : String
-    + creerJoueurs()
-    + creerDonjon()
+    +<<create>>MaitreAfficheur(maitre : Maitre)
+    - demandeEntierEntre(min : Integer, max : Integer) : Integer
+    - demandeCoordonnees(largeurMax : Integer, hauteurMax : Integer) : Position
+    - demandeString() : String
+    - creerJoueurs()
+    - creerDonjon()
     - creerMonstres()
     - placerObstacles(largeurMax : Integer, hauteurMax : Integer)
     - placerJoueurs(largeurMax : Integer, hauteurMax : Integer)
     - placerMonstres(largeurMax : Integer, hauteurMax : Integer)
     - placerEquipements(largeurMax : Integer, hauteurMax : Integer)
-    + equiperJoueurs()
-    + defInitiative()
-    + deplacerPersonnage(indicePersonnage : Integer, param : String) : Boolean
-    + attaquerPersonnage(indicePersonnage : Integer, param : String) : Boolean
-    + tourJoueur(indiceJoueur : Integer, nbAction : Integer)
-    + tourMonstre(indiceMonstre : Integer, nbAction : Integer)
-    + tourPersonnage(indicePersonnage : Integer)
+    - equiperJoueurs()
+    - defInitiative()
+    - deplacerPersonnage(indicePersonnage : Integer, param : String) : Boolean
+    - attaquerPersonnage(indicePersonnage : Integer, param : String) : Boolean
+    - ramasserEquipement(indiceJoueur : Integer) : Boolean
+    - equiperJoueur(indiceJoueur : Integer, String param) : Boolean
+    - tourJoueur(indiceJoueur : Integer, nbAction : Integer)
+    - tourMonstre(indiceMonstre : Integer, nbAction : Integer)
+    - tourPersonnage(indicePersonnage : Integer)
+    - tourMaitre()
     + jeu()
 }
 

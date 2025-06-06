@@ -57,6 +57,10 @@ public class Donjon {
         return false;
     }
 
+    public void ajouteEntite(Entite entite) {
+        _entites.add(entite);
+    }
+
     public boolean retirerEntite(Entite entite) {
         for (Entite e : _entites) {
             if (entite == e) {
@@ -79,10 +83,6 @@ public class Donjon {
             map[e.getY()-1][e.getX()-1] = e.getPseudo();
         }
         return map;
-    }
-
-    public void ajouteEntite(Entite entite) {
-        _entites.add(entite);
     }
 
     public String afficher() {

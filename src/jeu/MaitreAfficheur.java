@@ -2,13 +2,9 @@ package jeu;
 
 import jeu.entites.EnumEntites;
 import jeu.entites.equipements.EnumEquipements;
-import jeu.entites.personnages.Joueur;
-import jeu.entites.personnages.Monstre;
 import jeu.entites.personnages.Personnage;
 
-import java.awt.geom.Area;
 import java.util.Scanner;
-import java.util.regex.PatternSyntaxException;
 
 public class MaitreAfficheur {
     private Maitre MAITRE;
@@ -18,7 +14,7 @@ public class MaitreAfficheur {
         MAITRE = maitre;
     }
 
-    public Position demandeCoordonnees(int largeurMax, int hauteurMax) {
+    private Position demandeCoordonnees(int largeurMax, int hauteurMax) {
         boolean valide = false;
         Position pos = new Position(-1,-1);
         while (!valide) {
@@ -34,7 +30,7 @@ public class MaitreAfficheur {
         }
         return pos;
     }
-    public int demandeEntierEntre(int min, int max) {
+    private int demandeEntierEntre(int min, int max) {
         while(true) {
             if (scanner.hasNextInt()) {
                 int e = scanner.nextInt();
@@ -48,7 +44,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public String demandeString() {
+    private String demandeString() {
         while (true) {
             String input = scanner.next();
             scanner.nextLine();
@@ -59,7 +55,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void creerJoueurs() {
+    private void creerJoueurs() {
         System.out.println("--- CRÉATION DES JOUEURS ---");
         System.out.println("Nombre de joueur : ");
         int nbJoueur = demandeEntierEntre(1,10);
@@ -102,7 +98,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void creerDonjon() {
+    private void creerDonjon() {
         System.out.println("\n--- CRÉATION D'UN DONJON ---");
         System.out.println("Entrez le nom du donjon : ");
         String nomDonjon = demandeString();
@@ -211,10 +207,8 @@ public class MaitreAfficheur {
     private void placerMonstres(int largeurMax, int hauteurMax) {
         System.out.println("--- PLACEMENT DES MONSTRES ---");
         for (int m=0; m<MAITRE.getNombreMonstres(); m++) {
-            Monstre monstre = MAITRE.getMonstre(m);
-
             System.out.println(MAITRE.afficheDonjon());
-            System.out.println("Entrez les coordonées du "+monstre.getNom()+" numéro "+monstre.getNumero());
+            System.out.println("Entrez les coordonées du "+MAITRE.getMonstre(m).getNom());
             Position pos = demandeCoordonnees(largeurMax,hauteurMax);
             MAITRE.placerMonstre(m,pos.x,pos.y);
         }
@@ -239,7 +233,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void equiperJoueurs() {
+    private void equiperJoueurs() {
         System.out.println("--- ÉQUIPEMENT DES JOUEURS ---");
         for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
             for (int a=0; a<2; a++) {
@@ -251,7 +245,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void defInitiative() {
+    private void defInitiative() {
         MAITRE.reinitialiserOrdre();
         System.out.println("\n--- LANCER DES DÉS D'INITIATIVE ---");
         for (int i=0; i<MAITRE.getNombreJoueurs(); i++) {
@@ -319,12 +313,12 @@ public class MaitreAfficheur {
         }
         return false;
     }
-    public boolean ramasserEquipements(int indiceJoueur) {
+    private boolean ramasserEquipements(int indiceJoueur) {
         Position pos = MAITRE.getJoueur(indiceJoueur).getPosition();
         boolean auMoinsUn = false;
         for (int i=0; i<MAITRE.nombreEquipementSurCase(pos.x, pos.y); i++) {
-            System.out.println("Vous ramassez : "+MAITRE.equipementSurCase(i, pos.x, pos.y).getNom());
-            MAITRE.ramasser(indiceJoueur,MAITRE.equipementSurCase(i,pos.x,pos.y));
+            System.out.println("Vous ramassez : "+MAITRE.getEquipementSurCase(i, pos.x, pos.y).getNom());
+            MAITRE.ramasser(indiceJoueur,MAITRE.getEquipementSurCase(i,pos.x,pos.y));
             auMoinsUn = true;
         }
         if (!auMoinsUn) {
@@ -333,7 +327,7 @@ public class MaitreAfficheur {
         return auMoinsUn;
     }
 
-    public boolean equiperJoueur(int indiceJoueur, String param) {
+    private boolean equiperJoueur(int indiceJoueur, String param) {
         try {
             int num = Integer.parseInt(param);
             MAITRE.equipeJoueur(indiceJoueur,num);
@@ -384,7 +378,7 @@ public class MaitreAfficheur {
         }
     }
     private void tourMonstre(int indicePersonnage, int nbAction) {
-        System.out.println(((Monstre)MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
+        System.out.println((MAITRE.getPersonnageParOrdre(indicePersonnage)).afficher());
         System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom() + " il vous reste " + nbAction + " actions, que souhaitez vous faire ?");
         System.out.println("attaquer (att <Case>)");
         System.out.println("deplacer (dep <Case>)");
@@ -417,7 +411,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void tourPersonnnage(int indicePersonnage, int tour) {
+    private void tourPersonnnage(int indicePersonnage, int tour) {
         for (int nbAction=3; nbAction>0; nbAction--) {
             System.out.println("Tour "+tour+" :\n");
             for (int i = 0; i < MAITRE.getNombrePersonnages(); i++) {
@@ -440,7 +434,7 @@ public class MaitreAfficheur {
         }
     }
 
-    public void tourMaitre() {
+    private void tourMaitre() {
         System.out.println("\n--- Tour de Maître ---\n");
         System.out.println("Maître, que voulez vous faire ?");
 

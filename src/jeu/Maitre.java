@@ -162,7 +162,7 @@ public class Maitre {
     public int nombreEquipementSurCase(int posX, int posY) {
         return _donjon.entitesSurCase(posX,posY,EnumEntites.EQUIPEMENT).size();
     }
-    public Equipement equipementSurCase(int indice, int posX, int posY) {
+    public Equipement getEquipementSurCase(int indice, int posX, int posY) {
         return (Equipement)_donjon.entitesSurCase(posX,posY,EnumEntites.EQUIPEMENT).get(indice);
     }
     public void ramasser(int indiceJoueur, Equipement equipement) {
