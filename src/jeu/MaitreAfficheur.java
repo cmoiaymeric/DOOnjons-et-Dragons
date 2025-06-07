@@ -60,8 +60,8 @@ public class MaitreAfficheur {
     }
 
     private void creerJoueurs() {
-        System.out.println("--- CRÉATION DES JOUEURS ---");
-        System.out.println("Nombre de joueur : ");
+        System.out.println("\n--- CRÉATION DES JOUEURS ---\n");
+        System.out.println("Nombre de joueurs à créer : ");
         int nbJoueur = demandeEntierEntre(1,10);
 
         for (int i=0; i<nbJoueur; i++) {
@@ -132,7 +132,7 @@ public class MaitreAfficheur {
 
     private void creerMonstres() {
         MAITRE.reinitialiserMonstres();
-        System.out.println("\n--- CRÉATION DES MONSTRES ---");
+        System.out.println("\n--- CRÉATION DES MONSTRES ---\n");
         System.out.println("Entrez le nombre de monstres à créer");
         int nbMonstre = demandeEntierEntre(0,20);
 
@@ -169,7 +169,7 @@ public class MaitreAfficheur {
 
     private void placerObstables(int largeurMax, int hauteurMax){
 
-        System.out.println("\n--- PLACEMENT DES OBSTACLES ---");
+        System.out.println("\n--- PLACEMENT DES OBSTACLES ---\n");
 
         boolean stopPlacer = false;
         while (!stopPlacer) {
@@ -571,9 +571,13 @@ public class MaitreAfficheur {
     }
 
     public void jeu() {
-        boolean gameover = false;
+        System.out.println("*".repeat(40));
+        System.out.println("\n\t\t DOOJONS ET DRAGONS\n");
+        System.out.println("*".repeat(40));
+
         creerJoueurs();
 
+        boolean gameover = false;
         for (int dj=1; dj<=3 && !gameover; dj++) {
             boolean donjonGagne =  false;
             System.out.println(Couleur.jaune("\t----- DONJON "+dj+" -----"));
