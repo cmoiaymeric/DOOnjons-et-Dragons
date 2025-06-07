@@ -141,21 +141,21 @@ public class MaitreAfficheur {
             String nom = scanner.nextLine();
 
             System.out.println("Entrez la portée de ses attaques (1 pour du corps à corps)");
-            int portee = demandeEntierEntre(0,1000);
+            int portee = demandeEntierEntre(1,100);
             System.out.println("Entrez les dégats du monstres");
-            int degats = demandeEntierEntre(0,1000);
+            int degats = demandeEntierEntre(1,100);
             System.out.println("Entrez la classe d'armure du monstre");
-            int armure = demandeEntierEntre(0,1000);
+            int armure = demandeEntierEntre(1,100);
             System.out.println("Entrez les pv du monstre");
-            int pv = demandeEntierEntre(0,1000);
+            int pv = demandeEntierEntre(1,100);
             System.out.println("Entrez la force du monstre");
-            int force = demandeEntierEntre(0,1000);
+            int force = demandeEntierEntre(1,100);
             System.out.println("Entrez la dexterité du monstre");
-            int dexterite = demandeEntierEntre(0,1000);
+            int dexterite = demandeEntierEntre(1,100);
             System.out.println("Entrez la vitesse du monstre");
-            int vitesse = demandeEntierEntre(0,1000);
+            int vitesse = demandeEntierEntre(1,100);
             System.out.println("Entrez l'inititative du monstre");
-            int initiative = demandeEntierEntre(0,1000);
+            int initiative = demandeEntierEntre(0,100);
 
             System.out.println("Entrez le nombre de " + nom + " à créer : ");
             int nombre = demandeEntierEntre(1,20);
@@ -229,7 +229,7 @@ public class MaitreAfficheur {
     private void placerEquipements(int largeurMax, int hauteurMax) {
         System.out.println("--- PLACEMENT DES ÉQUIPEMENTS ---");
         System.out.println("Entrez le nombre d'équipements à placer : ");
-        int nombre = demandeEntierEntre(0,100);
+        int nombre = demandeEntierEntre(0,20);
 
         for (int n=0; n<nombre; n++) {
             for (int e=0; e<EnumEquipements.values().length; e++) {
