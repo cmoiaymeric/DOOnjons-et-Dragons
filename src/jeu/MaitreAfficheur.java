@@ -125,7 +125,7 @@ public class MaitreAfficheur {
             placerEquipements(largeur, hauteur);
         }
         else {
-            MAITRE.genererDonjonAuto(rand.nextInt(1,21));
+            MAITRE.genererDonjonAuto(rand.nextInt(1,16));
         }
         System.out.println(MAITRE.afficheDonjon());
     }
@@ -522,7 +522,9 @@ public class MaitreAfficheur {
                         Position posCible = new Position(param);
                         if (MAITRE.nombreEntiteSurCase(EnumEntites.MONSTRE, posCible.x, posCible.y)>0 || MAITRE.nombreEntiteSurCase(EnumEntites.JOUEUR, posCible.x, posCible.y)>0) {
                             Personnage cible = MAITRE.getPersonnageParPosition(posCible);
+                            System.out.println("Entrez le nombre de faces du dé à lancer : ");
                             int facesDe = demandeEntierEntre(2, 100);
+                            System.out.println("Entrez le nombre de dés à lancer : ");
                             int nombreDe = demandeEntierEntre(1, 100);
                             System.out.println("Lancez " + nombreDe + "d" + facesDe + " pour infliger des dégats : ");
                             scanner.nextLine();
@@ -564,6 +566,8 @@ public class MaitreAfficheur {
                 }
             }
         }
+        System.out.println("Terminer l'action : ");
+        scanner.nextLine();
     }
 
     public void jeu() {

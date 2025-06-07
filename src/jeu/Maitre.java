@@ -478,35 +478,42 @@ public class Maitre {
             placerEquipement(EnumEquipements.EPEE_LONGUE.getEquipement(), 8, 1);
             placerEquipement(EnumEquipements.EPEE_DEUX_MAINS.getEquipement(), 14, 19);
         }
-        // Generate the rest to seed 20
-        else if (seed >= 10 && seed <= 20) {
+        // Le reste est aléatoire
+        else if (seed >= 10) {
             Random rand = new Random();
 
             int hauteur_aleatoire = rand.nextInt(15, 26);
             int largeur_aleatoire = rand.nextInt(15, 26);
 
-            initialiseDonjon("Donjon aléatoire", largeur_aleatoire, hauteur_aleatoire);
+            initialiseDonjon("Le Sanctuaire du Hasard", largeur_aleatoire, hauteur_aleatoire);
             int nombreObstacles = rand.nextInt(7, 20);
-            System.out.println("Nombre d'obstacles : " + nombreObstacles);
             for (int i = 0; i < nombreObstacles; i++) {
-                int x = rand.nextInt(1,largeur_aleatoire);
+                int x = rand.nextInt(3,largeur_aleatoire);
                 int y = rand.nextInt(1, hauteur_aleatoire);
                 placerObstacle(x, y);
             }
-            //Add players
+
             for (int j = 0; j < getNombreJoueurs(); j++) {
                 placerJoueur(j, 2, j * 2 + 2);
             }
-            // Add random monsters and equipment
+            // Monstres et équipements
             for (int i = 0; i < rand.nextInt(3, 6); i++) {
-                creerMonstre("Monstre " + (i + 1), i + 1, rand.nextInt(5, 20), rand.nextInt(1, 10), rand.nextInt(5, 15), rand.nextInt(10, 30), rand.nextInt(5, 15), rand.nextInt(5, 15), rand.nextInt(5, 15), rand.nextInt(1, 20));
-                placerMonstre(i, rand.nextInt(1, largeur_aleatoire), rand.nextInt(1, hauteur_aleatoire));
-                System.out.println("Monstre " + (i + 1) + " créé et placé.");
+                int posX = -1, posY = -1;
+                creerMonstre("Abomination du Hasard", i + 1, rand.nextInt(5, 20), rand.nextInt(1, 10), rand.nextInt(5, 15), rand.nextInt(10, 30), rand.nextInt(5, 15), rand.nextInt(5, 15), rand.nextInt(5, 15), rand.nextInt(1, 20));
+                while ((posX==-1 && posY==-1) || (caseOccupee(posX,posY))) {
+                    posX = rand.nextInt(1,largeur_aleatoire);
+                    posY = rand.nextInt(1,hauteur_aleatoire);
+                }
+                placerMonstre(i, posX, posY);
             }
             for (int i = 0; i < rand.nextInt(2, 5); i++) {
+                int posX = -1, posY = -1;
                 Equipement equipement = EnumEquipements.values()[rand.nextInt(EnumEquipements.values().length)].getEquipement();
-                placerEquipement(equipement, rand.nextInt(1, largeur_aleatoire), rand.nextInt(1, hauteur_aleatoire));
-                System.out.println("Équipement " + equipement.getNom() + " placé.");
+                while ((posX==-1 && posY==-1) || (caseOccupee(posX,posY))) {
+                    posX = rand.nextInt(1,largeur_aleatoire);
+                    posY = rand.nextInt(1,hauteur_aleatoire);
+                }
+                placerEquipement(equipement, posX, posY);
             }
         }
     }

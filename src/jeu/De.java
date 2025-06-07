@@ -8,7 +8,7 @@ public class De {
     public static int lancer(int faces, int nombre) {
         int somme = 0;
         for (int i=0; i<nombre; i++) {
-            somme+= random.nextInt(1,faces);
+            somme+= random.nextInt(1,faces+1);
         }
         return somme;
     }
