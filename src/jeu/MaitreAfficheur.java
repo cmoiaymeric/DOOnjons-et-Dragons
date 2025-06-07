@@ -402,13 +402,13 @@ public class MaitreAfficheur {
         boolean valide = false;
         while(!valide) {
             try {
-                String input = scanner.nextLine();
-                String[] parts = input.trim().split(" ");
-                if (parts.length < 2) {
+                String input = scanner.nextLine().trim();
+                int firstSpace = input.indexOf(" ");
+                if (firstSpace == -1) {
                     throw new IllegalArgumentException("Commande incomplète");
                 }
-                String cmd = parts[0];
-                String param = parts[1];
+                String cmd = input.substring(0, firstSpace);
+                String param = input.substring(firstSpace + 1).trim();
                 switch (cmd) {
                     case ("com") : { System.out.println(MAITRE.getPersonnageParOrdre(indicePersonnage).getNom()+" : "+param); valide=true; break;}
                     case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break;}
@@ -438,13 +438,13 @@ public class MaitreAfficheur {
         boolean valide = false;
         while(!valide) {
             try {
-                String input = scanner.nextLine();
-                String[] parts = input.trim().split(" ");
-                if (parts.length < 2) {
+                String input = scanner.nextLine().trim();
+                int firstSpace = input.indexOf(" ");
+                if (firstSpace == -1) {
                     throw new IllegalArgumentException("Commande incomplète");
                 }
-                String cmd = parts[0];
-                String param = parts[1];
+                String cmd = input.substring(0, firstSpace);
+                String param = input.substring(firstSpace + 1).trim();
                 switch (cmd) {
                     case ("dep") : { valide = deplacerPersonnage(indicePersonnage,param); break;}
                     case ("att") : { valide = attaquerPersonnage(indicePersonnage,param); break;}
@@ -497,13 +497,13 @@ public class MaitreAfficheur {
         boolean valide = false;
         while(!valide) {
             try {
-                String input = scanner.nextLine();
-                String[] parts = input.trim().split(" ");
-                if (parts.length < 2) {
+                String input = scanner.nextLine().trim();
+                int firstSpace = input.indexOf(" ");
+                if (firstSpace == -1) {
                     throw new IllegalArgumentException("Commande incomplète");
                 }
-                String cmd = parts[0];
-                String param = parts[1];
+                String cmd = input.substring(0, firstSpace);
+                String param = input.substring(firstSpace + 1).trim();
                 switch (cmd) {
                     case ("dep") : {
                         Position pos = new Position(param);
@@ -529,7 +529,7 @@ public class MaitreAfficheur {
                             System.out.println("Lancez " + nombreDe + "d" + facesDe + " pour infliger des dégats : ");
                             scanner.nextLine();
                             int degats = De.lancer(facesDe, nombreDe);
-                            degats = cible.subir(degats);
+                            degats = MAITRE.attaquePersonnage(0,cible,degats);
                             System.out.println(Couleur.vert(cible.getNom() + " subit " + degats + " dégats ! Il lui reste " + cible.getPv() + " PV"));
                             valide = true;
                         }
