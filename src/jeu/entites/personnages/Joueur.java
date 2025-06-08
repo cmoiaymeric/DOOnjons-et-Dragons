@@ -19,16 +19,16 @@ public abstract class Joueur extends Personnage {
         super(nom, stats);
         _classe = classe;
         _race = race;
-        _stats.additionne(_race.getStats());
+        _stats.additionne(_race.getStats());    // ajoute les caractéritiques supplémentaires de la race
         _inventaire = new ArrayList<Equipement>();
-        _armureEquipee=-1;
-        _armeEquipee=1;
+        _armureEquipee=-1;  // Aucune armure équipée par défaut
+        _armeEquipee=1;     // Arme 1 équipée par défaut
         _typeEntite = EnumEntites.JOUEUR;
     }
 
     public String getPseudo() {
         return Couleur.bleu(super.getPseudo());
-    }
+    }   // Ce qui s'affiche dans une case de donjon
 
     @Override
     public String toString() {
@@ -54,6 +54,7 @@ public abstract class Joueur extends Personnage {
         _inventaire.add(equipement);
     }
 
+    // Équipe l'équipement à l'indice de l'inventaire, et renvoie true si cela a fonctionné
     public boolean equiperEquipement(int indice) {
         if (indice > _inventaire.size() && indice < 1) {return false;}
         if (_inventaire.get(indice-1).getType() == TypesEquipement.ARME) {
@@ -91,12 +92,13 @@ public abstract class Joueur extends Personnage {
     @Override
     public int getPortee() {return getArmeEquipee().getPortee();}
     @Override
-    public int getPuissance() {return getPortee() > 1 ? getStats().getDexterite() : getStats().getForce();}
+    public int getPuissance() {return getPortee() > 1 ? getStats().getDexterite() : getStats().getForce();}     // Renvoie la force ou la dextérité, en fonction de la portee
     @Override
-    public int getFacesDe() {return getArmeEquipee().getFacesDe();}
+    public int getFacesDe() {return getArmeEquipee().getFacesDe();}     // Renvoie le nombre de faces du dé pour les dégats
     @Override
-    public int getNombreDe() {return getArmeEquipee().getNombreDe();}
+    public int getNombreDe() {return getArmeEquipee().getNombreDe();}   // Renvoie le nombre de dé pour les dégats
 
+    // Ajoute les stats et le bonus sur l'arme à l'indiceInventaire
     public boolean ajouteStatsArme(int indiceInventaire, Statistiques stats, int bonus) {
         if (_inventaire.get(indiceInventaire-1).getType() == TypesEquipement.ARME) {
             _inventaire.get(indiceInventaire-1).ajouteBonus(stats, bonus);

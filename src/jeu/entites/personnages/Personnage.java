@@ -36,12 +36,13 @@ public abstract class Personnage extends Entite {
     public int getArmure() {return 0;}
     public int getPortee() {return 0;}
     public int getPuissance() {return 0;}
-    public int getFacesDe() {return 0;}
-    public int getNombreDe() {return 0;}
+    public int getFacesDe() {return 0;}     // Renvoie le nombre de faces du dé pour les dégats
+    public int getNombreDe() {return 0;}    // Renvoie le nombre de dé pour les dégats
     public int getNombreSorts() {return _sorts.size();}
     public Sort getSort(int indice) {return _sorts.get(indice);}
     public void ajouteSort(Sort sort) {_sorts.add(sort);}
 
+    // Renvoie les informations et stats du perso
     public String afficher() {
         String txt = getNom()+" : \n";
         txt+="\tVie : "+_pv+"/"+_stats.getVie()+"\n";
@@ -52,6 +53,7 @@ public abstract class Personnage extends Entite {
         return txt;
     }
 
+    // Teste si le perso à la vitesse pour se déplacer sur la case x;y, si oui l'effectue
     public boolean seDeplacer(int posX, int posY) {
         if (this.distanceEntre(new Position(posX,posY)) <= this.getStats().getVitesse()/3) {
             this.setPosition(posX,posY);
@@ -60,18 +62,22 @@ public abstract class Personnage extends Entite {
         return false;
     }
 
+    // Teste si la position est à portée d'attaque du perso
     public boolean aPorteeDAttaque(Position position) {
         return distanceEntre(position) <= getPortee();
     }
 
+    // Teste si le perso perce l'armure de la cible p, en fonction du resultat au jet de dés
     public boolean perceArmure(Personnage p, int resultatJet) {
         return (resultatJet+getPuissance() >= p.getArmure());
     }
 
+    // Fait subir les degats à la cible p, et renvoie les degats subis
     public int attaquer(Personnage p, int degats) {
         return p.subir(degats);
     }
 
+    // Subi des degats, et renvoie ce qui a été subit
     public int subir(int degats) {
         int pvAvant = _pv;
         _pv -=degats;
@@ -79,6 +85,7 @@ public abstract class Personnage extends Entite {
         return pvAvant - _pv;
     }
 
+    //Lance le sort à l'indiceSort de ceux du perso, sur le personnage cible
     public String lancerSort(int indiceSort, Personnage cible, int resultatJet) {
         return getSort(indiceSort).lancerSort(this, cible, resultatJet);
     }

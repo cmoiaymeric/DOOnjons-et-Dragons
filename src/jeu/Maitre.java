@@ -16,7 +16,7 @@ public class Maitre {
     private List<Monstre> _monstres = new ArrayList<>();
 
     private Donjon _donjon;
-    private Map<Personnage,Integer> _persoInitiative = new HashMap<>();     //besoin temporairement (définission de l'ordre)
+    private Map<Personnage,Integer> _persoInitiative = new HashMap<>();     //besoin temporairement (définition de l'ordre)
     private List<Personnage> _ordrePersonnages = new ArrayList<>();
 
     public void ajouteJoueur(Joueur joueur) {
@@ -51,18 +51,22 @@ public class Maitre {
         }
 
     }
+    // Met tous les joueurs à leurs points de vie maximum
     public void setJoueursPvMax() {
         for (int i=0; i<getNombreJoueurs(); i++) {
             getJoueur(i).setPv(getJoueur(i).getStats().getVie());
         }
     }
 
+    // Renvoie true s'il y a une entité sur la case
     public boolean caseOccupee(int x, int y) {
         return _donjon.caseOccupee(x,y);
     }
+    // Renvoie true s'il y a une entité bloquante sur la case (équipements pas bloquants)
     public boolean caseBloquee(int x, int y) {
         return _donjon.caseBloquee(x,y);
     }
+    // Renvoie le nombre d'entité du type spécifié sur la case x;y
     public int nombreEntiteSurCase(EnumEntites type, int x, int y) {
         return _donjon.entitesSurCase(x,y,type).size();
     }
@@ -70,6 +74,7 @@ public class Maitre {
     public void creerMonstre(String nom, int numero, int degats, int portee, int armure, int pv, int force, int dexterite, int vitesse, int initiative) {
         ajouteMonstre(new Monstre(nom, numero, degats, portee, armure, new Statistiques(pv, force, dexterite, vitesse, initiative)));
     }
+    // Supprime tous les monstres qui ont été créés
     public void reinitialiserMonstres() {
         _monstres = new ArrayList<>();
     }
@@ -83,21 +88,19 @@ public class Maitre {
     public int getHauteurDonjon() {return _donjon.getHauteur();}
 
 
+    // Place des entités dans le donjon
     public void placerJoueur(int indiceJoueur, int posX, int posY) {
         getJoueur(indiceJoueur).setPosition(posX,posY);
         _donjon.ajouteEntite(getJoueur(indiceJoueur));
     }
-
     public void placerMonstre(int indiceMonstre,int posX, int posY) {
         getMonstre(indiceMonstre).setPosition(posX,posY);
         _donjon.ajouteEntite(getMonstre(indiceMonstre));
     }
-
     public void placerEquipement(Equipement equipement, int posX, int posY) {
         equipement.setPosition(posX,posY);
         _donjon.ajouteEntite(equipement);
     }
-
     public void placerObstacle(int posX, int posY) {
         _donjon.ajouteEntite(new Obstacle(posX,posY));
     }
@@ -106,10 +109,11 @@ public class Maitre {
         return getJoueur(indice).afficher();
     }
     public String afficherMonstre(int indice) {
-        return getJoueur(indice).afficher();
+        return getMonstre(indice).afficher();
     }
 
 
+    // Renvoie la carte du donjon (pour affichage)
     public String afficheDonjon() {
         if (_donjon != null) {
             return _donjon.afficher();
@@ -117,14 +121,17 @@ public class Maitre {
         return "Le donjon ne peut pas avoir ces dimensions.\nDimensions min : 15x15\nDimensions max : 25x25\n";
     }
 
+    // Equipe le joueur à l'indiceJoueur avec l'équipement à l'indiceEquipement
     public void equipeJoueur(int indiceJoueur, int indiceEquipement) {
         getJoueur(indiceJoueur).equiperEquipement(indiceEquipement);
     }
 
+    // Réinititalise l'ordre de jeu des personnages (pour un nouveau donjon)
     public void reinitialiserOrdre() {
         _ordrePersonnages = new ArrayList<>();
         _persoInitiative = new HashMap<>();
     }
+    // Définit l'initiative totale du personnage et trie automatiquement dans _ordrePersonnage. initiative est le résultat au jet de dés
     public void defInitiativePersonnage(Personnage personnage, int initiative) {
         int initiativeTotale = initiative + personnage.getStats().getInitiative();
         _persoInitiative.put(personnage, initiativeTotale);
@@ -167,6 +174,7 @@ public class Maitre {
     public Equipement getEquipementSurCase(int indice, int posX, int posY) {
         return (Equipement)_donjon.entitesSurCase(posX,posY,EnumEntites.EQUIPEMENT).get(indice);
     }
+    // Ajoute l'équipement à l'inventaire du joueur, et l'enlève du donjon
     public void ramasser(int indiceJoueur, Equipement equipement) {
         getJoueur(indiceJoueur).ajoutInventaire(equipement);
         _donjon.retirerEntite(equipement);
@@ -192,6 +200,7 @@ public class Maitre {
     }
 
 
+    // Génération automatique d'un donjon, selon une seed. Si elle est supérieure ou égale à 10, le donjon est généré aléatoirement
     public void genererDonjonAuto(int seed) {
         if (seed==1) {
             initialiseDonjon("La crique", 20, 16);

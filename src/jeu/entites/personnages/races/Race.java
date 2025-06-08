@@ -12,6 +12,8 @@ public class Race {
     }
 
     public String getNom() {return _nom;}
+
+    //Revoie les statistiques bonus de la race
     public Statistiques getStats() {
         return _bonus;
     }

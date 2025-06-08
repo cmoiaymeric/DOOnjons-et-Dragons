@@ -1,7 +1,0 @@
-TODO :
-
-
-Casser listeEntite
-    -> mettre persos dans Maitre
-    -> Equipement enum
-

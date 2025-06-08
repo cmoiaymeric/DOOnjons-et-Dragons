@@ -16,8 +16,8 @@ public class Arme extends Equipement {
 
     public int getFacesDe() {
         return _facesDe;
-    }
-    public int getNombreDe() {
+    }   // Renvoie le nombre de faces du dé pour les jets de dégats
+    public int getNombreDe() {      // Renvoie le nombre de dé pour les jets de dégats
         return _nombreDe;
     }
 

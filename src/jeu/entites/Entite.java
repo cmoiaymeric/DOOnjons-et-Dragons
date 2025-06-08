@@ -17,6 +17,7 @@ public abstract class Entite {
     public String getNom() {
         return _nom;
     }
+    // Ce qui va être affiché dans une case de donjon
     public String getPseudo() {
         String pseudo = _nom;
         if (_nom.length()>3) {

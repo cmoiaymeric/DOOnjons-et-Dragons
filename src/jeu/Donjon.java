@@ -27,9 +27,12 @@ public class Donjon {
     public int getLargeur() {return _largeur;}
     public int getHauteur() {return _hauteur;}
 
+    // Teste s'il y a une entité sur la case x;y
     public boolean caseOccupee(int x, int y) {
         return entitesSurCase(x,y).size() > 0;
     }
+
+    // Renvoie une liste de toutes les entités sur la case x;y
     public List<Entite> entitesSurCase(int x, int y) {
         List<Entite> presents = new ArrayList<>();
         for (Entite entite : _entites) {
@@ -39,6 +42,7 @@ public class Donjon {
         }
         return presents;
     }
+    // Renvoie une liste de des entités du type typeEntite sur la case x;y
     public List<Entite> entitesSurCase(int x, int y, EnumEntites typeEntite) {
         List<Entite> presents = new ArrayList<>();
         for (Entite entite : _entites) {
@@ -48,6 +52,7 @@ public class Donjon {
         }
         return presents;
     }
+    // Teste si la case x;y est bloquée par une entité (equipements pas bloquants)
     public boolean caseBloquee(int x, int y) {
         for (Entite entite : entitesSurCase(x,y)) {
             if (entite.getTypeEntite() != EnumEntites.EQUIPEMENT) {
@@ -57,6 +62,7 @@ public class Donjon {
         return false;
     }
 
+    // Ajoute l'entite au donjon
     public void ajouteEntite(Entite entite) {
         _entites.add(entite);
     }
@@ -71,6 +77,7 @@ public class Donjon {
         return false;
     }
 
+    // Renvoie un tableau [,] contentant les cases de la carte
     private String[][] creerCarte() {
         String[][] map = new String[_hauteur][_largeur];
         for (int y=0; y<_hauteur; y++) {
@@ -85,6 +92,7 @@ public class Donjon {
         return map;
     }
 
+    // Renvoie la carte du donjon avec les cases remplies
     public String afficher() {
         StringBuilder sb = new StringBuilder();
         String[][] carte = creerCarte();

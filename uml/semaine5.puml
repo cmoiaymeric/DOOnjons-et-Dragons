@@ -312,6 +312,7 @@ class Maitre {
     + ramasser(indiceJoueur : Integer, equipement : Equipement)
     + unJoueurMort() : Boolean
     + tousMonstresMorts() : Boolean
+    + genererDonjonAuto(seed : Integer)
 
 }
 Maitre "*\n- _joueurs" o--> Joueur : "> répertorie des joueurs"
@@ -346,7 +347,7 @@ class MaitreAfficheur {
     + jeu()
 }
 
-MaitreAfficheur "1\n- MAITRE" o---> Maitre : "> utilise"
+MaitreAfficheur "1\n- _maitre" o---> Maitre : "> utilise"
 MaitreAfficheur ..> De
 MaitreAfficheur ..> Entite
 MaitreAfficheur ..> Personnage
@@ -356,7 +357,7 @@ MaitreAfficheur ..> Position
 
 
 
-package Sort{
+package sort #EF8F1F {
     abstract class Sort <<abstract>> {
         # _nom : String
         # _facesDe : Integer
@@ -379,6 +380,7 @@ package Sort{
         + lancerSort(personnage : Personnage, personnageCible : Personnage, indiceArme : Integer) : String
     }
 }
+Personnage "*\n# _sorts" o--> Sort : "> possède ces sorts"
 
 
 }
